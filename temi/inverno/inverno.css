@@ -1051,9 +1051,9 @@
 
 /* ===================== W9. BOZZA 28/11 (immagini Gemini scelte da Gianluca) ===================== */
 /* tre edizioni: premium = Winter Edition, natale = Christmas Edition, capodanno = New Year 2027 */
-:root[data-event-theme="inverno"]{--w-scena:url(foto/sfondo-premium-h.jpg);--w-scena-v:url(foto/sfondo-winter-v.jpg);--w-logo:url(foto/logo-winter.png)}
-:root[data-event-theme="inverno"][data-event-sfondo="natale"]{--w-scena:url(foto/sfondo-natale-h.jpg);--w-scena-v:url(foto/sfondo-natale-v.jpg);--w-logo:url(foto/logo-christmas.png)}
-:root[data-event-theme="inverno"][data-event-sfondo="capodanno"]{--w-scena:url(foto/sfondo-capodanno-h.jpg);--w-scena-v:url(foto/sfondo-capodanno-v.jpg);--w-logo:url(foto/logo-newyear.png)}
+:root[data-event-theme="inverno"]{--w-scena:url(foto/sfondo-premium-h.webp);--w-scena-v:url(foto/sfondo-winter-v.webp);--w-logo:url(foto/logo-winter.webp)}
+:root[data-event-theme="inverno"][data-event-sfondo="natale"]{--w-scena:url(foto/sfondo-natale-h.webp);--w-scena-v:url(foto/sfondo-natale-v.webp);--w-logo:url(foto/logo-christmas.webp)}
+:root[data-event-theme="inverno"][data-event-sfondo="capodanno"]{--w-scena:url(foto/sfondo-capodanno-h.webp);--w-scena-v:url(foto/sfondo-capodanno-v.webp);--w-logo:url(foto/logo-newyear.webp)}
 :root[data-event-theme="inverno"]::before{background:linear-gradient(180deg,rgba(7,13,31,.15) 0%,rgba(7,13,31,.35) 40%,rgba(7,13,31,.82) 100%),var(--w-scena) 50% 60%/cover no-repeat,var(--nt-notte)!important}
 @media (max-aspect-ratio:3/4){:root[data-event-theme="inverno"]::before{background:linear-gradient(180deg,rgba(7,13,31,.10) 0%,rgba(7,13,31,.30) 35%,rgba(7,13,31,.80) 100%),var(--w-scena-v) 50% 100%/cover no-repeat,var(--nt-notte)!important}}
 /* logo di Gemini al posto della scritta «O Girrr» nella Home */
@@ -1117,45 +1117,45 @@
 :root[data-event-theme="inverno"] .nt-obl.nt-obl.nt-obl:not(.sp):not(.gs):not(#board > .m):nth-child(even)::before{
   inset:-6px -4px -4px -4px;border-radius:0!important;background:none!important;box-shadow:0 14px 30px rgba(3,8,20,.45)!important;
   border:solid transparent;border-width:40px 38px 30px 38px;
-  border-image:url(foto/cornice-ghiaccio.png) 150 160 120 160 fill / 40px 38px 30px 38px stretch}
+  border-image:url(foto/cornice-ghiaccio.webp) 150 160 120 160 fill / 40px 38px 30px 38px stretch}
 :root[data-event-theme="inverno"] body[data-v53="home"] .nt-match::before{display:none!important}
 /* bozza: pulsante d'oro di Gemini (neve sopra, brina negli angoli) per i pulsanti forti, «Vai al campo» ed «Entra» */
 :root[data-event-theme="inverno"] .nt-tab.nt-tab.nt-forte::before,
 :root[data-event-theme="inverno"] body[data-v53="home"] .nt-match em::before,
 .w-ingresso button::before{content:''!important;position:absolute;inset:-7px -3px -3px;z-index:-1;pointer-events:none;background:none!important;box-shadow:0 0 18px rgba(214,182,111,.45)!important;border-radius:14px;
-  border:solid transparent;border-width:22px 24px 14px 24px;border-image:url(foto/pulsante-oro.png) 66 70 40 70 fill / 22px 24px 14px 24px stretch}
+  border:solid transparent;border-width:22px 24px 14px 24px;border-image:url(foto/pulsante-oro.webp) 66 70 40 70 fill / 22px 24px 14px 24px stretch}
 :root[data-event-theme="inverno"] body[data-v53="home"] .nt-match em,.w-ingresso button{position:relative;isolation:isolate;background:none!important;box-shadow:none!important}
 .w-ingresso button::before{inset:-9px -4px -4px}
 /* bozza: scheda rossa di Gemini per il Campionato (scheda attiva del Tabellone, giornata scelta, interruttore) */
 :root[data-event-theme="inverno"] :is(body:not([data-mode="coppa"]) .giornata-nav.giornata-nav > button.nt-tab.nt-on,body:not([data-mode="coppa"]):not([data-comp="coppa"]) .chips button.sel.nt-tab)::before{
   background:none!important;box-shadow:0 0 14px rgba(233,35,59,.5)!important;inset:-5px -2px -2px!important;
-  border:solid transparent;border-width:16px 16px 10px 16px;border-image:url(foto/scheda-rossa.png) 120 128 88 128 fill / 16px 16px 10px 16px stretch}
+  border:solid transparent;border-width:16px 16px 10px 16px;border-image:url(foto/scheda-rossa.webp) 120 128 88 128 fill / 16px 16px 10px 16px stretch}
 :root[data-event-theme="inverno"] :is(body[data-mode="lega"] .sw.sw.sw i,.comp-sw:not([data-on=coppa]) i){background:none!important;box-shadow:0 0 14px rgba(233,35,59,.5)!important;
-  border:solid transparent;border-width:16px 18px 10px 18px;border-image:url(foto/scheda-rossa.png) 120 128 88 128 fill / 16px 18px 10px 18px stretch;margin-top:-4px}
+  border:solid transparent;border-width:16px 18px 10px 18px;border-image:url(foto/scheda-rossa.webp) 120 128 88 128 fill / 16px 18px 10px 18px stretch;margin-top:-4px}
 /* bozza: scheda azzurra di Gemini per la Champions Cup; partita scelta nel Campo con la scheda della competizione */
 :root[data-event-theme="inverno"] :is(body[data-mode="coppa"],body[data-comp="coppa"]) :is(.giornata-nav.giornata-nav > button.nt-tab.nt-on,.chips button.sel.nt-tab,.matches .gamebtn.nt-tab:is(.active,.on,[aria-pressed=true],[aria-selected=true]))::before{
   background:none!important;box-shadow:0 0 14px rgba(88,166,223,.55)!important;inset:-5px -2px -2px!important;
-  border:solid transparent;border-width:16px 16px 10px 16px;border-image:url(foto/scheda-azzurra.png) 120 128 88 128 fill / 16px 16px 10px 16px stretch}
+  border:solid transparent;border-width:16px 16px 10px 16px;border-image:url(foto/scheda-azzurra.webp) 120 128 88 128 fill / 16px 16px 10px 16px stretch}
 :root[data-event-theme="inverno"] :is(body[data-mode="coppa"],body[data-comp="coppa"]) :is(.giornata-nav.giornata-nav > button.nt-tab.nt-on,.chips button.sel.nt-tab,.matches .gamebtn.nt-tab:is(.active,.on,[aria-pressed=true],[aria-selected=true])){color:#0b1a33!important;text-shadow:0 1px 0 rgba(255,255,255,.5)!important}
 :root[data-event-theme="inverno"] :is(body[data-mode="coppa"] .sw.sw.sw i,.comp-sw[data-on=coppa] i){background:none!important;box-shadow:0 0 14px rgba(88,166,223,.55)!important;
-  border:solid transparent;border-width:16px 18px 10px 18px;border-image:url(foto/scheda-azzurra.png) 120 128 88 128 fill / 16px 18px 10px 18px stretch;margin-top:-4px}
+  border:solid transparent;border-width:16px 18px 10px 18px;border-image:url(foto/scheda-azzurra.webp) 120 128 88 128 fill / 16px 18px 10px 18px stretch;margin-top:-4px}
 :root[data-event-theme="inverno"] body:not([data-mode="coppa"]):not([data-comp="coppa"]) .matches .gamebtn.nt-tab:is(.active,.on,[aria-pressed=true],[aria-selected=true])::before{
   background:none!important;box-shadow:0 0 14px rgba(233,35,59,.5)!important;inset:-5px -2px -2px!important;
-  border:solid transparent;border-width:16px 16px 10px 16px;border-image:url(foto/scheda-rossa.png) 120 128 88 128 fill / 16px 16px 10px 16px stretch}
+  border:solid transparent;border-width:16px 16px 10px 16px;border-image:url(foto/scheda-rossa.webp) 120 128 88 128 fill / 16px 16px 10px 16px stretch}
 :root[data-event-theme="inverno"] body:not([data-mode="coppa"]):not([data-comp="coppa"]) .matches .gamebtn.nt-tab:is(.active,.on,[aria-pressed=true],[aria-selected=true]){color:#fff!important}
 /* bozza: cerchio di ghiaccio di Gemini per le giornate non scelte */
 :root[data-event-theme="inverno"] .chips button.nt-tab:not(.sel){aspect-ratio:1;border-radius:50%!important}
-:root[data-event-theme="inverno"] .chips button.nt-tab:not(.sel)::before{border-radius:50%!important;inset:-3px!important;background:url(foto/cerchio-ghiaccio.png) center/100% 100% no-repeat!important;box-shadow:0 4px 10px rgba(0,0,0,.45)!important}
+:root[data-event-theme="inverno"] .chips button.nt-tab:not(.sel)::before{border-radius:50%!important;inset:-3px!important;background:url(foto/cerchio-ghiaccio.webp) center/100% 100% no-repeat!important;box-shadow:0 4px 10px rgba(0,0,0,.45)!important}
 /* bozza: cerchio d'oro di Gemini per la giornata scelta; il numero è rosso in Campionato e azzurro scuro in Champions Cup */
 :root[data-event-theme="inverno"] .chips button.sel.nt-tab{aspect-ratio:1;border-radius:50%!important;color:#c8162d!important;font-weight:900!important;text-shadow:0 1px 0 rgba(255,255,255,.6)!important}
 :root[data-event-theme="inverno"] :is(body[data-mode="coppa"],body[data-comp="coppa"]) .chips button.sel.nt-tab{color:#1c5a94!important}
 :root[data-event-theme="inverno"] body .chips.chips.chips.chips button.sel.sel.sel.nt-tab.nt-tab.nt-tab::before{inset:-4px -3px -3px!important;border:0!important;border-image:none!important;border-radius:50%!important;
-  background:url(foto/cerchio-oro.png) center/100% 100% no-repeat!important;box-shadow:0 0 14px rgba(214,182,111,.55)!important}
+  background:url(foto/cerchio-oro.webp) center/100% 100% no-repeat!important;box-shadow:0 0 14px rgba(214,182,111,.55)!important}
 /* bozza: scheda di ghiaccio di Gemini per le schede non scelte (bordo di ghiaccio, neve sopra; dentro il navy pieno) */
 :root[data-event-theme="inverno"] .nt-tab.nt-tab.nt-tab:not(.nt-on):not(.nt-forte):not(.chips button)::before{
   inset:-4px -2px -2px!important;border-radius:0!important;box-shadow:0 6px 14px rgba(0,0,0,.45)!important;
   background:linear-gradient(170deg,#22376a,#121d3d) padding-box!important;border:solid transparent!important;border-width:12px 10px 8px 10px!important;
-  border-image:url(foto/scheda-ghiaccio.png) 95 62 60 62 / 12px 10px 8px 10px stretch!important}
+  border-image:url(foto/scheda-ghiaccio.webp) 95 62 60 62 / 12px 10px 8px 10px stretch!important}
 /* scritte scure sulla scheda azzurra */
 :root[data-event-theme="inverno"] :is(body[data-mode="coppa"] .sw,.comp-sw[data-on=coppa]) button:last-of-type{color:#0b1a33!important;text-shadow:0 1px 0 rgba(255,255,255,.5)!important}
 /* spazio interno: la cornice non copre più l'inizio del testo */
@@ -1163,24 +1163,24 @@
 /* bozza: barra d'oro larga di Gemini (angoli smussati, neve sopra) per «Entra» e i pulsanti lunghi */
 .w-ingresso button{min-width:min(78vw,340px);padding:18px 34px 14px!important}
 .w-ingresso button::before,:root[data-event-theme="inverno"] #big .tx a.nt-forte::before{inset:-10px -4px -4px!important;border-radius:0!important;
-  border-width:22px 26px 12px 26px!important;border-image:url(foto/barra-oro.png) 64 70 34 70 fill / 22px 26px 12px 26px stretch!important}
+  border-width:22px 26px 12px 26px!important;border-image:url(foto/barra-oro.webp) 64 70 34 70 fill / 22px 26px 12px 26px stretch!important}
 .w-ingresso button::before,:root[data-event-theme="inverno"] #big .tx a.nt-forte::before,:root[data-event-theme="inverno"] .nt-tab.nt-tab.nt-forte::before,:root[data-event-theme="inverno"] body[data-v53="home"] .nt-match em::before{box-shadow:none!important;filter:drop-shadow(0 0 10px rgba(214,182,111,.45)) drop-shadow(0 6px 8px rgba(0,0,0,.4))}
 /* bozza: cornice piccola di Gemini per i riquadri piccoli (Totogirrr: In evidenza, schedine; Home: Notifiche e Statistiche) */
 :root[data-event-theme="inverno"] :is(#app .feat > .fc,#app .card,.wrap .mini .mn).nt-obl.nt-obl.nt-obl::before{
   inset:-5px -6px -3px!important;border-width:20px 22px 14px 22px!important;
-  border-image:url(foto/cornice-piccola.png) 95 110 70 110 fill / 20px 22px 14px 22px stretch!important}
+  border-image:url(foto/cornice-piccola.webp) 95 110 70 110 fill / 20px 22px 14px 22px stretch!important}
 :root[data-event-theme="inverno"] :is(#app .feat > .fc,#app .card,.wrap .mini .mn).nt-obl.nt-obl.nt-obl{padding:16px 16px 12px 18px!important}
 /* bozza: scheda d'oro di Gemini per la scelta fuori dalle competizioni (Totogirrr, Albo, Carriera, Versioni, Notifiche) */
 :root[data-event-theme="inverno"] :is(#app,#view,#al,#sch,#versioni,#ultimo,#lista,.v53-notifications) .nt-tab.nt-tab.nt-on:not(.nt-forte)::before,
 :root[data-event-theme="inverno"] :is(.v53-pill,.v53-pills button).nt-tab.nt-tab.nt-on::before,
 :root[data-event-theme="inverno"] body:has(> .wrap > #tabs) #tabs button.nt-tab.nt-tab.nt-on::before{
   inset:-6px -3px -3px!important;border-radius:0!important;box-shadow:none!important;background:none!important;filter:drop-shadow(0 0 8px rgba(214,182,111,.5));
-  border:solid transparent!important;border-width:16px 16px 10px 16px!important;border-image:url(foto/scheda-oro.png) 60 64 44 64 fill / 16px 16px 10px 16px stretch!important}
+  border:solid transparent!important;border-width:16px 16px 10px 16px!important;border-image:url(foto/scheda-oro.webp) 60 64 44 64 fill / 16px 16px 10px 16px stretch!important}
 :root[data-event-theme="inverno"] :is(#app,#view,#al,#sch,#versioni,#ultimo,#lista,.v53-notifications) .nt-tab.nt-tab.nt-on:not(.nt-forte),
 :root[data-event-theme="inverno"] :is(.v53-pill,.v53-pills button).nt-tab.nt-tab.nt-on,
 :root[data-event-theme="inverno"] body:has(> .wrap > #tabs) #tabs button.nt-tab.nt-tab.nt-on{color:#111b38!important;text-shadow:0 1px 0 rgba(255,255,255,.45)!important}
 :root[data-event-theme="inverno"] :is(.at,.dtab)[role=tablist] > button[role=tab][aria-selected=true]{background:none!important;box-shadow:none!important;color:#111b38!important;
-  border:solid transparent!important;border-width:14px 14px 9px 14px!important;border-image:url(foto/scheda-oro.png) 60 64 44 64 fill / 14px 14px 9px 14px stretch!important;padding-top:4px!important;padding-bottom:2px!important}
+  border:solid transparent!important;border-width:14px 14px 9px 14px!important;border-image:url(foto/scheda-oro.webp) 60 64 44 64 fill / 14px 14px 9px 14px stretch!important;padding-top:4px!important;padding-bottom:2px!important}
 
 /* ===================== W10. «Tutto il Girrr» d'inverno: calendario dell'Avvento (Gianluca, 28 novembre: «qualcosa di diverso ad ogni skin»)
    Notte Tropicale aveva le schede fotografiche che scorrono di lato; Inverno le mette in una griglia di caselle di ghiaccio, come le
@@ -1194,7 +1194,7 @@
   flex:none!important;min-height:0!important;aspect-ratio:1/1.12;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:22px 8px 12px!important;
   background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;position:relative;isolation:isolate;overflow:visible!important;transform:none!important;transition:transform .2s ease}
 :root[data-event-theme="inverno"] body[data-v53="home"] .cards>.c::before{content:''!important;position:absolute;inset:-4px 0 -2px;z-index:-1;display:block!important;
-  border:solid transparent;border-width:20px 14px 12px 14px;border-image:url(foto/casella-ghiaccio.png) 95 60 70 60 fill / 20px 14px 12px 14px stretch;filter:drop-shadow(0 8px 12px rgba(0,0,0,.45))}
+  border:solid transparent;border-width:20px 14px 12px 14px;border-image:url(foto/casella-ghiaccio.webp) 95 60 70 60 fill / 20px 14px 12px 14px stretch;filter:drop-shadow(0 8px 12px rgba(0,0,0,.45))}
 /* numero della casella, come sul calendario dell'Avvento */
 :root[data-event-theme="inverno"] body[data-v53="home"] .cards>.c::after{content:counter(w-casella)!important;position:absolute!important;top:12px!important;left:12px!important;right:auto!important;bottom:auto!important;
   width:auto!important;height:auto!important;background:none!important;border-radius:0!important;font:700 13px/1 Cinzel,Georgia,serif!important;color:var(--nt-arancio)!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
@@ -1223,12 +1223,12 @@
 /* W12. Frecce delle giornate rotonde come i cerchi; schede dell'Albo in ghiaccio; riquadri «Ultima giornata» e «Champions Cup» della Home con la cornice */
 :root[data-event-theme="inverno"] .gs .ar.nt-tab.nt-tab{aspect-ratio:1;border-radius:50%!important;min-width:40px}
 :root[data-event-theme="inverno"] body .gs.gs.gs.gs .ar.ar.ar.nt-tab.nt-tab.nt-tab::before{inset:-3px!important;border:0!important;border-image:none!important;border-radius:50%!important;
-  background:url(foto/cerchio-ghiaccio.png) center/100% 100% no-repeat!important;box-shadow:0 4px 10px rgba(0,0,0,.45)!important}
+  background:url(foto/cerchio-ghiaccio.webp) center/100% 100% no-repeat!important;box-shadow:0 4px 10px rgba(0,0,0,.45)!important}
 :root[data-event-theme="inverno"] :is(.at,.dtab)[role=tablist] > button[role=tab]:not([aria-selected=true]){background:linear-gradient(170deg,#22376a,#121d3d) padding-box!important;box-shadow:none!important;color:#edf5fc!important;
-  border:solid transparent!important;border-width:12px 10px 8px 10px!important;border-image:url(foto/scheda-ghiaccio.png) 95 62 60 62 / 12px 10px 8px 10px stretch!important;padding-top:4px!important;padding-bottom:2px!important}
+  border:solid transparent!important;border-width:12px 10px 8px 10px!important;border-image:url(foto/scheda-ghiaccio.webp) 95 62 60 62 / 12px 10px 8px 10px stretch!important;padding-top:4px!important;padding-bottom:2px!important}
 :root[data-event-theme="inverno"] body[data-v53="home"] #strip>.st{position:relative;isolation:isolate;background:none!important;box-shadow:none!important;border:0!important;padding:20px 16px 14px 22px!important;overflow:visible!important}
 :root[data-event-theme="inverno"] body[data-v53="home"] #strip>.st::before{content:'';position:absolute;inset:-5px -4px -3px;z-index:-1;pointer-events:none;
-  border:solid transparent;border-width:20px 14px 12px 14px;border-image:url(foto/casella-ghiaccio.png) 95 60 70 60 fill / 20px 14px 12px 14px stretch;filter:drop-shadow(0 8px 12px rgba(0,0,0,.45))}
+  border:solid transparent;border-width:20px 14px 12px 14px;border-image:url(foto/casella-ghiaccio.webp) 95 60 70 60 fill / 20px 14px 12px 14px stretch;filter:drop-shadow(0 8px 12px rgba(0,0,0,.45))}
 :root[data-event-theme="inverno"] body[data-v53="home"] #strip>.st::after{content:'';position:absolute;left:10px;top:18px;bottom:12px;width:4px;border-radius:4px;background:linear-gradient(180deg,#ff5a6e,#e9233b);pointer-events:none}
 :root[data-event-theme="inverno"] body[data-v53="home"] #strip>.st[href*="coppa"]::after{background:linear-gradient(180deg,#9ccbea,#2f7dff)}
 /* New Year: nell'entrata il logo scende sotto i fuochi e il «2027» dello sfondo, così si vedono tutti e due */
