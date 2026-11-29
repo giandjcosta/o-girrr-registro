@@ -1052,8 +1052,8 @@
 /* ===================== W9. BOZZA 28/11 (immagini Gemini scelte da Gianluca) ===================== */
 /* tre edizioni: premium = Winter Edition, natale = Christmas Edition, capodanno = New Year 2027 */
 :root[data-event-theme="inverno"]{--w-scena:url(foto/sfondo-premium-h.jpg);--w-scena-v:url(foto/sfondo-winter-v.jpg);--w-logo:url(foto/logo-winter.png)}
-:root[data-event-theme="inverno"][data-event-sfondo="natale"]{--w-scena:url(foto/sfondo-natale-h.jpg);--w-scena-v:url(foto/sfondo-natale-h.jpg);--w-logo:url(foto/logo-christmas.png)}
-:root[data-event-theme="inverno"][data-event-sfondo="capodanno"]{--w-scena:url(foto/sfondo-capodanno-h.jpg);--w-scena-v:url(foto/sfondo-capodanno-h.jpg);--w-logo:url(foto/logo-newyear.png)}
+:root[data-event-theme="inverno"][data-event-sfondo="natale"]{--w-scena:url(foto/sfondo-natale-h.jpg);--w-scena-v:url(foto/sfondo-natale-v.jpg);--w-logo:url(foto/logo-christmas.png)}
+:root[data-event-theme="inverno"][data-event-sfondo="capodanno"]{--w-scena:url(foto/sfondo-capodanno-h.jpg);--w-scena-v:url(foto/sfondo-capodanno-v.jpg);--w-logo:url(foto/logo-newyear.png)}
 :root[data-event-theme="inverno"]::before{background:linear-gradient(180deg,rgba(7,13,31,.15) 0%,rgba(7,13,31,.35) 40%,rgba(7,13,31,.82) 100%),var(--w-scena) 50% 60%/cover no-repeat,var(--nt-notte)!important}
 @media (max-aspect-ratio:3/4){:root[data-event-theme="inverno"]::before{background:linear-gradient(180deg,rgba(7,13,31,.10) 0%,rgba(7,13,31,.30) 35%,rgba(7,13,31,.80) 100%),var(--w-scena-v) 50% 100%/cover no-repeat,var(--nt-notte)!important}}
 /* logo di Gemini al posto della scritta «O Girrr» nella Home */
@@ -1231,3 +1231,5 @@
   border:solid transparent;border-width:20px 14px 12px 14px;border-image:url(foto/casella-ghiaccio.png) 95 60 70 60 fill / 20px 14px 12px 14px stretch;filter:drop-shadow(0 8px 12px rgba(0,0,0,.45))}
 :root[data-event-theme="inverno"] body[data-v53="home"] #strip>.st::after{content:'';position:absolute;left:10px;top:18px;bottom:12px;width:4px;border-radius:4px;background:linear-gradient(180deg,#ff5a6e,#e9233b);pointer-events:none}
 :root[data-event-theme="inverno"] body[data-v53="home"] #strip>.st[href*="coppa"]::after{background:linear-gradient(180deg,#9ccbea,#2f7dff)}
+/* New Year: nell'entrata il logo scende sotto i fuochi e il «2027» dello sfondo, così si vedono tutti e due */
+:root[data-event-sfondo="capodanno"] .w-ingresso{padding-top:31vh}
