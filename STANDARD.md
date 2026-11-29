@@ -1,6 +1,6 @@
 # Standard di O Girrr · come è fatto il sito, in un posto solo
 
-**Stato: proposta di Claude (29 novembre 2026), da approvare da Gianluca.** Quando la approva, la data va qui sotto e il documento vale per tutti gli assistenti (Claude, ChatGPT, Grok, Copilot, Perplexity…) e per Gianluca.
+**Stato: approvato da Gianluca il 29 novembre 2026** (proposta di Claude, accettata così com'è). Vale per tutti gli assistenti (Claude, ChatGPT, Grok, Copilot, Perplexity…) e per Gianluca. I valori che erano «proposta» sono decisi; i passi in fondo si fanno uno per rilascio.
 
 Perché esiste: il sito è diventato grande (53 pagine × 2 grafiche, 113 file di codice per 4,2 MB, 209 file multimediali per 70 MB, Supabase, 11 workflow, 40 script di calcolo, Radio, Giornale in PDF, skin). Le regole c'erano già, ma sparse in cinque file e con valori diversi da pagina a pagina (tendine da 0,30 a 0,65 s, da 15 a 83 colori scritti a mano per pagina). Questo file dice **il valore giusto** per ogni cosa; gli altri file dicono **come si lavora**:
 
@@ -23,9 +23,9 @@ Le variabili stanno in `temi/evento-loader.js` (attivo in tutte le pagine, anche
 | Cosa si muove | Variabile | Valore |
 |---|---|---|
 | Tendine: apertura e chiusura (riepilogo, partite, Albo, Derby, Totogirrr, Versioni, Notifiche) | `--girrr-tendina` / `--girrr-tendina-ms` | 0,48 s (decisione di Gianluca, 29/11) |
-| Cambio di scheda e di contenuto (Classifica → Risultati, Campionato → Champions Cup) | `--girrr-cambio` | 0,32 s · *proposta* |
-| Cambio di pagina (dissolvenza) | `--girrr-pagina` | 0,32 s · *proposta* |
-| Risposta al tocco (pulsante premuto, scheda che si accende) | `--girrr-tocco` | 0,15 s · *proposta* |
+| Cambio di scheda e di contenuto (Classifica → Risultati, Campionato → Champions Cup) | `--girrr-cambio` | 0,32 s |
+| Cambio di pagina (dissolvenza) | `--girrr-pagina` | 0,32 s |
+| Risposta al tocco (pulsante premuto, scheda che si accende) | `--girrr-tocco` | 0,15 s |
 | Andamento di tutti i movimenti | `--girrr-curva` | `cubic-bezier(.22,.61,.36,1)` |
 
 - Si anima solo `opacity`, `transform` e `grid-template-rows` (le tendine). Mai `width`, `top`, `left`, `margin` o `height` misurata in JavaScript, salvo le tendine di `v55/ui.js`.
@@ -42,7 +42,7 @@ Le variabili stanno in `temi/evento-loader.js` (attivo in tutte le pagine, anche
 - Tocco minimo **44 × 44 px** su telefono.
 
 ## 3. Pesi (quanto può pesare)
-Valori massimi *proposti*; misurati dopo la compressione. Chi li supera lo scrive nella PR con il motivo.
+Valori massimi; misurati dopo la compressione. Chi li supera lo scrive nella PR con il motivo.
 
 | Cosa | Massimo | Formato |
 |---|---|---|
@@ -60,7 +60,7 @@ Valori massimi *proposti*; misurati dopo la compressione. Chi li supera lo scriv
 - Sul telefono si serve la versione piccola (`image-set` o `@media`), su PC e TV quella grande.
 
 ## 4. Grafica (UI)
-- **Colori, caratteri, spazi e angoli sono variabili.** Proposta: un file comune `assets/base.css` con le variabili di Lega e Stadio (`--girrr-rosso`, `--girrr-azzurro`, `--girrr-oro`, `--girrr-testo`, `--girrr-fondo`…), caricato da tutte le pagine. Le pagine nuove usano solo quelle; le vecchie si convertono quando si toccano.
+- **Colori, caratteri, spazi e angoli sono variabili.** Un file comune `assets/base.css` con le variabili di Lega e Stadio (`--girrr-rosso`, `--girrr-azzurro`, `--girrr-oro`, `--girrr-testo`, `--girrr-fondo`…), caricato da tutte le pagine. Le pagine nuove usano solo quelle; le vecchie si convertono quando si toccano.
 - **Colori fissi** (`AGENTS.md`): Campionato rosso, Champions Cup azzurra; nella Lega rosso e azzurro, nello Stadio tutto oro. Le skin cambiano atmosfera, non il significato dei colori.
 - **Caratteri:** Inter per i testi; Barlow Condensed per numeri e titoli sportivi; Lobster per i titoli dello Stadio. Una skin può aggiungere al massimo un carattere suo (Inverno: Cinzel).
 - **Spazi:** multipli di 4 px (4, 8, 12, 16, 24, 32). **Angoli:** Lega 4/14 px, Stadio 12 px, pillole e cerchi tondi.
@@ -70,7 +70,7 @@ Valori massimi *proposti*; misurati dopo la compressione. Chi li supera lo scriv
 
 ## 5. Front-end (pagine)
 - Niente compilazione: HTML, CSS e JavaScript così come sono. Un file per novità, dentro `(function(){ 'use strict'; … })()`, classi con il prefisso della novità (`REGOLE-LAVORO.md` § 8).
-- **Lega e Stadio:** finché sono due copie, ogni modifica va in tutte e due con lo stesso script di rilascio. Obiettivo a lungo termine (da decidere): una pagina sola con le due grafiche come temi, come già fanno le skin.
+- **Lega e Stadio:** finché sono due copie, ogni modifica va in tutte e due con lo stesso script di rilascio. Obiettivo a lungo termine (approvato il 29/11, cantiere da programmare con Gianluca): una pagina sola con le due grafiche come temi, come già fanno le skin.
 - **Versione nell'indirizzo** (`?v=`) a ogni file `.js` o `.css` cambiato.
 - Se il database o un file non risponde, il riquadro non compare e la pagina resta intera; nessun errore nuovo in console.
 - Le skin non cambiano le pagine: solo `temi/<id>/` più una riga in `temi/evento-loader.js`.
@@ -110,7 +110,7 @@ Prima di ogni consegna, sempre:
 
 ---
 
-## Da fare per mettere in pratica lo standard (proposta, un passo per rilascio)
+## Da fare per mettere in pratica lo standard (un passo per rilascio)
 1. Variabili del movimento `--girrr-cambio`, `--girrr-pagina`, `--girrr-tocco` e passaggio di tutte le transizioni (dopo le tendine, già fatte nel Lab).
 2. `assets/base.css` con colori, caratteri, spazi e componenti; le pagine nuove lo usano da subito.
 3. Prova delle file e delle tendine in `prove/` e nei controlli automatici delle PR.
