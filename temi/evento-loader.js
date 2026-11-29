@@ -30,9 +30,12 @@
      scorrono di lato (Campo, Tabellone, Totogirrr, Albo, Carriera…) scorrono SOLO a destra e a sinistra, mai in alto e in basso.
      overflow-y:clip toglie lo scorrimento verticale senza cambiare quello orizzontale; un tocco in verticale fa scorrere la pagina. */
   try {
-    var fila = document.createElement('style'); fila.setAttribute('data-evento-regola', 'schede-solo-in-orizzontale');
+    var fila = document.createElement('style'); fila.setAttribute('data-evento-regola', 'schede-solo-in-orizzontale tendine-stessa-velocita');
     fila.textContent = ':is(.chips,.seg,.v55-schede,.giornata-nav,[role=tablist],.nt-schede,.oro-scroll,.v53-pills,#tabs,.vv-seg,.fidg-tab,.frs,nav>.nvi,.matches,' +
-      'body[data-v53=campo] nav,.v55-striscia,.lab62-bar){overflow-y:clip!important;overscroll-behavior-y:auto}';
+      'body[data-v53=campo] nav,.v55-striscia,.lab62-bar){overflow-y:hidden!important;overflow-y:clip!important;overscroll-behavior-y:auto}' +
+      /* Regola fissa di Gianluca (29 novembre 2026): una sola velocità per tutte le tendine del sito (riepilogo della Home, partite, Albo,
+         Derby, Totogirrr, Versioni…). Si cambia QUI e vale ovunque: --girrr-tendina (durata) e --girrr-curva (andamento). */
+      ':root{--girrr-tendina:.48s;--girrr-tendina-ms:480;--girrr-curva:cubic-bezier(.22,.61,.36,1)}';
     (document.head || document.documentElement).appendChild(fila);
   } catch (e) {}
   try {
