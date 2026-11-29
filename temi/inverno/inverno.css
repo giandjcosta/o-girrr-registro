@@ -1233,3 +1233,5 @@
 :root[data-event-theme="inverno"] body[data-v53="home"] #strip>.st[href*="coppa"]::after{background:linear-gradient(180deg,#9ccbea,#2f7dff)}
 /* New Year: nell'entrata il logo scende sotto i fuochi e il «2027» dello sfondo, così si vedono tutti e due */
 :root[data-event-sfondo="capodanno"] .w-ingresso{padding-top:31vh}
+/* Campo: un po' di spazio sopra la fila, così la neve sulle schede non viene tagliata (la fila scorre solo di lato) */
+:root[data-event-theme="inverno"] body[data-v53=campo] nav{padding-top:8px!important}

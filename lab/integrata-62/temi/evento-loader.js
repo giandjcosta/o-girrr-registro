@@ -26,6 +26,15 @@
       colore: '#111b38', escludi: /\/curva\.html$/, unica: true,
       edizioni: [['2026-12-25T00:00:00+01:00', 'natale'], ['2026-12-31T00:00:00+01:00', 'capodanno']] }
   ];
+  /* Regola fissa di Gianluca (29 novembre 2026), per la grafica normale e per TUTTE le skin, presenti e future: le file di schede che
+     scorrono di lato (Campo, Tabellone, Totogirrr, Albo, Carriera…) scorrono SOLO a destra e a sinistra, mai in alto e in basso.
+     overflow-y:clip toglie lo scorrimento verticale senza cambiare quello orizzontale; un tocco in verticale fa scorrere la pagina. */
+  try {
+    var fila = document.createElement('style'); fila.setAttribute('data-evento-regola', 'schede-solo-in-orizzontale');
+    fila.textContent = ':is(.chips,.seg,.v55-schede,.giornata-nav,[role=tablist],.nt-schede,.oro-scroll,.v53-pills,#tabs,.vv-seg,.fidg-tab,.frs,nav>.nvi,.matches,' +
+      'body[data-v53=campo] nav,.v55-striscia,.lab62-bar){overflow-y:clip!important;overscroll-behavior-y:auto}';
+    (document.head || document.documentElement).appendChild(fila);
+  } catch (e) {}
   try {
     var me = document.currentScript, base = me && me.src ? me.src : location.href;
     var q = new URLSearchParams(location.search), K = 'girrr-evento';
