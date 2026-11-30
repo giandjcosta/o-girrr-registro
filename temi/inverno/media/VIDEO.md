@@ -14,7 +14,7 @@ Provato il 30/11 sulle tre edizioni (fotogrammi) e con un video intero di Natale
 ## Suono (Gianluca, 30/11: le canzoni generate da Claude non vanno bene; brani e suoni li sceglie lui)
 Il montaggio è pronto, mancano solo i file. Finché non ci sono, il video usa musica ed effetti di sempre.
 
-Brani: `rilascio/video/musica/inverno.mp3` (**scelto da Gianluca il 30/11: «Winter Background» di Atlas Audio, Pixabay**, tempi in `inverno.tempi`), `natale.mp3`, `capodanno.mp3` (da scegliere). Con `<edizione>.tempi` si dice da dove parte sul logo della Coppa (`coppa=`) e dove finisce la musica (`fine=`).
+Brani: `rilascio/video/musica/inverno.mp3` (**scelto da Gianluca il 30/11: «Winter Background» di Atlas Audio, Pixabay**, tempi in `inverno.tempi`), `natale.mp3` (**scelto da Gianluca il 30/11: «Santa Magic Year Achievement Drums» di RED Productions, Pixabay**, tempi in `natale.tempi`), `capodanno.mp3` (da scegliere). Con `<edizione>.tempi` si dice da dove parte sul Campionato (`inizio=`), da dove sul logo della Coppa (`coppa=`) e dove finisce la musica (`fine=`).
 - Dall'inizio sui risultati, di nuovo dall'inizio sul logo della Coppa, gli ultimi 9 secondi sulla chiusura.
 - Almeno 40 secondi, con l'attacco forte nei primi 2.
 

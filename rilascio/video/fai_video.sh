@@ -32,15 +32,16 @@ fi
 # della Coppa, e in chiusura il finale del brano che scende fino al silenzio. Senza il file resta la musica di sempre.
 if [ -n "$SKIN" ] && [ -f "$QUI/musica/$SKIN.mp3" ]; then
   DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$QUI/musica/$SKIN.mp3")
-  # musica/<edizione>.tempi (facoltativo): coppa=SECONDI da cui parte sul logo della Coppa, fine=SECONDI in cui finisce la musica
-  T_COPPA=0; T_FINE=$DUR
+  # musica/<edizione>.tempi (facoltativo): inizio=SECONDI da cui parte sul Campionato, coppa=SECONDI da cui parte sul logo della Coppa, fine=SECONDI in cui finisce la musica
+  T_INIZIO=0; T_COPPA=0; T_FINE=$DUR
   if [ -f "$QUI/musica/$SKIN.tempi" ]; then
+    v=$(sed -n 's/^inizio=//p' "$QUI/musica/$SKIN.tempi"); [ -n "$v" ] && T_INIZIO=$v
     v=$(sed -n 's/^coppa=//p' "$QUI/musica/$SKIN.tempi"); [ -n "$v" ] && T_COPPA=$v
     v=$(sed -n 's/^fine=//p' "$QUI/musica/$SKIN.tempi"); [ -n "$v" ] && T_FINE=$v
   fi
   CODA=$(python3 -c "print('%.2f:%.2f'%(max(0,$T_FINE-9),$T_FINE))")
   C2=$(python3 -c "print('%.2f:%.2f'%($T_COPPA,$T_COPPA+20))")
-  python3 "$QUI/monta_musica.py" "$QUI/musica/$SKIN.mp3" "$MUTO" "$USCITA" \
+  python3 "$QUI/monta_musica.py" "$QUI/musica/$SKIN.mp3" "$MUTO" "$USCITA" --inizio "$T_INIZIO" \
     --dopo "$QUI/musica/$SKIN.mp3:$C2@$COPPA:1.0" \
     --dopo "$QUI/musica/$SKIN.mp3:$CODA@$FINE:1.0" \
     --coda 7 --effetti scene.json --sfuma 2.6 --edizione "$SKIN"
