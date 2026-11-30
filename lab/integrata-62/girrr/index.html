@@ -166,7 +166,7 @@ html body .wrap .cards>.c .go{grid-area:go;margin:0;white-space:nowrap}}
   <a class="cvw" id="cvw" href="curva.html"><div class="cvh"><span class="cvl"></span><div><b>Curva <i class="nd" id="cvd" hidden></i></b><span>Il social della lega</span></div></div><div class="cvp" id="cvp"></div><span class="cvg">ENTRA ›</span></a>
   
   <section class="mini" style="margin-top:14px"><a class="mn" href="notifiche.html"><div class="mi">🔔</div><div><b>Notifiche</b><span>Menu indipendente · Novità della Lega</span></div></a></section>
-<section class="mini" style="margin-top:14px"><a class="mn" id="mst" href="statistiche.html"><div class="mi">📊</div><div><b>Statistiche</b><span>Solo per te: chi entra e dove</span></div></a></section>
+<section class="mini" style="margin-top:14px"><a class="mn" id="mst" href="statistiche.html" hidden><div class="mi">📊</div><div><b>Statistiche</b><span>Solo per te: chi entra e dove</span></div></a></section>
   <div class="sp"><span>Gentilmente offerto da</span><div class="lg"><img src="../assets/loghi/sponsor-birra-contropiede.png" alt=""><img src="../assets/loghi/sponsor-pizzeria-fuorigioco.png" alt=""><img src="../assets/loghi/sponsor-bomber-gym-club.png" alt=""><img src="../assets/loghi/sponsor-amaro-del-mister.png" alt=""></div></div>
   <div class="foot">O Girrr · Fantacalcio 2026/27</div>
 </div>
@@ -190,6 +190,10 @@ function loginDaLink(d){var k=(location.hash||'').replace('#','').trim().toUpper
   if(ok){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}return ok}
 fetch('../data.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){d=window.CVPUB?CVPUB(d):d;
   loginDaLink(d);
+  /* Gianluca, 30/11: Statistiche solo per Oranje VC con il codice giusto (come nello Spogliatoio); per tutti gli altri e per l'ospite non compare */
+  (function(){var o={};try{o=JSON.parse(localStorage.getItem('fg')||'{}')||{}}catch(e){}var m=document.getElementById('mst');if(!m)return;
+   var lab=!!document.querySelector('script[src$="lab62.js"]');   /* nel Lab vale il codice di prova di ?squadra=, come nello Spogliatoio del Lab */
+   var ok=o.team==='Oranje VC'&&!!o.code&&((lab&&o.code==='codice-solo-del-test')||!!(d&&d.lock&&hshF('Oranje VC|'+String(o.code).toUpperCase())===d.lock['Oranje VC']));m.hidden=!ok;var sez=m.closest('section');if(sez)sez.hidden=!ok})();
   try{var u=CVB.ultimo(d,Date.now()),vs=+(localStorage.getItem('cv-ultimo')||0);if(u>vs)document.getElementById('cvd').hidden=false;document.getElementById('cvp').innerHTML=CVB.anteprima(d,Date.now(),2).map(function(x){return '<div><small>'+x.n.replace(/[<>&]/g,'')+'</small><p>'+x.x.replace(/[<>&]/g,'')+'</p></div>'}).join('')}catch(e){}
   try{var _u=new Date(d.updated+'T12:00:00'),_o=new Date();document.getElementById('agg').textContent=isNaN(_u)?'':(_u.toDateString()===_o.toDateString()?'Dati aggiornati oggi':'Dati aggiornati a '+_u.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}catch(e){}
   var L=d.cal.lega,pl=L.filter(function(g){return g.m.some(function(m){return m[4]!=='-'})});

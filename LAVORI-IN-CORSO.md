@@ -17,6 +17,9 @@ Stati: `Da fare` · `In corso` · `In prova nel Lab` · `Aspetta Gianluca` · `B
 
 Ultimo aggiornamento: 16 novembre 2026, Claude.
 
+## 30 novembre 2026 — Statistiche solo per Oranje VC anche nella Home (Gianluca)
+- **Scheda «Statistiche» della Home** · Claude · `In prova nel Lab` · prima compariva a tutte le squadre (era nascosta solo all'ospite); ora solo a Oranje VC con il codice giusto, come già nello Spogliatoio e nella pagina Statistiche. `lab/integrata-62/girrr/index.html` e `stadio/girrr/index.html` (nel Lab vale il codice di prova di `?squadra=`). Da portare sul sito con il prossimo rilascio, anche in `ufficiale/src/sito/`.
+
 ## 29 novembre 2026 — Standard del sito approvato (Gianluca)
 - **`STANDARD.md`** · Claude · `Approvato` · movimento (tendine 0,48 s, cambio di scheda e di pagina 0,32 s, tocco 0,15 s, una sola curva), scorrimento, pesi, grafica con `assets/base.css`, front-end, back-end, prove, cosa si tocca a mano. Prossimi passi, uno per rilascio: variabili del movimento e passaggio di tutte le transizioni; `assets/base.css`; prova delle file e delle tendine nei controlli delle PR; controllo dei pesi; alleggerire le immagini più pesanti (per prima la skin Inverno, oggi circa 5 MB, limite 2 MB).
 
