@@ -11,20 +11,24 @@ In `rilascio/video/remotion/`, accanto allo speciale Notte Tropicale, che resta 
 Prova: `SITO=COPIA_GH_PAGES GIORNATA=7 SKIN=natale SOLO_FOTOGRAMMI=1 node render.mjs CHROME` (fotogrammi), oppure `GIORNATA=7 SKIN=natale bash rilascio/video/fai_video.sh COPIA uscita.mp4` (video intero).
 Provato il 30/11 sulle tre edizioni (fotogrammi) e con un video intero di Natale: 36,5 s, 720×1280, audio presente.
 
-## Suono (fatto)
-Gianluca, 30/11: «facciamo una canzone per l'inverno, una per il Natale ed una per l'anno nuovo». Le compone
-`rilascio/video/canzoni_feste.py` con numpy e gli strumenti di `musica.py`: niente servizi a pagamento, niente diritti da chiedere.
-Le scrive in `rilascio/video/musica/inverno.mp3`, `natale.mp3` e `capodanno.mp3`: 49,6 s ciascuna, 128 battiti al minuto.
+## Suono (Gianluca, 30/11: le canzoni generate da Claude non vanno bene; brani e suoni li sceglie lui)
+Il montaggio è pronto, mancano solo i file. Finché non ci sono, il video usa musica ed effetti di sempre.
 
-| Edizione | Melodia | Suoni in più |
+Brani: `rilascio/video/musica/inverno.mp3`, `natale.mp3`, `capodanno.mp3`.
+- Dall'inizio sui risultati, di nuovo dall'inizio sul logo della Coppa, gli ultimi 9 secondi sulla chiusura.
+- Almeno 40 secondi, con l'attacco forte nei primi 2.
+
+Suoni: `rilascio/video/suoni/<edizione>/` (cartelle `inverno`, `natale`, `capodanno`). Ogni file presente prende il posto dell'effetto normale; quelli che mancano restano i soliti.
+
+| File | Dove suona | Al posto di |
 |---|---|---|
-| Winter | originale, La minore | sonagli della slitta |
-| Christmas | «Jingle Bells» (1857, pubblico dominio) | sonagli della slitta |
-| New Year | «Auld Lang Syne» (tradizionale) | fuochi d'artificio |
+| `apertura.mp3` | inizio del video, sopra il logo (in più) | — |
+| `logo-lega.mp3` | logo del Campionato | colpo secco |
+| `logo-coppa.mp3` | logo della Champions Cup | salita e colpo |
+| `whoosh.mp3` | ogni cambio di scena | fruscio |
+| `pop.mp3` | ogni partita che entra | pop |
+| `podio.mp3` | salita del podio | salita |
+| `finale.mp3` | «Tutto su O Girrr» | triplice fischio |
+| `atmosfera.mp3` | sotto tutto il video, molto basso | brusio dello stadio |
 
-`fai_video.sh` le usa come Vice City:
-- dall'inizio sui risultati;
-- di nuovo dall'inizio sul logo della Coppa;
-- gli ultimi 9 secondi, il finale con colpo e accordo lungo, sulla chiusura.
-
-Si possono cambiare con un brano scelto da Gianluca con lo stesso nome; per rifarle: `python3 rilascio/video/canzoni_feste.py`.
+Prova: `GIORNATA=7 SKIN=natale bash rilascio/video/fai_video.sh COPIA_GH_PAGES uscita.mp4`.

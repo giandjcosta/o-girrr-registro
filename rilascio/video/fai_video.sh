@@ -36,11 +36,11 @@ if [ -n "$SKIN" ] && [ -f "$QUI/musica/$SKIN.mp3" ]; then
   python3 "$QUI/monta_musica.py" "$QUI/musica/$SKIN.mp3" "$MUTO" "$USCITA" \
     --dopo "$QUI/musica/$SKIN.mp3:0.0:20.0@$COPPA:1.0" \
     --dopo "$QUI/musica/$SKIN.mp3:$CODA@$FINE:1.0" \
-    --coda 7 --effetti scene.json --sfuma 2.6
+    --coda 7 --effetti scene.json --sfuma 2.6 --edizione "$SKIN"
   rm -f "$MUTO"; exit 0
 fi
 python3 "$QUI/monta_musica.py" "$QUI/musica/campionato.mp3" "$MUTO" "$USCITA" \
   --dopo "$QUI/musica/coppa-victory.mp3:19.46:126.7@$COPPA:1.0" \
   --dopo "$QUI/musica/campionato.mp3:64.77:72.6@$FINE:1.0" \
-  --coda 7 --effetti scene.json
+  --coda 7 --effetti scene.json --edizione "${SKIN:-}"
 rm -f "$MUTO"
