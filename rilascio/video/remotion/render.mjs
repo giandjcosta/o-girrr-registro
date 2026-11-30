@@ -48,14 +48,22 @@ const TC = {}; cg.forEach(x => { x.m.forEach(m => { const r = m[5].split('-').ma
 const gir = {}; Object.values(TC).sort((a, b) => b.pt - a.pt || b.fp - a.fp).forEach(t => { (gir[t.g] = gir[t.g] || []).push({ n: t.n, pt: t.pt }); });
 const prossC = CU.find(x => x.n === nc + 1), bcS = prossC && cg.length ? scegli(prossC.m.map(m => [m[1], m[4]]), storia(cg, m => [m[1], m[2], m[3], m[4], m[5]], m => m[0])) : null;
 // 6.5 (Gianluca, 18 novembre): giornata 8 soltanto. SKIN=notte-tropicale forza la prova sulla 7, SKIN=off la disattiva.
-const speciale = process.env.SKIN === 'notte-tropicale' || (n === 8 && process.env.SKIN !== 'off');
-const props = { skin: speciale ? 'notte-tropicale' : null, cl: C.map(t => ({ n: t.n, pt: t.pt })), nc2: prossC ? prossC.n : null, bigC: bcS,  n, nc, m: g.m.map(m => ({ a: m[0], b: m[3], sc: m[4] })), mc: !gc ? [] : gc.m.map(m => ({ g: m[0], a: m[1], b: m[4], sc: m[5] })), c: C.slice(0, 3).map(t => ({ n: t.n, pt: t.pt })), gir, big: bmS };
+const speciale = process.env.SKIN === 'notte-tropicale' || (n === 8 && ['off', 'inverno', 'natale', 'capodanno'].indexOf(process.env.SKIN) < 0);
+// 6.9 (Gianluca, 30 novembre): skin Inverno nel video, come il Giornale. SKIN=inverno|natale|capodanno forza la prova.
+const INVERNO = { 10: 'inverno', 11: 'inverno', 12: 'natale', 13: 'capodanno' };
+const inv = ['inverno', 'natale', 'capodanno'].indexOf(process.env.SKIN) >= 0 ? process.env.SKIN : (!speciale && process.env.SKIN !== 'off' ? INVERNO[n] || null : null);
+const props = { skin: speciale ? 'notte-tropicale' : inv, cl: C.map(t => ({ n: t.n, pt: t.pt })), nc2: prossC ? prossC.n : null, bigC: bcS,  n, nc, m: g.m.map(m => ({ a: m[0], b: m[3], sc: m[4] })), mc: !gc ? [] : gc.m.map(m => ({ g: m[0], a: m[1], b: m[4], sc: m[5] })), c: C.slice(0, 3).map(t => ({ n: t.n, pt: t.pt })), gir, big: bmS };
 fs.mkdirSync('public', { recursive: true }); const LG = SITO + 'assets/loghi/';
 [['logo-lega-o-fant-a-girrr.png', 'logo-lega.png'], ['logo-cup-champions-cup.png', 'logo-coppa.png'], ['logo-tv-girrr-sport-live.png', 'tv-lega.png'], ['logo-tv-cup-girrr-live.png', 'tv-coppa.png']].forEach(([a, b]) => fs.copyFileSync(LG + a, 'public/' + b));
 if (speciale) {
  const foto = new URL('../../../temi/notte-tropicale/miami-palme.jpg', import.meta.url);
  if (!fs.existsSync(foto)) throw Error('Foto Notte Tropicale mancante: non generare un video incompleto');
  fs.copyFileSync(foto, 'public/miami-palme.jpg');
+}
+if (inv) {
+ const foto = new URL('../../../temi/inverno/foto/sfondo-' + (inv === 'inverno' ? 'winter' : inv) + '-v.webp', import.meta.url);
+ if (!fs.existsSync(foto)) throw Error('Sfondo della skin Inverno mancante: non generare un video incompleto');
+ fs.copyFileSync(foto, 'public/inverno-sfondo.webp');
 }
 const browserExecutable = process.argv[2] || null;   /* senza percorso Remotion scarica il suo Chrome (sul workflow) */
 const serveUrl = await bundle({ entryPoint: './src/index.jsx', publicDir: './public' });

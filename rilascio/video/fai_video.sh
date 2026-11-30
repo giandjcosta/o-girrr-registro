@@ -27,6 +27,18 @@ if [ "$SKIN" = "notte-tropicale" ] && [ -f "$QUI/musica/vice-city.mp3" ]; then
     --coda 7 --effetti scene.json --sfuma 2.6
   rm -f "$MUTO"; exit 0
 fi
+# 6.9 · Skin Inverno (Gianluca, 30 novembre 2026): ogni edizione ha il suo brano, musica/<edizione>.mp3 (inverno, natale,
+# capodanno), scelto da Gianluca come per Vice City: dall'inizio sui risultati del Campionato, di nuovo dall'inizio sul logo
+# della Coppa, e in chiusura il finale del brano che scende fino al silenzio. Senza il file resta la musica di sempre.
+if [ -n "$SKIN" ] && [ -f "$QUI/musica/$SKIN.mp3" ]; then
+  DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$QUI/musica/$SKIN.mp3")
+  CODA=$(python3 -c "print('%.1f:%.1f'%(max(0,$DUR-9),$DUR))")
+  python3 "$QUI/monta_musica.py" "$QUI/musica/$SKIN.mp3" "$MUTO" "$USCITA" \
+    --dopo "$QUI/musica/$SKIN.mp3:0.0:20.0@$COPPA:1.0" \
+    --dopo "$QUI/musica/$SKIN.mp3:$CODA@$FINE:1.0" \
+    --coda 7 --effetti scene.json --sfuma 2.6
+  rm -f "$MUTO"; exit 0
+fi
 python3 "$QUI/monta_musica.py" "$QUI/musica/campionato.mp3" "$MUTO" "$USCITA" \
   --dopo "$QUI/musica/coppa-victory.mp3:19.46:126.7@$COPPA:1.0" \
   --dopo "$QUI/musica/campionato.mp3:64.77:72.6@$FINE:1.0" \
