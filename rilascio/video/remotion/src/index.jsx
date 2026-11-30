@@ -16,9 +16,9 @@ const titolo65=(fontSize=64)=>({font:'italic 900 '+fontSize+'px '+EVENT_FONT.hea
 /* 6.9 · Skin Inverno anche nel video (Gianluca, 30 novembre 2026: «i video natalizi ed invernali dovrebbero aver la loro grafica
    ed il loro suono, come lo speciale GTA 6»). Giornate 10-11 Winter, 12 Christmas, 13 New Year (come il Giornale). */
 const INV = {
-  inverno: { nome: 'Winter Edition', c1: '#9fe8ff', c2: '#e9f8ff', velo: ['#06122bdd', '#0c2a5a66', '#06122bee'], luce: '#9fe8ff55' },
-  natale: { nome: 'Christmas Edition', c1: '#ffd166', c2: '#2fbf71', velo: ['#071a12dd', '#0d3a2466', '#120708ee'], luce: '#d6283955' },
-  capodanno: { nome: 'New Year 2027', c1: '#ffd166', c2: '#c9a7ff', velo: ['#0e0626dd', '#2a0c5266', '#0e0626ee'], luce: '#b07cff55' } };
+  inverno: { nome: 'Winter Edition', pt: { lega: 'linear-gradient(90deg,#123f7a,#2f7fc9,#6cc6f0)', coppa: 'linear-gradient(90deg,#16587e,#2aa6c9,#7fdcef)' }, c1: '#9fe8ff', c2: '#e9f8ff', velo: ['#06122bdd', '#0c2a5a66', '#06122bee'], luce: '#9fe8ff55' },
+  natale: { nome: 'Christmas Edition', pt: { lega: 'linear-gradient(90deg,#a3122a,#c9871f,#1d7a45)', coppa: 'linear-gradient(90deg,#1d7a45,#2a9d5c,#c9971f)' }, c1: '#ffd166', c2: '#2fbf71', velo: ['#071a12dd', '#0d3a2466', '#120708ee'], luce: '#d6283955' },
+  capodanno: { nome: 'New Year 2027', pt: { lega: 'linear-gradient(90deg,#4b1fa8,#8a4fe0,#c9952f)', coppa: 'linear-gradient(90deg,#2a5fb0,#6a4fe0,#a77be8)' }, c1: '#ffd166', c2: '#c9a7ff', velo: ['#0e0626dd', '#2a0c5266', '#0e0626ee'], luce: '#b07cff55' } };
 const EvInv = React.createContext(null);
 const invE = () => React.useContext(EvInv);
 const NomeInv = ({ size = 50, mt = 10 }) => { const v = invE(); return v ? <div style={{ position: 'relative', marginTop: mt, font: 'italic 900 ' + size + 'px ' + EVENT_FONT.head, letterSpacing: '.06em', textTransform: 'uppercase', background: 'linear-gradient(100deg,' + v.c2 + ',' + v.c1 + ')', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', filter: 'drop-shadow(0 4px 14px rgba(0,0,0,.45))' }}>{v.nome}</div> : null; };
@@ -69,10 +69,10 @@ const Apertura = ({ n, nc }) => { const special=speciale65(),f = useCurrentFrame
     <div style={{ font: F(900, 26), letterSpacing: '.22em', color: '#9fd0ff', marginTop: 8, opacity: interpolate(f, [32, 48], [0, 1], cl) }}>CHAMPIONS CUP · {nc}ª</div>
   </AbsoluteFill>; };
 
-const Partita = ({ x, i, t, girone }) => { const special=speciale65(),f = useCurrentFrame(), { fps } = useVideoConfig(), da = 14 + i * 9, s = spring({ frame: f - da, fps, config: { damping: 12, stiffness: 140 } }), r = x.sc.split('-').map(Number), A = TEMA[t].acc;
+const Partita = ({ x, i, t, girone }) => { const special=speciale65(),inv=invE(),f = useCurrentFrame(), { fps } = useVideoConfig(), da = 14 + i * 9, s = spring({ frame: f - da, fps, config: { damping: 12, stiffness: 140 } }), r = x.sc.split('-').map(Number), A = TEMA[t].acc;
   return <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', gap: 14, padding: '20px 22px', borderRadius: 20, background: 'rgba(255,255,255,.09)', borderLeft: `10px solid ${A}`, opacity: s, transform: `translateX(${(1 - s) * 200}px)` }}>
     <b style={{ font: F(800, 25), color: r[0] > r[1] ? ORO : CHIARO }}>{nm(x.a)}</b>
-    <span style={{ font: F(900, 48), color: CHIARO, background: special?COMP65[t]:'rgba(0,0,0,.28)', borderRadius: 14, padding: '2px 16px', minWidth: 140, textAlign: 'center' }}><Conta a={r[0]} da={da + 6} /> - <Conta a={r[1]} da={da + 6} /></span>
+    <span style={{ font: F(900, 48), color: CHIARO, background: special?COMP65[t]:inv?inv.pt[t]:'rgba(0,0,0,.28)', textShadow: inv ? '0 2px 8px rgba(0,0,0,.45)' : undefined, borderRadius: 14, padding: '2px 16px', minWidth: 140, textAlign: 'center' }}><Conta a={r[0]} da={da + 6} /> - <Conta a={r[1]} da={da + 6} /></span>
     <b style={{ font: F(800, 25), textAlign: 'right', color: r[1] > r[0] ? ORO : CHIARO }}>{nm(x.b)}</b>
     {girone && <i style={{ gridColumn: '1 / 4', font: F(800, 15), letterSpacing: '.2em', color: '#9fd0ff', fontStyle: 'normal', marginTop: -6 }}>GIRONE {x.g}</i>}</div>; };
 
