@@ -1,0 +1,65 @@
+name: Claude - Standard del sito
+# 6.9 (Claude, 30 novembre 2026; Gianluca, 30 novembre: «facciamo tutto ora»): i controlli di STANDARD.md in ogni Pull Request.
+# - Pesi (§ 3): solo i file nuovi o cambiati nella PR, così i file vecchi già online non bloccano nessuno.
+# - Movimento, file e scorrimento (§ 1, § 2, § 7): tutte le pagine di Lega e Stadio del Lab a 320, 390 e 1280 px,
+#   e le sorgenti ufficiali quando hanno già lo standard (assets/base.css, dalla 6.9 in poi).
+# Le prove non scrivono niente e non toccano il sito vero né il database.
+on:
+  pull_request:
+  push:
+    branches: ['claude/**', 'chatgpt/**', 'grok/**', 'vscode/**', 'gianluca/**']
+    paths:
+      - '.github/workflows/standard-qa.yml'
+      - 'prove/v69/**'
+      - 'lab/integrata-62/**'
+      - 'temi/**'
+      - 'rilascio/**'
+      - 'ufficiale/src/sito/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: standard-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pesi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow==11.0.0
+      - name: Pesi dei file nuovi o cambiati
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base="${BASE:-$(git merge-base origin/main HEAD)}"
+          git diff --name-only --diff-filter=AMR "$base" HEAD > "$RUNNER_TEMP/cambiati.txt"
+          python3 prove/v69/prova_pesi.py $(cat "$RUNNER_TEMP/cambiati.txt") /dev/null
+      - name: File già online sopra i limiti (solo avviso)
+        run: python3 prove/v69/prova_pesi.py --tutto temi
+  movimento:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Browser
+        run: |
+          npm install --no-save playwright@1.62.0
+          npx playwright install --with-deps chromium
+      - name: Lab · Movimento, file e scorrimento
+        run: node prove/v69/prova_standard.js lab/integrata-62
+      - name: Sorgenti ufficiali · Movimento, file e scorrimento
+        run: |
+          if [ -f ufficiale/src/sito/assets/base.css ]; then
+            node prove/v69/prova_standard.js ufficiale/src/sito
+          else
+            echo "Le sorgenti ufficiali non hanno ancora lo standard (arriva con la 6.9): controllo saltato."
+          fi
