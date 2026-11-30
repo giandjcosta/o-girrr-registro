@@ -17,8 +17,19 @@ Stati: `Da fare` · `In corso` · `In prova nel Lab` · `Aspetta Gianluca` · `B
 
 Ultimo aggiornamento: 16 novembre 2026, Claude.
 
+## 30 novembre 2026 — Verso la 7.0 (idee di Gianluca, da preparare nel Lab)
+Fino alla 7.0 solo aggiornamenti minori: 6.9.1 … 6.9.9 (Gianluca).
+- **Skin nuove già pronte** per il calendario di `temi/catalogo.json`: Primavera, Notte dello Scudetto, Halloween, Compleanno della lega. Ci vorranno giorni.
+- **Menu «Consigli e idee»**: consigli, reclami, pareri e idee nuove. Arrivano a Gianluca (email, notifica o messaggio: da decidere); lui li rivede e li segna come presi in considerazione.
+- **Un menu unico delle Regole** con i sottomenu, per vederle tutte. Le regole della Curva restano a parte.
+- **Una «i» in ogni pagina** con le informazioni di base: cosa c'è e come si usa.
+- **Altre idee di Claude**, da far decidere a Gianluca:
+  - ricerca unica in tutto il sito;
+  - novità della versione anche dentro la «i» della pagina;
+  - riepilogo settimanale nelle notifiche.
+
 ## 30 novembre 2026 — 6.9 «Il Girrr allo stesso passo»: lo standard in tutto il sito (Gianluca: «facciamo tutto ora»)
-- **6.9** · Claude · `In prova nel Lab` · ramo `claude/ogirrr-winter-edition-design-38mj6z` del registro, `lab/novita-6-9.html`, scaletta in `rilascio/r69/RILASCIO.md`, testo in `rilascio/r69/ANNUNCIO-BOZZA.md`. Movimento unico (0,15/0,32/0,48/0,6 s) in 56 file, `assets/base.css` in ogni pagina, PNG di tabelloni e copertine a 256 colori (`scripts/png_leggero.py`), release automatiche (`rilascio/r69/main/…/release-automatiche.yml` per il `main` del sito), controlli dello standard nelle PR (`standard-qa.yml`, `prove/v69/`), `ufficiale/src/sito/` allineato da solo (`ufficiale/allinea.py`). Prossimo passo: PR verso `main` del registro con la revisione di un altro assistente, poi tipo di versione (proposta: medio) e «Vai» di Gianluca, anche per il passaggio unico sui PNG già pubblicati. La 7.0 arriva con una novità visibile.
+- **6.9** · Claude · `Online` (30/11, `gh-pages` `b1e1a16`, sito `main` `3b6957b`, release v6.9 automatica) · ramo `claude/ogirrr-winter-edition-design-38mj6z` del registro, `lab/novita-6-9.html`, scaletta in `rilascio/r69/RILASCIO.md`, testo in `rilascio/r69/ANNUNCIO-BOZZA.md`. Movimento unico (0,15/0,32/0,48/0,6 s) in 56 file, `assets/base.css` in ogni pagina, PNG di tabelloni e copertine a 256 colori (`scripts/png_leggero.py`), release automatiche (`rilascio/r69/main/…/release-automatiche.yml` per il `main` del sito), controlli dello standard nelle PR (`standard-qa.yml`, `prove/v69/`), `ufficiale/src/sito/` allineato da solo (`ufficiale/allinea.py`). Prossimo passo: PR verso `main` del registro con la revisione di un altro assistente, poi tipo di versione (proposta: medio) e «Vai» di Gianluca, anche per il passaggio unico sui PNG già pubblicati. La 7.0 arriva con una novità visibile.
 - **Ritocchi del 30/11 nella 6.9** · Claude · `In prova nel Lab` · `rilascio/r69/ritocchi.py`: nomi dei Risultati del Tabellone verso `squadre.html#Nome`; fondo di «Le squadre» con la giornata e la data dei risultati e la data delle rose (la pagina era giusta: la 9ª giornata non è ancora calcolata); «Guest Mode» solo nella Home per 3 secondi, una volta per visita (ospite.js anche in Campo, app, Notifiche, Versioni per le regole dell'ospite); link «Apri il sito» del README con `?ospite=1` (deciso da Gianluca). Decisioni del 30/11: 6.9 media, `--girrr-lento` 0,6 s, alleggerimento una tantum dei PNG già pubblicati, PR con revisione di un altro assistente. Riordino: `COORDINAMENTO-6.0.md` in `storico/`.
 
 ## 30 novembre 2026 — Statistiche solo per Oranje VC anche nella Home (Gianluca)

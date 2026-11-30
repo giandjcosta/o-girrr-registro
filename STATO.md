@@ -1,7 +1,26 @@
 # Stato del progetto O Girrr (ultimi giorni — aggiornato 18 novembre 2026)
 
 
-## 30 novembre 2026 — In prova nel Lab: 6.9 «Il Girrr allo stesso passo» (Claude)
+## 30 novembre 2026 — ONLINE la 6.9 «Il Girrr allo stesso passo» (Claude, con il «Vai» di Gianluca)
+- **Sito `gh-pages` `b1e1a16`**: `rilascio/r69/applica.py` (60 file, poi 0) e `ritocchi.py` (31, poi 0). Dentro:
+  - movimento unico e `assets/base.css`;
+  - squadre dei Risultati verso «Le squadre»;
+  - data dei risultati chiara in «Le squadre»;
+  - «Guest Mode» solo per 3 s nella Home;
+  - Notte Tropicale tra le grafiche dello Spogliatoio;
+  - Carriera senza premi da 0 crediti;
+  - PNG dei riepiloghi a 256 colori (riepiloghi da 18 a 11 MB, passaggio unico approvato da Gianluca);
+  - README con il link da ospite;
+  - `versioni.json` con la 6.9 (media).
+- **Prove sul sito vero**: 14 pagine × 4 larghezze, senza scorrimento laterale né errori.
+- **Sito `main` `3b6957b`** (PR #35): `release-automatiche.yml`, README, `COORDINAMENTO-6.0.md` in `storico/`. Release create dal workflow: v6.9 (`b1e1a16`, l'ultima) e v6.8 (`131e06f`); la v6.8.1 c'era già.
+- **Registro** (PR #150, «merge commit»):
+  - `ufficiale/src/sito/` allineato (42 file, più `assets/base.css`);
+  - video della giornata delle feste: grafica Winter, Christmas e New Year, brani e suoni d'apertura scelti da Gianluca, musica continua e nessun salto senza Coppa;
+  - calendario delle skin e regola delle skin già usate.
+- **Per tornare indietro**: `git revert b1e1a16` su `gh-pages`, `git revert -m 1 3b6957b` sul `main` del sito, «Revert» della PR #150 del registro.
+
+## 30 novembre 2026 — Preparazione della 6.9 «Il Girrr allo stesso passo» (Claude)
 - Lo standard in tutto il sito, senza novità visibili (Gianluca: «La 7.0 quando avremo una modifica visibile»). `rilascio/r69/applica.py` su una copia di `gh-pages`: 59 file la prima volta, 0 la seconda; tutte le `transition` scritte a mano diventano `--girrr-tocco` (0,15 s), `--girrr-cambio` (0,32 s), `--girrr-tendina` (0,48 s) o `--girrr-lento` (0,6 s, proposta nuova) e le animazioni in JavaScript leggono `girrrMs()`; prima c'erano 23 durate diverse. `assets/base.css` in testa a ogni pagina. `scripts/png_leggero.py`: tabellone da 808 a 173 KB. Escluse Curva e skin.
 - Automatico: `standard-qa.yml` (prove `prove/v69/prova_standard.js` e `prova_pesi.py` in ogni PR), `release-automatiche.yml` per il `main` del sito (release vX.Y dalla cima di `versioni.json`, provata a secco: 6.8 → `131e06f`, 6.0 → `9c26f19`), `ufficiale/allinea.py` in `sincronizza-registro.yml`.
 - Prove: 28 pagine × 3 larghezze nel Lab e sulla copia del sito senza errori; prova su 16 schermi con `prove/prova_schermi_56.js`. Scaletta e ritorno indietro in `rilascio/r69/RILASCIO.md`.
