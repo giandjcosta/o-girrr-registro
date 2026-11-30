@@ -11,7 +11,7 @@
 <meta property="og:title" content="Spogliatoio · O Fant A Girrr">
 <meta property="og:description" content="Rosa, giornata, scambi, svincolati e infortunati della nostra lega di fantacalcio.">
 <meta name="description" content="Rosa, giornata, scambi, svincolati e infortunati della nostra lega di fantacalcio.">
-<script>(function(){var s='';try{s=(JSON.parse(localStorage.getItem('fg')||'{}')||{}).skin||''}catch(e){}if(!s){var m=document.cookie.match(/(?:^|; )gskin=([a-z]+)/);if(m)s=m[1]}if(s==='diretta')s='seriea';if(['girrr','stadio','viola','azzurro','seriea','campo'].indexOf(s)<0)s='girrr';document.documentElement.setAttribute('data-skin',s)})()</script>
+<script>(function(){var s='';try{s=(JSON.parse(localStorage.getItem('fg')||'{}')||{}).skin||''}catch(e){}if(!s){var m=document.cookie.match(/(?:^|; )gskin=([a-z]+)/);if(m)s=m[1]}if(s==='diretta')s='seriea';if(['girrr','stadio','viola','azzurro','seriea','campo','tropicale'].indexOf(s)<0)s='girrr';document.documentElement.setAttribute('data-skin',s)})()</script>
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Spogliatoio · O Fant A Girrr</title>
 <link rel="icon" type="image/png" href="assets/icone/scudo-64.png">
@@ -419,6 +419,9 @@ h2.sec{font-size:1.35rem;margin-block:18px 8px}
 :root[data-skin="girrr"]{--body:repeating-linear-gradient(115deg,rgba(255,255,255,.04) 0 36px,transparent 36px 72px),radial-gradient(1200px 700px at 80% -10%,#2c3f7c 0,#1d2a52 55%,#141d3d 100%)}
 :root[data-skin="stadio"]{--body:radial-gradient(900px 520px at 85% -8%,rgba(214,40,57,.26),transparent 62%),radial-gradient(1000px 640px at -10% 18%,rgba(61,147,214,.26),transparent 60%),linear-gradient(180deg,#2c3f7c,#1d2a52 45%,#141d3d)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:ease}
+/* 6.9 · Notte Tropicale, skin già usata (19–27 novembre), resta a scelta nello Spogliatoio (Gianluca, 30/11) */
+:root[data-skin="tropicale"]{--hl:#ff5ca8;--hl-ink:#1a0633;--hl-bg:rgba(255,92,168,.18);--hl-name:#00f0ff;--num:#00f0ff;--sel:#ff5ca8;--sel-ink:#1a0633;--glow:#ff5ca8;--or:#ff9f4a;--mid:#00f0ff;--head:linear-gradient(100deg,#2b1060,#5a1c8c 55%,#b2316e);--head-ink:#ffffff;--body:linear-gradient(180deg,rgba(14,6,38,.55),rgba(42,12,82,.72) 55%,rgba(14,6,38,.92)),url(temi/notte-tropicale/miami-palme.jpg) center/cover no-repeat;--bg:#140a33}
+:root[data-skin="tropicale"] header::after{background:linear-gradient(90deg,#e6953e,#ff5ca8,#00f0ff)}
 /* Grafica Lega: rosso e azzurro al posto di rosso e oro (Gianluca). Lo Stadio resta oro. Le schede e i pulsanti si alternano:
    la scheda scelta è rossa o azzurra secondo la posizione; Svincolati: ruolo rosso, ordine azzurro; Calendario: Classic League
    rossa, Champions Cup azzurra (come nel sito); tra due pulsanti vicini il secondo è azzurro. I colori dello stato («In dubbio»…) restano. */
@@ -547,7 +550,7 @@ function render(){
   document.getElementById('lg').textContent='Fantacalcio 2026/27 · '+D.league;
   document.getElementById('upd').textContent='Dati al '+new Date(D.updated).toLocaleDateString('it-IT',{day:'numeric',month:'long'})+' · Prossima: G'+D.round;
   if(LS.skin==='diretta')LS.skin='seriea';var SK=LS.skin||skinCk()||'girrr';document.documentElement.setAttribute('data-skin',SK);
-  document.getElementById('skin').innerHTML=[['girrr','Stile O Girrr · Lega'],['stadio','Stile O Girrr · Stadio'],['viola','Stile FantaLab'],['azzurro','Stile Leghe'],['seriea','Stile Serie A'],['campo','Stile Figurine']].map(function(x){return '<button data-skin="'+x[0]+'" aria-pressed="'+(SK===x[0])+'">'+x[1]+'</button>'}).join('');
+  document.getElementById('skin').innerHTML=[['girrr','Stile O Girrr · Lega'],['stadio','Stile O Girrr · Stadio'],['viola','Stile FantaLab'],['azzurro','Stile Leghe'],['seriea','Stile Serie A'],['campo','Stile Figurine'],['tropicale','Notte Tropicale']].map(function(x){return '<button data-skin="'+x[0]+'" aria-pressed="'+(SK===x[0])+'">'+x[1]+'</button>'}).join('');
   var ok=authed(),PUB={inj:1,fa:1,lega:1},OSP=false;try{OSP=sessionStorage.getItem('ospite')==='1'||/[?&]ospite\b/.test(location.search)}catch(e){}document.getElementById('tabs').hidden=false;document.getElementById('tabs').dataset.pubblico=ok?'0':'1';
   document.getElementById('who').innerHTML=ok?'<b class="name">'+esc(team)+'</b><button class="btn" id="out">Esci</button>':'';
   if(!ok){/* senza codice: Infortunati, Svincolati e Calendario sono pubblici (Gianluca, 13 novembre 2026) */if(!PUB[tab]&&!(tab==='entra'&&!OSP))tab=OSP?'inj':'entra';[].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.hidden=!(PUB[b.dataset.t]||(b.dataset.t==='entra'&&!OSP));b.setAttribute('aria-selected',b.dataset.t===tab)});app.innerHTML=tab==='entra'?vGate():tab==='inj'?vInj():tab==='fa'?vFa():vLega();enter=false;return}if(tab==='entra')tab='rosa';

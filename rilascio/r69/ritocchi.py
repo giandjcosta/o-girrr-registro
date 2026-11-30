@@ -9,6 +9,7 @@
    ospite.js si carica anche in Campo, Girrr Sport e Carriera, Notifiche e Versioni, per le regole dell'ospite (niente
    Totogirrr); la disposizione dei riquadri da ospite vale solo nella Home.
 4. Le squadre segue anche i cambi di squadra dopo «#» (tasto Indietro), senza ricaricare.
+5. Spogliatoio: «Notte Tropicale» tra le grafiche a scelta (regola: delle skin già usate resta la scelta nello Spogliatoio).
 Su una copia di gh-pages o su lab/integrata-62. Rieseguibile (seconda volta: «File cambiati: 0»); si ferma se un punto non c'è.
 Uso: python3 rilascio/r69/ritocchi.py CARTELLA
 """
@@ -34,6 +35,18 @@ OSP = [("if(!/\\/girrr\\/(index\\.html)?$/.test(location.pathname)||document.que
         ".osp-gm{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);z-index:60;box-shadow:0 2px 10px rgba(0,0,0,.3);pointer-events:none;animation:ospin var(--girrr-cambio,.32s) var(--girrr-curva,ease) both;transition:opacity var(--girrr-lento,.6s) var(--girrr-curva,ease);display:block;width:max-content;max-width:calc(100% - 32px);margin:0;"
         "}.osp-gm.via{opacity:0}@keyframes ospin{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}@media(prefers-reduced-motion:reduce){.osp-gm{animation:none;transition:none}}.osp-gm{"),
        (" if(!on)return;\n", " if(!on)return;\n if(/\\/girrr\\/(index\\.html)?$/.test(location.pathname))document.documentElement.classList.add('osp-home');\n")]
+# 5. Spogliatoio: la Notte Tropicale resta come grafica a scelta (Gianluca, 30/11: «delle skin già usate rimane solo la skin nello
+#    Spogliatoio come scelta»). Tema scuro come lo Stadio, con viola, rosa neon e ciano e le palme di Miami sullo sfondo.
+TROP_CSS = ('/* 6.9 · Notte Tropicale, skin già usata (19–27 novembre), resta a scelta nello Spogliatoio (Gianluca, 30/11) */\n'
+            ':root[data-skin="tropicale"]{--hl:#ff5ca8;--hl-ink:#1a0633;--hl-bg:rgba(255,92,168,.18);--hl-name:#00f0ff;--num:#00f0ff;'
+            '--sel:#ff5ca8;--sel-ink:#1a0633;--glow:#ff5ca8;--or:#ff9f4a;--mid:#00f0ff;'
+            '--head:linear-gradient(100deg,#2b1060,#5a1c8c 55%,#b2316e);--head-ink:#ffffff;'
+            '--body:linear-gradient(180deg,rgba(14,6,38,.55),rgba(42,12,82,.72) 55%,rgba(14,6,38,.92)),url(temi/notte-tropicale/miami-palme.jpg) center/cover no-repeat;--bg:#140a33}\n'
+            ':root[data-skin="tropicale"] header::after{background:linear-gradient(90deg,#e6953e,#ff5ca8,#00f0ff)}\n')
+SPO = [("if([\'girrr\',\'stadio\',\'viola\',\'azzurro\',\'seriea\',\'campo\'].indexOf(s)<0)s=\'girrr\'",
+        "if([\'girrr\',\'stadio\',\'viola\',\'azzurro\',\'seriea\',\'campo\',\'tropicale\'].indexOf(s)<0)s=\'girrr\'"),
+       ("[\'campo\',\'Stile Figurine\']].map(", "[\'campo\',\'Stile Figurine\'],[\'tropicale\',\'Notte Tropicale\']].map("),
+       ("/* Grafica Lega: rosso e azzurro al posto di rosso e oro (Gianluca).", TROP_CSS + "/* Grafica Lega: rosso e azzurro al posto di rosso e oro (Gianluca).")]
 PAGINE_SENZA = ('campo.html', 'app.html', 'notifiche.html', 'versioni.html')
 
 
@@ -73,6 +86,7 @@ def main(argv):
             t = p.read_text(encoding='utf-8'); t2 = re.sub(r'ospite\.js\?v=\d+', 'ospite.js?v=' + V, t)
             if t2 != t:
                 p.write_text(t2, encoding='utf-8'); c.add(str(p))
+    cambia(s / 'index.html', SPO, c)
     print('File cambiati:', len(c))
 
 

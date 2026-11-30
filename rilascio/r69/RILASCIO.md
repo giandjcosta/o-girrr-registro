@@ -21,7 +21,7 @@ Escluse di proposito: la Curva (`curva.html`, `curva-os.*`, app a sé, STANDARD.
 ## Scaletta (dopo il «Vai»)
 1. Copia fresca di `gh-pages` del sito: `git pull --rebase`.
 2. `python3 rilascio/r69/applica.py COPIA` → «File cambiati: 59» circa; seconda volta → «File cambiati: 0».
-   Poi `python3 rilascio/r69/ritocchi.py COPIA` (stesso controllo, 30 file): nomi dei Risultati verso «Le squadre», data in fondo a «Le squadre», «Guest Mode» solo nella Home, per 3 secondi.
+   Poi `python3 rilascio/r69/ritocchi.py COPIA` (stesso controllo, 30 file): nomi dei Risultati verso «Le squadre», data in fondo a «Le squadre», «Guest Mode» solo nella Home, per 3 secondi, «Notte Tropicale» tra le grafiche dello Spogliatoio.
    Nel `README.md` di `gh-pages` e di `main`: «Apri il sito» con `https://giandjcosta.github.io/o-fant-a-girrr/girrr/?ospite=1`, così chi arriva dal repository entra da ospite (deciso da Gianluca il 30/11).
 3. Passaggio unico sulle immagini già pubblicate (file dei workflow; approvato da Gianluca il 30/11):
    `cd COPIA && python3 -I scripts/png_leggero.py riepiloghi/tabellone-*.png riepiloghi/copertine/*.png` (circa 9 MB in meno).

@@ -1,20 +1,39 @@
 {
- "nota": "Negozio delle skin di O Girrr (Gianluca, 17 novembre 2026: «terremo uno store per le skin, così se le occasioni si ripetono le riusiamo»). Ogni skin vive in temi/<id>/ e ha una riga in EVENTI di temi/evento-loader.js. Una skin archiviata non si accende più da sola ma si prova sempre a mano con ?evento=<id>. Per rimetterla: nuove date in evento-loader.js (o ogniAnno) e rilascio con il «Vai» di Gianluca.",
+ "nota": "Negozio delle skin di O Girrr (Gianluca, 17 novembre 2026: «terremo uno store per le skin, così se le occasioni si ripetono le riusiamo»). Ogni skin vive in temi/<id>/ e ha una riga in EVENTI di temi/evento-loader.js. Una skin archiviata non si accende più da sola ma si prova sempre a mano con ?evento=<id>. Per rimetterla: nuove date in evento-loader.js (o ogniAnno) e rilascio con il «Vai» di Gianluca. Regola di Gianluca (30 novembre 2026): una skin già usata non torna in tutto il sito; resta solo come grafica a scelta nello Spogliatoio (Spogliatoio › Grafica). Calendario dell'anno deciso il 30 novembre: Inverno ogni anno, Primavera per una settimana, Notte dello Scudetto a fine stagione, Halloween e Compleanno della lega ogni anno, edizioni speciali a sorpresa decise di volta in volta.",
  "skin": [
   {
    "id": "notte-tropicale",
    "nome": "Notte Tropicale",
    "occasione": "Edizione speciale per l'uscita di un grande gioco ambientato a Miami",
-   "date": "19–27 novembre 2026 (dalle 00:00 del 19 alle 23:59 del 27, ora italiana)",
-   "stato": "In prova nel Lab",
+   "date": "19–27 novembre 2026 (usata). Ora: grafica a scelta nello Spogliatoio (Spogliatoio › Grafica › Notte Tropicale), dalla 6.9.",
+   "stato": "Usata · Resta nello Spogliatoio",
    "descrizione": "Grafica unica per tutti (niente Lega o Stadio): foto vere di Miami al tramonto e di notte, titoli in stampatello inclinato e corsivo al neon, riquadri obliqui con angoli morbidi, viola pieno, Campionato arancio-rosa-rosso e Champions Cup ciano-lilla. In Home big match, classifica e numeri della stagione.",
    "cartella": "temi/notte-tropicale/",
-   "anteprime": ["temi/notte-tropicale/anteprima-telefono.jpg", "temi/notte-tropicale/anteprima-pc.jpg"],
+   "anteprime": [
+    "temi/notte-tropicale/anteprima-telefono.jpg",
+    "temi/notte-tropicale/anteprima-pc.jpg"
+   ],
    "prova": [
-    ["Home", "lab/integrata-62/girrr/index.html?evento=notte-tropicale"],
-    ["Tabellone", "lab/integrata-62/girrr/tabellone.html?evento=notte-tropicale"],
-    ["Campo", "lab/integrata-62/girrr/campo.html?evento=notte-tropicale"],
-    ["Totogirrr", "lab/integrata-62/girrr/totogirrr.html?evento=notte-tropicale"]
+    [
+     "Spogliatoio",
+     "lab/integrata-62/index.html"
+    ],
+    [
+     "Home",
+     "lab/integrata-62/girrr/index.html?evento=notte-tropicale"
+    ],
+    [
+     "Tabellone",
+     "lab/integrata-62/girrr/tabellone.html?evento=notte-tropicale"
+    ],
+    [
+     "Campo",
+     "lab/integrata-62/girrr/campo.html?evento=notte-tropicale"
+    ],
+    [
+     "Totogirrr",
+     "lab/integrata-62/girrr/totogirrr.html?evento=notte-tropicale"
+    ]
    ],
    "varianti": "Sfondo: ?evento-sfondo=notte (Ocean Drive di notte), tramonto, scena (disegnata). Parti messe da parte: ?evento-extra=barra,menu.",
    "crediti": "temi/notte-tropicale/CREDITI.md"
@@ -23,27 +42,83 @@
    "id": "inverno",
    "nome": "Inverno",
    "occasione": "Periodo delle feste: Winter Edition, Christmas Edition e New Year 2027",
-   "date": "1° dicembre 2026 – 6 gennaio 2027 (ora italiana): Winter 1–24 dicembre, Christmas 25–30 dicembre, New Year dal 31 dicembre al 6 gennaio",
+   "date": "1° dicembre 2026 – 6 gennaio 2027 (ora italiana): Winter 1–24 dicembre, Christmas 25–30 dicembre, New Year dal 31 dicembre al 6 gennaio. Torna ogni anno con le stesse date (Gianluca, 30/11): dal prossimo inverno con «ogniAnno» in evento-loader.js.",
    "stato": "In prova nel Lab",
    "descrizione": "Grafica unica per tutti con il kit «Glacial Core» disegnato con Gemini: riquadri con la cornice di ghiaccio, schede di ghiaccio, scelta rossa (Campionato), azzurra (Champions Cup) o d'oro, giornate nei cerchi di ghiaccio, pulsanti d'oro con la neve. Sfondo dello stadio innevato, logo e colori diversi per ogni edizione (navy e ghiaccio, verde abete, viola), entrata con il logo una volta per edizione. Curva esclusa.",
    "cartella": "temi/inverno/",
    "anteprime": [],
    "prova": [
-    ["Home", "lab/integrata-62/girrr/index.html?evento=inverno"],
-    ["Tabellone", "lab/integrata-62/girrr/tabellone.html?evento=inverno"],
-    ["Campo", "lab/integrata-62/girrr/campo.html?evento=inverno"],
-    ["Totogirrr", "lab/integrata-62/girrr/totogirrr.html?evento=inverno"]
+    [
+     "Home",
+     "lab/integrata-62/girrr/index.html?evento=inverno"
+    ],
+    [
+     "Tabellone",
+     "lab/integrata-62/girrr/tabellone.html?evento=inverno"
+    ],
+    [
+     "Campo",
+     "lab/integrata-62/girrr/campo.html?evento=inverno"
+    ],
+    [
+     "Totogirrr",
+     "lab/integrata-62/girrr/totogirrr.html?evento=inverno"
+    ]
    ],
    "varianti": "Edizioni a mano: ?evento-sfondo=premium (Winter), natale (Christmas), capodanno (New Year). Entrata di nuovo: ?evento-entrata=1.",
    "crediti": "temi/inverno/CREDITI.md"
   },
   {
-   "id": "anno-nuovo",
-   "nome": "Anno nuovo",
-   "occasione": "Da fare: idea di Gianluca per Capodanno",
-   "date": "Da decidere",
+   "id": "primavera",
+   "nome": "Primavera",
+   "occasione": "Una settimana di primavera, con Pasqua",
+   "date": "22–29 marzo 2027 (Pasqua il 28, Pasquetta il 29): una settimana sola (Gianluca, 30/11)",
    "stato": "Idea",
-   "descrizione": "Skin per l'anno nuovo: ancora da disegnare.",
+   "descrizione": "Skin leggera per una settimana: colori pastello, fiori e luce di primavera. Giornale, Radio e Curva con gli auguri di Pasqua.",
+   "cartella": "",
+   "anteprime": [],
+   "prova": []
+  },
+  {
+   "id": "scudetto",
+   "nome": "Notte dello Scudetto",
+   "occasione": "Fine della stagione: chi vince il Campionato",
+   "date": "Ultima settimana del Campionato 2026/27 (maggio 2027, date da fissare con il calendario della Serie A)",
+   "stato": "Idea",
+   "descrizione": "Oro e trofeo per la festa di fine stagione: in Home il campione e il podio, poi la grafica resta a scelta nello Spogliatoio. Giornale, Radio e Curva per la festa.",
+   "cartella": "",
+   "anteprime": [],
+   "prova": []
+  },
+  {
+   "id": "halloween",
+   "nome": "Halloween",
+   "occasione": "Ogni anno, a fine ottobre",
+   "date": "25 ottobre – 1° novembre, ogni anno",
+   "stato": "Idea",
+   "descrizione": "Notte, zucche, arancio e viola. Giornale, Radio e Curva con l'occasione.",
+   "cartella": "",
+   "anteprime": [],
+   "prova": []
+  },
+  {
+   "id": "compleanno",
+   "nome": "Compleanno della lega",
+   "occasione": "Ogni anno, per l'anniversario della lega (dal 2020/21)",
+   "date": "Una settimana, ogni anno: data dell'anniversario da confermare con Gianluca",
+   "stato": "Idea",
+   "descrizione": "La storia della lega in primo piano: Albo d'oro, record e le stagioni passate.",
+   "cartella": "",
+   "anteprime": [],
+   "prova": []
+  },
+  {
+   "id": "speciali",
+   "nome": "Edizioni speciali",
+   "occasione": "A sorpresa, come la Notte Tropicale",
+   "date": "Decise di volta in volta (uscita di un gioco, un evento)",
+   "stato": "Idea",
+   "descrizione": "Fuori calendario: si decidono quando arriva l'occasione. Dopo l'uso restano come grafica a scelta nello Spogliatoio.",
    "cartella": "",
    "anteprime": [],
    "prova": []
