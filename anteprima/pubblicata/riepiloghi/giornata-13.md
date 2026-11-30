@@ -1,6 +1,6 @@
 # Riepilogo giornata 13 di Serie A
 
-Lega O FANT A GIRRR. Dati aggiornati al 2026-11-28.
+Lega O FANT A GIRRR. Dati aggiornati al 2026-11-30.
 
 ## Partite della giornata
 
@@ -62,37 +62,42 @@ Notizie pubbliche, senza indicare di chi e' ogni giocatore.
 
 | Giocatore | Squadra | Motivo | Rientro | Giornata |
 |---|---|---|---|---|
+| Raspadori | Atalanta | Sovraccarico al flessore della coscia destra | Prossimo turno | Salta |
 | Carnesecchi | Atalanta | Lesione del menisco mediale del ginocchio sinistro | Inizio gennaio | Salta |
-| Holm | Bologna | Problema al tendine della coscia destra | Fine febbraio | Salta |
 | Miranda J. | Bologna | Lesione di primo grado al bicipite femorale | Fine novembre | Salta |
+| Holm | Bologna | Problema al tendine della coscia destra | Fine febbraio | Salta |
 | Rodriguez Je. | Como | Problema muscolare al quadricipite alto | Seconda metà di dicembre | In dubbio |
 | Kean | Como | Problema osseo alla gamba destra | Da valutare | In dubbio |
 | Viery | Fiorentina | Infortunio | Seconda metà di dicembre | Salta |
 | Ostigard | Genoa | Infortunio | Da valutare | In dubbio |
+| Baldanzi | Genoa | Infortunio | Da valutare | In dubbio |
 | Colombo | Genoa | Lesione del legamento crociato anteriore del ginocchio | Da valutare | Salta |
-| Bastoni | Inter | Risentimento al quadricipite della coscia sinistra | Metà dicembre | Salta |
-| Calhanoglu | Inter | Risentimento muscolare ai flessori della coscia destra | Seconda metà di dicembre | Salta |
 | Bonny | Inter | Risentimento muscolare ai flessori della coscia destra | Inizio dicembre | Salta |
-| Grabara | Juventus | Lesione al crociato anteriore del ginocchio destro | Da aprile | Salta |
+| Calhanoglu | Inter | Risentimento muscolare ai flessori della coscia destra | Seconda metà di dicembre | Salta |
+| Bastoni | Inter | Risentimento al quadricipite della coscia sinistra | Metà dicembre | Salta |
+| Martinez Jo. | Inter | Contusione alla gamba | Da valutare | In dubbio |
 | Yildiz | Juventus | Problema al piede | Fine dicembre | Salta |
+| Grabara | Juventus | Lesione al crociato anteriore del ginocchio destro | Da aprile | Salta |
+| Gonzalez N. | Juventus | Problema muscolare al polpaccio destro che lo | Da valutare | In dubbio |
 | Tavares N. | Lazio | Infortunio | Metà dicembre | Salta |
 | Marusic | Lazio | Fastidio muscolare alla gamba | Da valutare | Salta |
 | Taylor K. | Lazio | Infortunio | Da valutare | In dubbio |
 | Sutalo J. | Lazio | Lesione muscolare di secondo grado al flessore | Fine dicembre | Salta |
-| Saelemaekers | Milan | Problema alla caviglia destra e operata il | Da febbraio | Salta |
 | Chukwueze | Milan | Rottura del tendine del muscolo tensore della | Da aprile | Salta |
-| Modric | Milan | Risentimento muscolare alla coscia e a forte | Da valutare | In dubbio |
-| Badiashile | Napoli | Lesione distrattiva di medio grado del retto | Fine novembre | Salta |
-| Santos A. | Napoli | Lesione distrattiva di medio grado del bicipite | Prima metà di dicembre | Salta |
+| Modric | Milan | Risentimento muscolare alla coscia e assente lunedì | Prossimo turno | In dubbio |
+| Saelemaekers | Milan | Problema alla caviglia destra e operata il | Da febbraio | Salta |
+| Bartesaghi | Milan | Infortunio | Da valutare | In dubbio |
+| Pavlovic | Milan | Noie fisiche e assente anche lunedì a | Prossimo turno | In dubbio |
 | De Bruyne | Napoli | Affaticamento muscolare alla gamba e verso il | Prossimo turno | Salta |
-| Vergara | Napoli | Lesione di alto grado del bicipite femorale | Da febbraio | Salta |
+| Santos A. | Napoli | Lesione distrattiva di medio grado del bicipite | Prima metà di dicembre | Salta |
+| Badiashile | Napoli | Lesione distrattiva di medio grado del retto | Fine novembre | Salta |
 | Di Lorenzo | Napoli | Lesione distrattiva del muscolo adduttore lungo della | Fine novembre | Salta |
+| Lobotka | Napoli | Lesione della sindesmosi tibio-peroneale senza instabilità | Metà dicembre | Salta |
 | Buongiorno | Napoli | Operato nella seconda metà di luglio al | Fine dicembre | Salta |
 | Meret | Napoli | Frattura della quinta vertebra lombare e ipotizziamo | Da gennaio | Salta |
-| Lobotka | Napoli | Lesione della sindesmosi tibio-peroneale senza instabilità | Metà dicembre | Salta |
+| Vergara | Napoli | Lesione di alto grado del bicipite femorale | Da febbraio | Salta |
 | Romero D. | Parma | Lussazione acromion-claveare della spalla destra | Metà dicembre | Salta |
 | Rensch | Roma | Lesione di primo grado dell'adduttore lungo di | Seconda metà di dicembre | Salta |
-| Volpato | Sassuolo | Problema muscolare alla gamba | Prossimo turno | Salta |
 | Adzic | Sassuolo | Fastidio al ginocchio (gli accertamenti diagnostici hanno | Da valutare | Salta |
 | Ismajli | Torino | Distrazione di basso grado agli adduttori della | Seconda metà di dicembre | Salta |
 | Belghali | Torino | Infiammazione al ginocchio e fuori causa per | Da valutare | In dubbio |
@@ -108,9 +113,9 @@ Punteggio: piu' e' alto, piu' conviene. Unisce valore e probabilita' di giocare.
 | Giocatore | Squadra | Stato | Avversario | Punteggio |
 |---|---|---|---|---|
 | Perri | Torino | Titolare | Lazio (C) | 56 |
-| Tornqvist | Monza | Titolare, ballottaggio | Roma (T) | 42 |
-| Daffara | Parma | Titolare | Frosinone (T) | 21 |
-| Thiam | Monza | Riserva, ballottaggio | Roma (T) | 21 |
+| Tornqvist | Monza | Panchina | Roma (T) | 35 |
+| Daffara | Parma | Titolare | Frosinone (T) | 28 |
+| Thiam | Monza | Titolare | Roma (T) | 28 |
 | Happonen | Bologna | Fuori | Venezia (T) | 15 |
 
 ### Difensori
@@ -120,28 +125,28 @@ Punteggio: piu' e' alto, piu' conviene. Unisce valore e probabilita' di giocare.
 | Hainaut | Venezia | Titolare | Bologna (C) | 84 |
 | Veiga D. | Lecce | Titolare | Atalanta (C) | 73 |
 | Zè Pedro | Cagliari | Titolare | Milan (C) | 73 |
-| Abankwah | Udinese | Titolare | Fiorentina (C) | 71 |
-| Troilo | Parma | Titolare | Frosinone (T) | 71 |
+| Abankwah | Udinese | Titolare | Fiorentina (C) | 72 |
+| Troilo | Parma | Titolare | Frosinone (T) | 70 |
 
 ### Centrocampisti
 
 | Giocatore | Squadra | Stato | Avversario | Punteggio |
 |---|---|---|---|---|
-| Schmid | Frosinone | Titolare | Parma (C) | 90 |
+| Schmid | Frosinone | Titolare | Parma (C) | 89 |
 | Romano | Cagliari | Titolare | Milan (C) | 79 |
 | Pobega | Bologna | Titolare | Venezia (T) | 77 |
 | Matic | Sassuolo | Titolare | Napoli (C) | 73 |
-| Perez K. | Venezia | Titolare | Bologna (C) | 70 |
+| Masini | Frosinone | Titolare | Parma (C) | 70 |
 
 ### Attaccanti
 
 | Giocatore | Squadra | Stato | Avversario | Punteggio |
 |---|---|---|---|---|
 | Ghedjemis | Frosinone | Titolare | Parma (C) | 76 |
-| Robinson J. | Monza | Titolare | Roma (T) | 76 |
-| Lontani | Parma | Riserva, ballottaggio | Frosinone (T) | 50 |
+| Robinson J. | Monza | Titolare | Roma (T) | 73 |
+| Lontani | Parma | Panchina | Frosinone (T) | 50 |
 | N'Dri | Lecce | Titolare | Atalanta (C) | 44 |
-| Nzola | Cagliari | Titolare, ballottaggio | Milan (C) | 36 |
+| Bobcek | Frosinone | Titolare | Parma (C) | 37 |
 
 ## Correzioni da controllare
 
