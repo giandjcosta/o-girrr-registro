@@ -1,6 +1,11 @@
 # Stato del progetto O Girrr (ultimi giorni — aggiornato 18 novembre 2026)
 
 
+## 30 novembre 2026 — In prova nel Lab: 6.9 «Il Girrr allo stesso passo» (Claude)
+- Lo standard in tutto il sito, senza novità visibili (Gianluca: «La 7.0 quando avremo una modifica visibile»). `rilascio/r69/applica.py` su una copia di `gh-pages`: 59 file la prima volta, 0 la seconda; tutte le `transition` scritte a mano diventano `--girrr-tocco` (0,15 s), `--girrr-cambio` (0,32 s), `--girrr-tendina` (0,48 s) o `--girrr-lento` (0,6 s, proposta nuova) e le animazioni in JavaScript leggono `girrrMs()`; prima c'erano 23 durate diverse. `assets/base.css` in testa a ogni pagina. `scripts/png_leggero.py`: tabellone da 808 a 173 KB. Escluse Curva e skin.
+- Automatico: `standard-qa.yml` (prove `prove/v69/prova_standard.js` e `prova_pesi.py` in ogni PR), `release-automatiche.yml` per il `main` del sito (release vX.Y dalla cima di `versioni.json`, provata a secco: 6.8 → `131e06f`, 6.0 → `9c26f19`), `ufficiale/allinea.py` in `sincronizza-registro.yml`.
+- Prove: 28 pagine × 3 larghezze nel Lab e sulla copia del sito senza errori; prova su 16 schermi con `prove/prova_schermi_56.js`. Scaletta e ritorno indietro in `rilascio/r69/RILASCIO.md`.
+
 ## 30 novembre 2026 — ONLINE la 6.8.1 «La neve più leggera» (Claude, con il «Vai» di Gianluca)
 - **Sito `gh-pages` `3d1d928`** (`rilascio/r681/applica.py`, seconda passata 0 file): CSS della skin Inverno compatto, `temi/inverno/inverno.css` (357 byte) carica `inverno-a.css` e `inverno-b.css` (43 KB ciascuno) al posto del foglio da 128 KB; stessi stili calcolati (198 casi confrontati). `versioni.json` con la 6.8.1 (minore). Revisione della PR #149 del registro: punti 1-3 corretti, il 4 ritirato da Gianluca. Prove sul sito vero: 168 casi senza scorrimento laterale né errori nuovi. Per tornare indietro: `git revert 3d1d928` su `gh-pages`.
 

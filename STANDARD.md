@@ -18,7 +18,7 @@ Perché esiste: il sito è diventato grande (53 pagine × 2 grafiche, 113 file d
 ---
 
 ## 1. Movimento (transizioni e animazioni)
-Le variabili stanno in `temi/evento-loader.js` (attivo in tutte le pagine, anche senza skin). Quando ci sarà il file comune `assets/base.css` (§ 4) passeranno lì.
+Le variabili stanno in `temi/evento-loader.js` (attivo in tutte le pagine, anche senza skin) e, dalla 6.9, anche nel file comune `assets/base.css` (§ 4). In JavaScript i millisecondi si leggono con `girrrMs('cambio')` (e `tendina`, `pagina`, `tocco`, `lento`), mai scritti a mano.
 
 | Cosa si muove | Variabile | Valore |
 |---|---|---|
@@ -26,6 +26,7 @@ Le variabili stanno in `temi/evento-loader.js` (attivo in tutte le pagine, anche
 | Cambio di scheda e di contenuto (Classifica → Risultati, Campionato → Champions Cup) | `--girrr-cambio` | 0,32 s |
 | Cambio di pagina (dissolvenza) | `--girrr-pagina` | 0,32 s |
 | Risposta al tocco (pulsante premuto, scheda che si accende) | `--girrr-tocco` | 0,15 s |
+| Movimenti lunghi dei dati (barre dei grafici, colori del Tabellone che cambiano) | `--girrr-lento` | 0,6 s (proposta della 6.9, da confermare con il «Vai» di Gianluca) |
 | Andamento di tutti i movimenti | `--girrr-curva` | `cubic-bezier(.22,.61,.36,1)` |
 
 - Si anima solo `opacity`, `transform` e `grid-template-rows` (le tendine). Mai `width`, `top`, `left`, `margin` o `height` misurata in JavaScript, salvo le tendine di `v55/ui.js`.
@@ -87,7 +88,8 @@ Prima di ogni consegna, sempre:
 | Prova | Cosa controlla | Strumento |
 |---|---|---|
 | Schermi | 320 → TV, nessuno scorrimento laterale, nessun errore in console | `prove/prova_schermi_56.js` |
-| File e tendine | nessuna fila che scorre in verticale; tendine alla velocità unica | prova delle file (da mettere in `prove/`) |
+| File, tendine e movimento | nessuna fila che scorre in verticale; ogni durata è un valore unico; tutte le pagine a 320, 390 e 1280 px | `prove/v69/prova_standard.js` (anche nelle PR) |
+| Pesi | file nuovi o cambiati entro i limiti del § 3 | `prove/v69/prova_pesi.py` (anche nelle PR) |
 | Tocco vero sul telefono | posizioni e scorrimenti con `touchscreen.tap` | Playwright |
 | Skin | accensione e spegnimento per data, edizioni | `temi/prova_evento.js` |
 | Calcoli | risultati attesi su dati fissi | `prove/prova_*.py` |
@@ -111,8 +113,8 @@ Prima di ogni consegna, sempre:
 ---
 
 ## Da fare per mettere in pratica lo standard (un passo per rilascio)
-1. Variabili del movimento `--girrr-cambio`, `--girrr-pagina`, `--girrr-tocco` e passaggio di tutte le transizioni (dopo le tendine, già fatte nel Lab).
-2. `assets/base.css` con colori, caratteri, spazi e componenti; le pagine nuove lo usano da subito.
-3. Prova delle file e delle tendine in `prove/` e nei controlli automatici delle PR.
-4. Controllo dei pesi nei controlli delle PR (immagini sopra soglia segnalate).
-5. Alleggerire le immagini già online più pesanti.
+1. ~~Variabili del movimento e passaggio di tutte le transizioni~~: 6.9 (`rilascio/r69/applica.py`; Curva e skin escluse, § 2).
+2. ~~`assets/base.css` con colori, caratteri, spazi e componenti~~: 6.9; le pagine nuove lo usano da subito.
+3. ~~Prova delle file e delle tendine nei controlli delle PR~~: 6.9 (`prove/v69/prova_standard.js`, workflow `standard-qa.yml`).
+4. ~~Controllo dei pesi nelle PR~~: 6.9 (`prove/v69/prova_pesi.py`, solo i file nuovi o cambiati).
+5. Alleggerire le immagini già online più pesanti: dalla 6.9 tabelloni e copertine nascono leggeri (`scripts/png_leggero.py`); restano i PNG già pubblicati (passaggio unico al rilascio, con il «Vai»), i PDF del Giornale e `curva-banca.js`, `notte-tropicale.css`, `entrata-b.css` sopra i 60 KB.

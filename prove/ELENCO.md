@@ -125,5 +125,7 @@ Chi aggiunge una prova aggiunge la sua riga. Prima stesura generata dai commenti
 | `v66/prova_scambi_app.py` | Claude, 24 novembre 2026: prove di calcoli/scambi_app.py (scambi nell'app, 6.6) senza database (--prova) e senza toccare il sito. | 6.6 | In uso |
 | `v66/prova_scambi_sql.py` | Claude, 24 novembre 2026: prove di sql/scambi-66.sql (scambi nell'app, 6.6). | 6.6 | In uso |
 | `v66/prova_schermi_66.js` | Prova della 6.6 su 16 schermi (Claude, 24 novembre 2026), sul Lab: Spogliatoio › Mercato Scambi con le richieste, | 6.6 | In uso |
+| `v69/prova_standard.js` | Tutte le pagine di Lega e Stadio a 320, 390 e 1280 px, senza server: nessuno scorrimento laterale, nessun errore JavaScript, durate solo coi valori unici, file che non scorrono in verticale, variabili del movimento giuste. Anche nelle PR (`standard-qa.yml`). | 6.9 | In uso |
+| `v69/prova_pesi.py` | Pesi dei file nuovi o cambiati secondo STANDARD.md § 3 (`--tutto CARTELLA` elenca come avviso i file vecchi sopra i limiti). Anche nelle PR (`standard-qa.yml`). | 6.9 | In uso |
 
 Totale: 119 prove (16 in uso, 103 da verificare). Gli altri file di `prove/` sono dati di prova, risultati e registri.
