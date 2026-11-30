@@ -82,7 +82,7 @@ EDIZIONE = ''
 SOSTITUTI = {'logo-lega': ('logo-lega.mp3', 0.10), 'logo-coppa': ('logo-coppa.mp3', 0.30), 'whoosh': ('whoosh.mp3', 0.25),
              'whoosh-coppa': ('whoosh.mp3', 0.25), 'pop': ('pop.mp3', 0.0), 'podio': ('podio.mp3', 0.9),
              'triplice': ('finale.mp3', 0.0), 'stadio': ('atmosfera.mp3', 0.0), 'apertura': ('apertura.mp3', 0.0)}
-EFFETTI['apertura'] = ('', 0.0, 0.0, 0.0, -6, False)
+EFFETTI['apertura'] = ('', 0.0, 0.0, 0.0, -9, False)
 
 
 def effetto(nome):
@@ -257,5 +257,5 @@ if __name__ == '__main__':
         w.writeframes((np.clip(y, -1, 1) * 32767).astype('<i2').tobytes())
         w.close()
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', A.video, '-i', t.name, '-map', '0:v', '-map', '1:a',
-                        '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', A.uscita], check=True)
+                        '-c:v', 'copy', '-af', 'alimiter=limit=0.79:level=disabled', '-c:a', 'aac', '-b:a', '192k', '-shortest', A.uscita], check=True)   # 6.9: limitatore a -2 dB, niente picchi sopra lo zero
     print('scritto', A.uscita, '%.1f s' % lungo)

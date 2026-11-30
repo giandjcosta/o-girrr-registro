@@ -52,3 +52,10 @@ Musica: Suno, Udio, ElevenLabs Music o Stable Audio. Suoni: ElevenLabs Sound Eff
 | `podio.mp3` | Three ascending glockenspiel notes with sparkle, triumphant, 1.2 seconds | Three ascending festive bell chimes, 1.2 seconds | Three ascending firework pops with sparkles, 1.2 seconds |
 | `finale.mp3` | Referee whistle, three short blasts, then a sleigh bells shake, 2 seconds | Referee whistle, three short blasts, then a cheerful sleigh bells flourish, 2 seconds | Referee whistle, three short blasts, then a big firework finale burst, 2.5 seconds |
 | `atmosfera.mp3` | Calm snowy stadium at night, distant crowd murmur, gentle wind, seamless loop, 30 seconds | Cozy winter evening, crackling fireplace and distant stadium murmur, seamless loop, 30 seconds | Distant New Year's Eve fireworks and crowd murmur at night, seamless loop, 30 seconds |
+
+### Suoni scelti da Gianluca (30/11, Pixabay)
+- Winter, `suoni/inverno/apertura.mp3`: «Sleigh Bells» (MissyWhimsyArt), primi 3 s con sfumata.
+- Christmas, `suoni/natale/apertura.mp3`: «Happy Jingle Bells (short)» (Bodleasons), 3 s dall'attacco.
+- New Year, `suoni/capodanno/apertura.mp3`: «Fireworks 07» (Dragon Studio), 4 s.
+
+Gli altri effetti restano quelli di sempre. Il montaggio ha un limitatore a −2 dB: nessun video supera lo zero.
