@@ -26,7 +26,7 @@ Le variabili stanno in `temi/evento-loader.js` (attivo in tutte le pagine, anche
 | Cambio di scheda e di contenuto (Classifica → Risultati, Campionato → Champions Cup) | `--girrr-cambio` | 0,32 s |
 | Cambio di pagina (dissolvenza) | `--girrr-pagina` | 0,32 s |
 | Risposta al tocco (pulsante premuto, scheda che si accende) | `--girrr-tocco` | 0,15 s |
-| Movimenti lunghi dei dati (barre dei grafici, colori del Tabellone che cambiano) | `--girrr-lento` | 0,6 s (proposta della 6.9, da confermare con il «Vai» di Gianluca) |
+| Movimenti lunghi dei dati (barre dei grafici, colori del Tabellone che cambiano) | `--girrr-lento` | 0,6 s (decisione di Gianluca, 30/11) |
 | Andamento di tutti i movimenti | `--girrr-curva` | `cubic-bezier(.22,.61,.36,1)` |
 
 - Si anima solo `opacity`, `transform` e `grid-template-rows` (le tendine). Mai `width`, `top`, `left`, `margin` o `height` misurata in JavaScript, salvo le tendine di `v55/ui.js`.

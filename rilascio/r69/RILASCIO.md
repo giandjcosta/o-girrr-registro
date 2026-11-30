@@ -1,7 +1,7 @@
 # 6.9 · Lo standard in tutto il sito (Claude, 30 novembre 2026)
 
 Gianluca, 30 novembre: «Facciamo tutto ora, prepariamo la 6.9 per tutto. La 7.0 quando avremo una modifica visibile».
-Tipo proposto: **medio** (6.9): cambia il comportamento di tutte le pagine (tempi dei movimenti) senza novità visibili;
+Tipo: **medio** (6.9, deciso da Gianluca il 30/11): cambia il comportamento di tutte le pagine (tempi dei movimenti) senza novità visibili;
 il numero lo calcola `aggiungi.py` (6.8.1 → 6.9). Si pubblica solo con il «Vai» di Gianluca dopo la prova nel Lab
 (`lab/novita-6-9.html`).
 
@@ -21,9 +21,9 @@ Escluse di proposito: la Curva (`curva.html`, `curva-os.*`, app a sé, STANDARD.
 ## Scaletta (dopo il «Vai»)
 1. Copia fresca di `gh-pages` del sito: `git pull --rebase`.
 2. `python3 rilascio/r69/applica.py COPIA` → «File cambiati: 59» circa; seconda volta → «File cambiati: 0».
-   Poi `python3 rilascio/r69/ritocchi.py COPIA` (stesso controllo, 30 file): nomi dei Risultati verso «Le squadre», data in fondo a «Le squadre», «Guest Mode» fisso in tutte le pagine.
-   Nel `README.md` di `gh-pages` e di `main`: «Apri il sito» con `https://giandjcosta.github.io/o-fant-a-girrr/girrr/?ospite=1`, così chi arriva dal repository entra da ospite (proposta, da confermare con Gianluca; anche il sito nelle informazioni del repository).
-3. Passaggio unico sulle immagini già pubblicate (sono file dei workflow: solo con il «Vai» esplicito di questo punto):
+   Poi `python3 rilascio/r69/ritocchi.py COPIA` (stesso controllo, 30 file): nomi dei Risultati verso «Le squadre», data in fondo a «Le squadre», «Guest Mode» solo nella Home, per 3 secondi.
+   Nel `README.md` di `gh-pages` e di `main`: «Apri il sito» con `https://giandjcosta.github.io/o-fant-a-girrr/girrr/?ospite=1`, così chi arriva dal repository entra da ospite (deciso da Gianluca il 30/11).
+3. Passaggio unico sulle immagini già pubblicate (file dei workflow; approvato da Gianluca il 30/11):
    `cd COPIA && python3 -I scripts/png_leggero.py riepiloghi/tabellone-*.png riepiloghi/copertine/*.png` (circa 9 MB in meno).
 4. `python3 rilascio/versioni/aggiungi.py --tipo medio …` con il testo di `ANNUNCIO-BOZZA.md`, poi `versioni.json` nella radice di `gh-pages`.
 5. Prove: `node prove/v69/prova_standard.js COPIA` e `prove/prova_schermi_56.js`; commit «Claude: 6.9 …», PR su `gh-pages`, revisione di un altro assistente, unione con «merge commit».
