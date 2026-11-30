@@ -11,6 +11,7 @@ il numero lo calcola `aggiungi.py` (6.8.1 → 6.9). Si pubblica solo con il «Va
 | Movimento unico (0,15 / 0,32 / 0,48 / 0,6 s) in 56 file di Lega e Stadio, `girrrMs()` per le animazioni in JavaScript | `gh-pages` | `applica.py` |
 | `assets/base.css` caricato da ogni pagina (colori, caratteri, spazi, angoli, movimento, componenti) | `gh-pages` | `applica.py` |
 | Tabelloni e copertine in PNG a 256 colori dove nascono (`scripts/png_leggero.py`, `tabellone.py`, `archivio_giornale.py`) | `gh-pages` | `applica.py` |
+| Ritocchi del 30/11: nomi dei Risultati → «Le squadre», data dei risultati in «Le squadre», «Guest Mode» fisso e in tutte le pagine | `gh-pages` | `ritocchi.py` |
 | Release su GitHub automatiche (`release-automatiche.yml`) | `main` del sito | copia di `main/` |
 | Controlli dello standard nelle PR (`standard-qa.yml`, `prove/v69/`) | registro | già nel ramo |
 | Sorgenti ufficiali allineate da sole (`ufficiale/allinea.py` in `sincronizza-registro.yml`) | registro | già nel ramo |
@@ -20,6 +21,8 @@ Escluse di proposito: la Curva (`curva.html`, `curva-os.*`, app a sé, STANDARD.
 ## Scaletta (dopo il «Vai»)
 1. Copia fresca di `gh-pages` del sito: `git pull --rebase`.
 2. `python3 rilascio/r69/applica.py COPIA` → «File cambiati: 59» circa; seconda volta → «File cambiati: 0».
+   Poi `python3 rilascio/r69/ritocchi.py COPIA` (stesso controllo, 30 file): nomi dei Risultati verso «Le squadre», data in fondo a «Le squadre», «Guest Mode» fisso in tutte le pagine.
+   Nel `README.md` di `gh-pages` e di `main`: «Apri il sito» con `https://giandjcosta.github.io/o-fant-a-girrr/girrr/?ospite=1`, così chi arriva dal repository entra da ospite (proposta, da confermare con Gianluca; anche il sito nelle informazioni del repository).
 3. Passaggio unico sulle immagini già pubblicate (sono file dei workflow: solo con il «Vai» esplicito di questo punto):
    `cd COPIA && python3 -I scripts/png_leggero.py riepiloghi/tabellone-*.png riepiloghi/copertine/*.png` (circa 9 MB in meno).
 4. `python3 rilascio/versioni/aggiungi.py --tipo medio …` con il testo di `ANNUNCIO-BOZZA.md`, poi `versioni.json` nella radice di `gh-pages`.
