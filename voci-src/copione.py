@@ -110,7 +110,7 @@ def build(D, rng, mercato, nomi=None, conf=None, curva_=None, regole=None):
         add("B", "Prima di tutto: buon anno a tutti gli ascoltatori di Radio Girrr! Il 2027 comincia con il pallone che rotola!", "urlo")
         add("G", "Buon anno! Pausa finita, si torna a fare sul serio!")
     add("B", f"Giornata numero {n}! {g0}, hai già guardato i punteggi?")
-    add("G", pick([("Guardati e riguardati. Una giornata da ricordare." if cronache_attive else "Guardati, riguardati e commentati con me stesso. Ho perso la discussione."), "Sì, al barbecue con gli amici: più di un arrosto bruciato, ma i punteggi li ho letti tutti!", "Certo, qui in studio, appena usciti. Che serata!", "Sul divano, con una pizza in mano: giornata perfetta.", "Altro che guardati: li ho imparati a memoria!", "Sì, in terrazza con un bel caffè. Tutto liscio, sono pronto!", "Con la famiglia a pranzo: nessuno ha parlato d'altro."]))
+    add("G", pick([("Guardati e riguardati. Una giornata da ricordare." if cronache_attive else "Guardati, riguardati e ho pure fatto una scommessa con me stesso. Ho perso."), "Sì, al barbecue con gli amici: più di un arrosto bruciato, ma i punteggi li ho letti tutti!", "Certo, qui in studio, appena usciti. Che serata!", "Sul divano, con una pizza in mano: giornata perfetta.", "Altro che guardati: li ho imparati a memoria!", "Sì, in terrazza con un bel caffè. Tutto liscio, sono pronto!", "Con la famiglia a pranzo: nessuno ha parlato d'altro."]))
     mv, fl, mz = a["mvp"], a["flop"], a["maz"]
     if D.get("partite"):
         risultati(D["partite"], n, add, pick, rng)
