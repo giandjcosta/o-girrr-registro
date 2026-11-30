@@ -5,4 +5,4 @@
 - `inverno-*.svg`: scene disegnate a codice da Claude (prima bozza, ora sostituite dalle immagini di Gemini; restano per la variante Wonderland non scelta).
 - Caratteri: Barlow Condensed, Cinzel e Inter (Google Fonts, licenza OFL).
 - Sfondi di Christmas e New Year: per ora ritagliati da un'immagine piccola, da sostituire con le versioni ad alta risoluzione.
-- 29 novembre 2026: immagini convertite in WebP per lo standard dei pesi (da 5,3 MB a 1,2 MB; skin intera 1,5 MB).
+- 29 novembre 2026: immagini convertite in WebP per lo standard dei pesi (da 5,3 MB a 1,2 MB). 30 novembre: le anteprime in PDF del Giornale spostate in `lab/giornale-inverno/`, fuori dalla skin.

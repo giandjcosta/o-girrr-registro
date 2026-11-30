@@ -19,6 +19,7 @@ TEMA = "var(--girrr-tendina,.48s) var(--girrr-curva,cubic-bezier(.22,.61,.36,1))
 PAT = re.compile(r"(grid-template-rows|height) (?:\.4|\.55|\.6)s (?:cubic-bezier\([^)]*\)|ease)")
 FILE_TENDINE = ['girrr/totogirrr.html', 'girrr/statistiche.html', 'girrr/app.html', 'girrr/rivalita.html', 'girrr/curva.html', 'girrr/derby.html', 'girrr/albo.html',
                 'versioni.js', 'notifiche-lette.js', 'girrr/derby.js', 'girrr/transizioni.js', 'girrr/novita.js']
+ATTESE = {'girrr/totogirrr.html': 2, 'versioni.js': 2}   # tendine per file (le altre: 1)
 FILE_TENDINE += ['stadio/' + f for f in FILE_TENDINE if f.startswith('girrr/')]
 DURATA = "(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--girrr-tendina-ms'))||480)"
 UI_JS = [("h0=d.offsetHeight,opz={duration:300,easing:'cubic-bezier(.22,.61,.36,1)'};",
@@ -61,11 +62,21 @@ def main(argv):
         if p.relative_to(s).parts[0] in ('temi', 'prova', 'riepiloghi'):
             continue
         t = p.read_text(encoding='utf-8')
-        scrivi(p, t.replace('temi/evento-loader.js?v=65', 'temi/evento-loader.js?v=' + V), c)
+        if 'temi/evento-loader.js' in t and 'temi/evento-loader.js?v=' + V not in t:
+            if t.count('temi/evento-loader.js?v=65') != 1:
+                raise SystemExit(str(p.relative_to(s)) + ': caricatore ?v=65 non trovato una volta sola')
+            t = t.replace('temi/evento-loader.js?v=65', 'temi/evento-loader.js?v=' + V)
+        scrivi(p, t, c)
     # 2. tendine
     for rel in FILE_TENDINE:
         p = s / rel; t = p.read_text(encoding='utf-8')
-        scrivi(p, PAT.sub(lambda m: m.group(1) + ' ' + TEMA, t), c)
+        attese = ATTESE.get(rel.replace('stadio/', ''), 1)
+        if t.count('--girrr-tendina') < attese:   # non ancora fatto: le tendine da cambiare devono essere tutte quelle attese
+            trovate = len(PAT.findall(t))
+            if trovate != attese:
+                raise SystemExit(rel + ': %d tendine trovate, attese %d' % (trovate, attese))
+            t = PAT.sub(lambda m: m.group(1) + ' ' + TEMA, t)
+        scrivi(p, t, c)
     for rel, sost in (('girrr/v55/ui.js', UI_JS), ('girrr/v55/ui.css', UI_CSS)):
         p = s / rel; t = p.read_text(encoding='utf-8')
         for a, b in sost:

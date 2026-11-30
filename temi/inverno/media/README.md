@@ -13,7 +13,7 @@ Regola delle skin nei media (`AGENTS.md` › Skin speciali). Il calendario della
 **Curva** (`calcoli/feste-manuale.json`, letto da `calcoli/post_curva.py`): tre occasioni, un post e due commenti ciascuna, con i personaggi che ci sono già (Nonno Cesare, Gufo Professionista, L'Ingegnere degli Stadi, Ciro Trattativa): 1° dicembre 9:30, 25 dicembre 10:00, 1° gennaio 0:05 (ora italiana).
 
 ## Cosa va dove al rilascio (con il «Vai» di Gianluca)
-- `pdf_giornale.py` (qui) → `scripts/pdf_giornale.py` su `gh-pages` del sito: temi `inverno`, `natale`, `capodanno` e scelta automatica per numero (`EDIZIONI_INVERNO`). Anteprime: `giornale-*.pdf` (testi del n. 8 come prova).
+- `pdf_giornale.py` (qui) → `scripts/pdf_giornale.py` su `gh-pages` del sito: temi `inverno`, `natale`, `capodanno` e scelta automatica per numero (`EDIZIONI_INVERNO`). Anteprime in `lab/giornale-inverno/giornale-*.pdf` (testi del n. 8 come prova; fuori dalla skin per non pesare sulla cartella).
 - `calcoli/feste-manuale.json` e `calcoli/post_curva.py` del registro → `calcoli/` sul `main` del sito (prima controllare che il `post_curva.py` del sito non sia più nuovo).
 - `voci-src/copione.py`: la Radio lo legge dal `main` del registro, vale quando il ramo è unito.
 
