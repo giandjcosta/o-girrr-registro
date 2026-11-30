@@ -32,3 +32,23 @@ Suoni: `rilascio/video/suoni/<edizione>/` (cartelle `inverno`, `natale`, `capoda
 | `atmosfera.mp3` | sotto tutto il video, molto basso | brusio dello stadio |
 
 Prova: `GIORNATA=7 SKIN=natale bash rilascio/video/fai_video.sh COPIA_GH_PAGES uscita.mp4`.
+
+## Prompt per brani e suoni (da incollare nei generatori; nomi dei file da salvare tra parentesi)
+Musica: Suno, Udio, ElevenLabs Music o Stable Audio. Suoni: ElevenLabs Sound Effects (fino a 22 s per suono).
+
+### Brani (`musica/`)
+- `inverno.mp3`: «Instrumental winter sports TV theme, 128 BPM, epic and bright, sleigh bells, glockenspiel and pizzicato strings over punchy drums and a driving bass, icy synth pads, big hit on the first beat, heroic brass melody, 50 seconds, ends on a big final hit and a ringing chord».
+- `natale.mp3`: «Instrumental Christmas football TV theme, 128 BPM, joyful and festive, jingle bells, brass section and full orchestra over a modern pop drum beat, big opening hit, catchy original Christmas melody, 50 seconds, ends with a big final hit and bells ringing out».
+- `capodanno.mp3`: «Instrumental New Year's Eve party anthem, 128 BPM, euphoric electronic pop with brass stabs, claps and sparkling synths, firework risers, drop in the first two seconds, 50 seconds, ends with a big final hit and firework sparkles».
+
+### Suoni (`suoni/<edizione>/`)
+| File | Winter (`inverno/`) | Christmas (`natale/`) | New Year (`capodanno/`) |
+|---|---|---|---|
+| `apertura.mp3` | Magical winter shimmer, sleigh bells and glockenspiel sparkle rising, icy wind, ends on a bright chime, 2 seconds | Joyful sleigh bells shake with a warm celesta Christmas sparkle, 2 seconds | Clock ticking, then a firework whistle and a big explosion with sparkles, 2.5 seconds |
+| `logo-lega.mp3` | Short powerful cinematic impact with icy crystal shatter and deep boom, 1 second | Festive impact, deep drum hit with a burst of jingle bells, 1 second | Firework explosion impact, deep boom with crackling sparkles, 1 second |
+| `logo-coppa.mp3` | Icy riser into a big bright orchestral hit with shimmering bells, 1.5 seconds | Christmas orchestral riser with bells into a big brass hit, 1.5 seconds | Firework rocket whistle rising into a big bright burst, 1.5 seconds |
+| `whoosh.mp3` | Fast cold wind whoosh with tiny ice crystals, 0.5 seconds | Quick swoosh with a light jingle bell tail, 0.5 seconds | Sparkler fizz swoosh, 0.5 seconds |
+| `pop.mp3` | Single soft ice cube clink, bright and short, 0.2 seconds | Single small Christmas bell ding, 0.2 seconds | Champagne cork pop, short, 0.3 seconds |
+| `podio.mp3` | Three ascending glockenspiel notes with sparkle, triumphant, 1.2 seconds | Three ascending festive bell chimes, 1.2 seconds | Three ascending firework pops with sparkles, 1.2 seconds |
+| `finale.mp3` | Referee whistle, three short blasts, then a sleigh bells shake, 2 seconds | Referee whistle, three short blasts, then a cheerful sleigh bells flourish, 2 seconds | Referee whistle, three short blasts, then a big firework finale burst, 2.5 seconds |
+| `atmosfera.mp3` | Calm snowy stadium at night, distant crowd murmur, gentle wind, seamless loop, 30 seconds | Cozy winter evening, crackling fireplace and distant stadium murmur, seamless loop, 30 seconds | Distant New Year's Eve fireworks and crowd murmur at night, seamless loop, 30 seconds |
