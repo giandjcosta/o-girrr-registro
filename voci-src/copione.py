@@ -102,6 +102,13 @@ def build(D, rng, mercato, nomi=None, conf=None, curva_=None, regole=None):
     # 6.5 (Gianluca, 18 novembre 2026): omaggio solo per la puntata della giornata 8, anche se pubblicata più tardi.
     if n == 8:
         add("G", "C'è chi ha passato la notte tra le palme e i neon di Miami... noi l'abbiamo passata a scegliere la formazione!")
+    # Skin Inverno (Gianluca, 30 novembre 2026): una battuta d'inverno nelle puntate della 10ª e 11ª, il buon anno nella 13ª
+    # (prima giornata dopo la pausa di Natale della Serie A). Solo nelle puntate che si fanno comunque.
+    if n in (10, 11):
+        add("G", pick(["Fuori fa freddo, ma qui in studio si scalda tutto con i risultati!", "Sciarpa, guanti e cuffia: la radio del Girrr è pronta anche d'inverno!"]))
+    if n == 13:
+        add("B", "Prima di tutto: buon anno a tutti gli ascoltatori di Radio Girrr! Il 2027 comincia con il pallone che rotola!", "urlo")
+        add("G", "Buon anno! Pausa finita, si torna a fare sul serio!")
     add("B", f"Giornata numero {n}! {g0}, hai già guardato i punteggi?")
     add("G", pick([("Guardati e riguardati. Una giornata da ricordare." if cronache_attive else "Guardati, riguardati e ho pure fatto una scommessa con me stesso. Ho perso."), "Sì, al barbecue con gli amici: più di un arrosto bruciato, ma i punteggi li ho letti tutti!", "Certo, qui in studio, appena usciti. Che serata!", "Sul divano, con una pizza in mano: giornata perfetta.", "Altro che guardati: li ho imparati a memoria!", "Sì, in terrazza con un bel caffè. Tutto liscio, sono pronto!", "Con la famiglia a pranzo: nessuno ha parlato d'altro."]))
     mv, fl, mz = a["mvp"], a["flop"], a["maz"]
@@ -307,6 +314,9 @@ def build(D, rng, mercato, nomi=None, conf=None, curva_=None, regole=None):
     for chi, testo_mvp, stile in battute_mvp(D.get("mvp_tifosi"), D.get("mvp_aperta"), D.get("mvp_storie"), D.get("mvp_annunciati", ()), giornata_puntata=n):
         add(chi, testo_mvp, stile)
     # --- chiusura
+    if n == 12:   # skin Inverno: ultima puntata prima della pausa di Natale della Serie A (si riparte il 2 gennaio)
+        add("B", "E prima di salutarci: la Serie A si ferma per le feste, si torna in campo il 2 gennaio. Buon Natale e buone feste a tutto il Girrr!", "urlo")
+        add("G", "Buon Natale a tutti! Mangiate tanto, ma la formazione del 2 gennaio non dimenticatela!")
     add("B", "Per Radio Girrr, la radio ufficiale della Lega, è tutto! Mettete la formazione, vi vogliamo bene!", "urlo")
     add("G", "Ci sentiamo la prossima volta! Ciao a tutti!", "urlo")   # non più «mercoledì prossimo» (Gianluca, 3 novembre)
     return L

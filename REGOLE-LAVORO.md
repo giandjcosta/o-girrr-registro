@@ -85,6 +85,13 @@ Le regole di progetto restano in `AGENTS.md` (contenuti, grafiche Lega e Stadio,
 - **Misura**: un file sopra le 600 righe scritte a mano, o una funzione sopra le 80, va divisa alla prima occasione (non serve rifare quelli vecchi, ma non si allungano).
 - **Niente codice morto**: quello che non si usa più si toglie nel rilascio dopo, non si lascia commentato.
 
+### 8bis. Movimento e schede: un solo modo in tutto il sito (Gianluca, 29 novembre 2026)
+Regole fisse, per la grafica normale e per tutte le skin (presenti, future e archiviate). Sono in un posto solo, `temi/evento-loader.js` (stile `data-evento-regola="schede-solo-in-orizzontale tendine-stessa-velocita"`, attivo in tutte le pagine anche senza skin): si cambiano lì e valgono ovunque. Niente valori scritti a mano nelle singole pagine.
+- **File di schede, numeri delle giornate, pillole che scorrono**: solo a destra e a sinistra, mai in alto e in basso (`overflow-y:clip`). Una fila nuova si aggiunge all'elenco del caricatore.
+- **Tendine** (riepilogo della Home, partite del Tabellone e del Campo, Albo, Derby, Totogirrr, Versioni, Notifiche…): una sola velocità, `--girrr-tendina` (0,48 s; in JavaScript `--girrr-tendina-ms`) con l'andamento `--girrr-curva`. Nel CSS: `transition: grid-template-rows var(--girrr-tendina) var(--girrr-curva)`; nel JavaScript si legge la variabile, mai un numero fisso.
+- Con «riduci movimento» tutto resta fermo.
+- Prima di consegnare: la prova delle file (nessuna fila che scorre in verticale) e la misura delle tendine su telefono piccolo e grande, con e senza skin.
+
 ## 9. Revisione del codice (review)
 - Decisione di Gianluca (28 novembre 2026): **revisione obbligatoria** di ogni PR del sito da parte di un altro assistente, tranne le micro correzioni di testo.
 - **Ogni modifica destinata al sito passa da una Pull Request**, anche quella di Claude. Fanno eccezione le micro correzioni di testo (regola già esistente) e i file scritti dai workflow.
