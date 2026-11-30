@@ -10,6 +10,7 @@ Su una copia di gh-pages del sito (oppure su lab/integrata-62 del registro, per 
    cubic-bezier diventano --girrr-curva; linear e steps restano. Le animazioni in JavaScript (animate) leggono girrrMs().
    Cambio di pagina della 5.5 (v55/ui.css) → --girrr-pagina. Esclusi: la Curva (app a sé, STANDARD.md § 2) e le skin.
 3. ?v=69 ai file .js e .css cambiati.
+4. Tabelloni e copertine del Giornale in PNG a 256 colori (scripts/png_leggero.py), chiamato da tabellone.py e archivio_giornale.py.
 Uso: python3 rilascio/r69/applica.py CARTELLA   (rieseguibile: la seconda volta «File cambiati: 0»)
 """
 import pathlib, re, shutil, sys
@@ -93,6 +94,12 @@ PAGINA = [("::view-transition-old(root),::view-transition-new(root){animation-du
           ("animation:v55su .42s cubic-bezier(.22,.61,.36,1) both}", "animation:v55su var(--girrr-cambio,.32s) var(--girrr-curva,cubic-bezier(.22,.61,.36,1)) both}")]
 
 
+SCRIPT = [('scripts/tabellone.py', "        pg.screenshot(path=sys.argv[2])\n        b.close()\n",
+            "        pg.screenshot(path=sys.argv[2])\n        b.close()\n    from png_leggero import alleggerisci  # 6.9: stesso PNG, un quinto del peso\n    alleggerisci(sys.argv[2])\n"),
+          ('scripts/archivio_giornale.py', "                           stderr=subprocess.DEVNULL)\n",
+           "                           stderr=subprocess.DEVNULL)\n            import sys; sys.path.insert(0, str(Path(__file__).resolve().parent))  # 6.9: con python3 -I la cartella scripts/ non c'è\n            from png_leggero import alleggerisci  # 6.9: stesso PNG, meno della metà del peso\n            alleggerisci(png)\n")]
+
+
 def da_saltare(rel):
     return rel.parts[0] in SALTA_CARTELLE or rel.parts[0].startswith('v5') or SALTA_FILE.search(str(rel)) is not None
 
@@ -108,6 +115,18 @@ def main(argv):
     for src, dst in ((QUI / 'sito/assets/base.css', s / 'assets/base.css'), (R / 'temi/evento-loader.js', s / 'temi/evento-loader.js')):
         if not dst.exists() or dst.read_bytes() != src.read_bytes():
             shutil.copyfile(src, dst); c.add(str(dst))
+    # 1b. immagini dei riepiloghi più leggere (STANDARD.md § 3): il modulo comune e la chiamata dove nascono
+    if (s / 'scripts/tabellone.py').is_file():
+        src, dst = QUI / 'sito/scripts/png_leggero.py', s / 'scripts/png_leggero.py'
+        if not dst.exists() or dst.read_bytes() != src.read_bytes():
+            shutil.copyfile(src, dst); c.add(str(dst))
+        for rel, a, b in SCRIPT:
+            p = s / rel; t = p.read_text(encoding='utf-8')
+            if b in t:
+                continue
+            if t.count(a) != 1:
+                raise SystemExit(rel + ': punto da cambiare non trovato una volta sola: ' + a[:60])
+            p.write_text(t.replace(a, b), encoding='utf-8'); c.add(str(p))
     # 2. movimento
     for p in sorted(list(s.rglob('*.html')) + list(s.rglob('*.css')) + list(s.rglob('*.js'))):
         rel = p.relative_to(s)
