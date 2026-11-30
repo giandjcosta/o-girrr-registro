@@ -9,6 +9,7 @@
    ospite.js si carica anche in Campo, Girrr Sport e Carriera, Notifiche e Versioni, per le regole dell'ospite (niente
    Totogirrr); la disposizione dei riquadri da ospite vale solo nella Home.
 4. Le squadre segue anche i cambi di squadra dopo «#» (tasto Indietro), senza ricaricare.
+6. Carriera: «Premio sponsor da riscuotere» solo con crediti veri da sponsor (mai l'obiettivo del presidente da 0 crediti).
 5. Spogliatoio: «Notte Tropicale» tra le grafiche a scelta (regola: delle skin già usate resta la scelta nello Spogliatoio).
 Su una copia di gh-pages o su lab/integrata-62. Rieseguibile (seconda volta: «File cambiati: 0»); si ferma se un punto non c'è.
 Uso: python3 rilascio/r69/ritocchi.py CARTELLA
@@ -47,6 +48,11 @@ SPO = [("if([\'girrr\',\'stadio\',\'viola\',\'azzurro\',\'seriea\',\'campo\'].in
         "if([\'girrr\',\'stadio\',\'viola\',\'azzurro\',\'seriea\',\'campo\',\'tropicale\'].indexOf(s)<0)s=\'girrr\'"),
        ("[\'campo\',\'Stile Figurine\']].map(", "[\'campo\',\'Stile Figurine\'],[\'tropicale\',\'Notte Tropicale\']].map("),
        ("/* Grafica Lega: rosso e azzurro al posto di rosso e oro (Gianluca).", TROP_CSS + "/* Grafica Lega: rosso e azzurro al posto di rosso e oro (Gianluca).")]
+# 6. Carriera: la bolla «Premio sponsor da riscuotere» solo per i premi degli sponsor con crediti veri. L'obiettivo del presidente
+#    (0 crediti, solo reputazione, non riscattabile) compariva come premio da 0 crediti (Gianluca, 30/11; nel Totogirrr già
+#    corretto con la 6.5.1).
+PREMI = [("function premiDBattesa(){return P52DB?(P52DB.premi||[]).filter(function(x){return x.stato==='pending'}):[]}",
+          "function premiDBattesa(){return P52DB?(P52DB.premi||[]).filter(function(x){return x.stato==='pending'&&(Number(x.crediti)||0)>0&&/^sponsor/.test(x.obiettivo||'')}):[]}")]
 PAGINE_SENZA = ('campo.html', 'app.html', 'notifiche.html', 'versioni.html')
 
 
@@ -70,6 +76,7 @@ def main(argv):
     for d in ('girrr', 'stadio/girrr'):
         cambia(s / d / 'tabellone.html', TAB, c)
         cambia(s / d / 'squadre.html', SQ, c)
+        cambia(s / d / 'app.html', PREMI, c)
         o = s / d / 'ospite.js'
         u = cambia(o, OSP, c)
         u2 = u.replace('body .cards{', 'html.osp-home .cards{')

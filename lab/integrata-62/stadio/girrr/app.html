@@ -985,7 +985,7 @@ var P52DB=null,P52DBREQ=false;
 function premiDB(){if(PREMI52||P52DBREQ||typeof LV==='undefined'||LV.mode!=='reale'||typeof CODE==='undefined'||!CODE)return;P52DBREQ=true;
   fetch(LV.url+'/rest/v1/rpc/carriera_stato',{method:'POST',headers:{apikey:LV.key,Authorization:'Bearer '+LV.key,'Content-Type':'application/json'},body:JSON.stringify({p_team:ME,p_code:CODE})})
    .then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.premi){P52DB=j;if(cur==='carriera')render()}}).catch(function(){})}
-function premiDBattesa(){return P52DB?(P52DB.premi||[]).filter(function(x){return x.stato==='pending'}):[]}
+function premiDBattesa(){return P52DB?(P52DB.premi||[]).filter(function(x){return x.stato==='pending'&&(Number(x.crediti)||0)>0&&/^sponsor/.test(x.obiettivo||'')}):[]}
 /* stato di un premio sponsor (p da premioSponsor / premioSponsorCoppa): etichetta, da riscuotere, già riscosso */
 function statoPremio(t,p){
   if(!PREMI52){if(!P52DB)return {lab:p.ok?'Fatto':'In corso',ok:false,riscosso:false};
