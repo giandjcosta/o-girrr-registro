@@ -75,6 +75,26 @@ EFFETTI = {
 }
 
 
+# 6.9 · Suoni delle edizioni (skin Inverno, Gianluca 30/11): con --edizione X, un file in suoni/X/ con il nome qui sotto prende
+# il posto dell'effetto normale (si usa tutto il file; picco = dove cade il colpo). Se il file manca resta l'effetto di sempre.
+# «apertura» è in più: suona all'inizio del video, sopra il logo (campanelle, sonagli, fuochi d'artificio).
+EDIZIONE = ''
+SOSTITUTI = {'logo-lega': ('logo-lega.mp3', 0.10), 'logo-coppa': ('logo-coppa.mp3', 0.30), 'whoosh': ('whoosh.mp3', 0.25),
+             'whoosh-coppa': ('whoosh.mp3', 0.25), 'pop': ('pop.mp3', 0.0), 'podio': ('podio.mp3', 0.9),
+             'triplice': ('finale.mp3', 0.0), 'stadio': ('atmosfera.mp3', 0.0), 'apertura': ('apertura.mp3', 0.0)}
+EFFETTI['apertura'] = ('', 0.0, 0.0, 0.0, -9, False)
+
+
+def effetto(nome):
+    """(percorso, da, a, picco, dB, abbassa) dell'effetto, con il suono dell'edizione se c'è."""
+    f, da, a, picco, db, abbassa = EFFETTI[nome]
+    if EDIZIONE and nome in SOSTITUTI:
+        alt = os.path.join(SUONI, EDIZIONE, SOSTITUTI[nome][0])
+        if os.path.isfile(alt):
+            return alt, 0.0, None, SOSTITUTI[nome][1], db, abbassa
+    return (os.path.join(SUONI, f) if f else ''), da, a, picco, db, abbassa
+
+
 def scaletta(S, folla=False):
     """Elenco (effetto, secondo del video in cui cade il colpo) dalla scaletta delle scene (scene.json di render.mjs).
     Gli istanti sono quelli di src/index.jsx: le partite entrano a 14 + 9·i fotogrammi, le righe della classifica a 8 + 3·i,
@@ -99,6 +119,8 @@ def scaletta(S, folla=False):
         E.append(('derby', ini['prossime'] + 0.9))
     E.append(('triplice', ini['fine'] + 0.15))
     E.append(('stadio', 0.0))
+    if EDIZIONE and os.path.isfile(os.path.join(SUONI, EDIZIONE, 'apertura.mp3')):
+        E.append(('apertura', 0.0))
     return E
 
 
@@ -108,9 +130,9 @@ def mescola(y, cues, lungo):
     agg = np.zeros_like(y)
     cache = {}
     for nome, quando in cues:
-        f, da, a, picco, db, abbassa = EFFETTI[nome]
+        f, da, a, picco, db, abbassa = effetto(nome)
         if nome not in cache:
-            z = carica(os.path.join(SUONI, f))[int(da * SR):int(a * SR)].copy()
+            z = carica(f)[int(da * SR):(int(a * SR) if a else None)].copy()
             att = np.sqrt((z ** 2).mean(1))
             rms = np.sqrt(np.mean(att[att > att.max() * 0.1] ** 2))   # volume della parte che suona davvero
             z *= musica * 10 ** (db / 20) / (rms + 1e-9)
@@ -173,7 +195,9 @@ if __name__ == '__main__':
     p.add_argument('--sfuma', type=float, default=0.0, help='secondi finali in cui la musica scende fino al silenzio (gli effetti restano)')
     p.add_argument('--folla', action='store_true', help='folla che cresce coi gradini del podio (prova)')
     p.add_argument('--suono', action='append', default=[], help='FILE:DA:A@QUANDO:VOLUME')
+    p.add_argument('--edizione', default='', help='suoni dell\'edizione in suoni/EDIZIONE/ (inverno, natale, capodanno)')
     A = p.parse_args()
+    EDIZIONE = A.edizione
     lungo = durata(A.video)
     x = carica(A.brano)
     x = x[int(A.inizio * SR):int(A.fine * SR) if A.fine else len(x)].copy()
@@ -233,5 +257,5 @@ if __name__ == '__main__':
         w.writeframes((np.clip(y, -1, 1) * 32767).astype('<i2').tobytes())
         w.close()
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', A.video, '-i', t.name, '-map', '0:v', '-map', '1:a',
-                        '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', A.uscita], check=True)
+                        '-c:v', 'copy', '-af', 'alimiter=limit=0.79:level=disabled', '-c:a', 'aac', '-b:a', '192k', '-shortest', A.uscita], check=True)   # 6.9: limitatore a -2 dB, niente picchi sopra lo zero
     print('scritto', A.uscita, '%.1f s' % lungo)

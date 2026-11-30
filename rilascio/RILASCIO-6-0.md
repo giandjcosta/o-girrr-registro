@@ -1,6 +1,6 @@
 # Rilascio della 6.0 — passi, controlli e ritorno indietro
 
-Claude, 13 novembre 2026. Vale insieme a `COORDINAMENTO-6.0.md` (ChatGPT) e al ticket #57. Ogni passo che va online o tocca il database richiede il «Vai» esplicito di Gianluca.
+Claude, 13 novembre 2026. Vale insieme a `storico/COORDINAMENTO-6.0.md` (ChatGPT) e al ticket #57. Ogni passo che va online o tocca il database richiede il «Vai» esplicito di Gianluca.
 
 ## Prima di cominciare
 - [ ] «Vai» di Gianluca al rilascio e conferma del numero **6.0** (aggiornamento grande).

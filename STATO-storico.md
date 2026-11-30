@@ -62,6 +62,43 @@ Riepilogo dei cambiamenti principali ricostruito dalla cronologia Git dei reposi
 - **Carriera — solo Lab/Anteprima.** Gli obiettivi legati a una giornata di scadenza non risultano più completati in anticipo: sono valutati alla giornata indicata; gli obiettivi cumulativi restano aggiornati al raggiungimento.
 - Si definiscono come intenzioni, non come funzioni pubblicate, la separazione tra aree pubbliche e private, un login unico, caricamento differito dello Spogliatoio, colori coerenti tra Lega e Stadio e caricamento progressivo della Curva. Il codice del sito vero non va considerato aggiornato finché non compare un rilascio verificato.
 
+## 30 ottobre–3 novembre · 5.2, 5.3 e 5.5: Carriera, coppe e «Oggi al Girrr»
+
+- **5.2 — 30 ottobre, ONLINE.** «La Carriera parla di te»: obiettivi del presidente, fiducia e sponsor con i premi; Tabellone e Albo d'oro collegati.
+- **5.3 — 31 ottobre, ONLINE.** «Campionati e coppe»: Albo d'oro per competizione, Totogirrr con le partite di Champions Cup, Champions Cup e Derby nello stesso racconto.
+- **5.5 — 1° novembre, ONLINE.** «Oggi al Girrr»: Home con il riepilogo della tua lega e le notifiche, Tabellone e Campo rifatti, Albo d'oro e Carriera, ritocchi a Curva, Giornale e Spogliatoio nei giorni successivi. Nascono le regole delle due grafiche (Lega e Stadio) e i tre livelli di scrittura.
+
+## 9–12 novembre · 5.5.1–5.8.2: app sul telefono, Sala stampa e redazione
+
+- **5.5.1 e 5.6 — 9 novembre, ONLINE.** Copia offline e icona dell'app; notifiche sul telefono, Cerca, Condividi, «La mia stagione» e la pagina Versioni. Da qui ogni versione ha numero, messaggio e changelog in `versioni.json`.
+- **5.6.1 e 5.6.2 — 9 novembre, ONLINE.** Notifiche più ordinate; il nome «The Blues Brothers» ovunque; Condividi dalla Curva.
+- **5.7 — 11 novembre, ONLINE.** Sala stampa, dopo partita, Promesse e Testa a testa; menzioni sul telefono e testo grande sulla TV.
+- **5.8 — 11 novembre, ONLINE.** Claude entra in redazione: domande della conferenza su misura e giudizio delle risposte, con l'attività programmata «Redazione di Girrr Sport».
+- **5.8.1 e 5.8.2 — 12 novembre, ONLINE.** Curva più ordinata e più vera, pallino Live solo durante le partite, Carriera a cartellini.
+
+## 13–17 novembre · 6.0–6.2.4: Curva da app, Champions Cup nel Campo, regole comuni
+
+- **6.0 — 13 novembre, ONLINE.** La Curva per iPhone e Android, il video della giornata in Girrr Sport, «Condividi la giornata», la squadra MVP dei tifosi, la classifica dei Derby e «La tua settimana».
+- **6.0.1 e 6.1 — 14 novembre, ONLINE.** Albo › Derby in tre schede, Giornale in PDF, sito aperto agli ospiti; bilanci della stagione per periodo e competizione, Carriera e condivisioni.
+- **6.2 — 16 novembre, ONLINE.** Il Campo con la Champions Cup, voto unico dell'MVP con «Cambia il mio voto», Albo › Record, MVP nel Giornale e alla Radio.
+- **6.2.1–6.2.4 — 16 e 17 novembre, ONLINE.** Correzioni e personaggi in Curva, Carriera e Derby più fluidi, Totogirrr su ogni schermo, Spogliatoio e Totogirrr più fluidi.
+- **DECISO — 16 novembre.** Regole comuni per tutti gli assistenti (`REGOLE-LAVORO.md`) e quaderno dei lavori in corso (`LAVORI-IN-CORSO.md`).
+
+## 18–24 novembre · 6.5–6.6: la prima skin e gli scambi
+
+- **6.5 — 18 novembre, ONLINE.** Prima skin a date, «Notte Tropicale» (19–27 novembre): grafica unica per tutti, Home con big match, classifica e numeri, copertina d'ingresso; il caricatore delle skin si accende e si spegne da solo. Nasce il negozio delle skin.
+- **Giornale n. 8 «Speciale Vice City» — 24 novembre, ONLINE.** Prima edizione a tema del Giornale.
+- **6.5.1 — 24 novembre, ONLINE.** La classifica delle rose nella pagina Squadre e il controllo esteso di fine giornata.
+- **6.6 — 24 novembre, ONLINE.** Gli scambi nell'app: richiesta nello Spogliatoio, conferma dell'altra squadra, della Lega o di un testimone, notifiche, post della Lega con Ciro e notizia alla Radio; icona dell'app a scelta e loghi nuovi.
+
+## 28–30 novembre · 6.7–6.8.1: la partita da guardare, l'inverno e lo standard
+
+- **6.7 — 28 novembre, ONLINE.** Le novità della skin restano nella grafica normale: partita da guardare, classifica breve e numeri della stagione nella Home.
+- **DECISO — 28 novembre.** Regole comuni, parte 2: cosa va in quale repository, revisione obbligatoria delle PR da parte di chi non le ha scritte, modello di PR, prove ed elenco delle librerie.
+- **DECISO — 29 novembre.** `STANDARD.md` approvato da Gianluca: un solo valore per movimento, scorrimento, pesi, grafica, front-end, back-end e prove. Regole fisse: le file di schede scorrono solo di lato, tutte le tendine hanno la stessa velocità. Ogni skin ha anche Giornale, Radio e Curva a tema.
+- **6.8 — 30 novembre, ONLINE.** «Il Girrr sotto la neve»: skin Inverno dal 1° dicembre al 6 gennaio in tre edizioni per data (Winter, Christmas, New Year 2027), kit grafico «Glacial Core» disegnato con Gemini, entrata una volta per edizione, «Tutto il Girrr» a calendario dell'Avvento; tendine alla stessa velocità e file di schede solo in orizzontale in tutto il sito; Statistiche solo per Oranje VC; Giornale (n. 10–13), Radio (10ª–13ª giornata) e Curva (1° dicembre, Natale, Capodanno) a tema.
+- **6.8.1 — 30 novembre, ONLINE.** CSS della skin compatto, sotto i limiti dello standard, con lo stesso aspetto.
+
 ## Procedura di prova e pubblicazione (dal 25 ottobre 2026)
 
 - Da questa data le novità destinate al sito devono essere mostrate e provate prima nel [Laboratorio](https://giandjcosta.github.io/o-girrr-registro/lab/). Il link a un branch Git o a un file isolato non sostituisce la preview navigabile in `/lab`.
