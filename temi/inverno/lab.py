@@ -10,7 +10,7 @@ import importlib.util, pathlib, shutil
 
 R = pathlib.Path(__file__).resolve().parents[2]
 DEST = R / 'lab/integrata-62/temi/inverno'
-FILE = ('inverno.css', 'inverno.js', 'inverno-premium.svg', 'inverno-natale.svg', 'inverno-capodanno.svg', 'inverno-wonderland.svg')
+FILE = ('inverno.css', 'inverno-a.css', 'inverno-b.css', 'inverno.js', 'inverno-premium.svg', 'inverno-natale.svg', 'inverno-capodanno.svg', 'inverno-wonderland.svg')
 
 
 def main():

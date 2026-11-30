@@ -54,7 +54,7 @@ def main(argv):
     # 1. skin e caricatore
     copia(R / 'temi/evento-loader.js', s / 'temi/evento-loader.js', c)
     inv = R / 'temi/inverno'
-    for f in ['inverno.css', 'inverno.js', 'CREDITI.md'] + sorted(x.name for x in inv.glob('inverno-*.svg')):
+    for f in sorted(x.name for x in inv.glob('inverno*.css')) + ['inverno.js', 'CREDITI.md'] + sorted(x.name for x in inv.glob('inverno-*.svg')):   # 6.8.1: CSS compatto in tre file
         copia(inv / f, s / 'temi/inverno' / f, c)
     for f in sorted((inv / 'foto').glob('*.webp')):
         copia(f, s / 'temi/inverno/foto' / f.name, c)
