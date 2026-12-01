@@ -1235,3 +1235,11 @@
 :root[data-event-sfondo="capodanno"] .w-ingresso{padding-top:31vh}
 /* Campo: un po' di spazio sopra la fila, così la neve sulle schede non viene tagliata (la fila scorre solo di lato) */
 :root[data-event-theme="inverno"] body[data-v53=campo] nav{padding-top:8px!important}
+
+/* 6.9.1 (Gianluca, 1° dicembre 2026: «perché le scritte son messe così male»): nel calendario «Tutto il Girrr» il titolo
+   ereditava dalla pagina normale align-self:end e finiva contro il bordo destro; i loghi di altezza diversa lo spostavano in su
+   o in giù. Ora logo in un riquadro di altezza fissa e titolo centrato sotto, uguale in tutte le caselle. */
+:root[data-event-theme="inverno"] body[data-v53="home"] .cards>.c{justify-content:center!important;align-items:center!important}
+:root[data-event-theme="inverno"] body[data-v53="home"] .cards>.c .ic{height:42px!important;min-height:42px!important;margin:0 auto 10px!important}
+:root[data-event-theme="inverno"] body[data-v53="home"] .cards>.c h2{align-self:center!important;width:100%;text-align:center!important;margin:0!important}
+@media (min-width:900px){:root[data-event-theme="inverno"] body[data-v53="home"] .cards>.c .ic{height:52px!important;min-height:52px!important}}
