@@ -14,6 +14,13 @@ Aggiornato il 1° dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce
 
 ## Voci recenti
 
+## 1° dicembre 2026 (pomeriggio) — Riordino unito e soglia di peso (Claude, con l'«Unisci» di Gianluca)
+- Unite nel registro le PR #159 (STATO), #160 (pulizia, circa 120 MB di file tolti), #161 (INDICE, README, STATO spezzato, release automatiche) e #162 (soglia di allarme a **850 MB** per repository in `STANDARD.md` § 3). Sul sito unita la PR #40 (`AGENTS.md` ridotto) e allineata la copia di `AGENTS.md` su `gh-pages` (solo documento, il sito non cambia).
+- Peso su GitHub: registro circa 549 MB, sito circa 89 MB. Storia non riscritta.
+- **Da fare da Gianluca:** `bash strumenti/cancella-rami.sh` (206 rami già uniti; dal proxy della sessione non si possono cancellare), poi rilanciare `ramificazioni.yml`.
+- **Segnalazione di Gianluca, per la 6.9.3:** nella Home, dentro «Oggi al Girrr», la barra delle notifiche sta sopra il titolo «La tua lega, oggi / Oggi al Girrr» (`girrr/v55/ui.js`, `panel.prepend(live)`, così dalla 5.5). Va messo il titolo in alto e le notifiche sotto, in Lega e Stadio: prima preview nel Lab, poi il «Vai».
+- Un controllo WebKit della #161 è fallito per un download di Ubuntu andato in timeout; rilanciato, verde.
+
 ## 1° dicembre 2026 (mattina) — Radio, Redazione e voto della settimana della 9ª giornata (Claude)
 - **Radio della 9** uscita (`puntata-g09.mp3`, `gh-pages` «Radio Girrr, puntata della giornata 9»), lanciata a mano perché le schedulazioni di GitHub non partivano. Nessun post della Curva della settimana fornito.
 - **Giro della Redazione dopo la 9ª** (mancava dalla procedura): `girrr/dati/tifosi-settimane.json` (racconti dei tifosi, scelta della redazione: Grodah) e `girrr/dati/redazione.json` (domande della conferenza per la 10ª) su `gh-pages` (`5b0251f`, `d44fb64`). Dati nel registro con la PR #157.
