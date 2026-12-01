@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-11-30T18:42:36Z",
+ "aggiornato": "2026-12-01T06:43:19Z",
  "attivita": [
   {
    "nome": "Controllo infortuni di tutta la Serie A",
@@ -65,9 +65,9 @@
    "nome": "Controllo automatismi del mattino",
    "quando": "Ogni giorno alle 07:33",
    "stato": "attiva",
-   "prossimo": "2026-12-01T06:33:00Z",
+   "prossimo": "2026-12-02T06:33:00Z",
    "ultimo": {
-    "quando": "2026-11-30T06:33:50Z",
+    "quando": "2026-12-01T06:33:59Z",
     "esito": "riuscito"
    },
    "nota": "Avvisa solo se qualcosa è fermo da più di 2 giorni."
@@ -208,6 +208,15 @@
    "stato": "conclusa",
    "ultimo": {
     "quando": "2026-11-17T03:30:48Z",
+    "esito": "riuscito"
+   }
+  },
+  {
+   "nome": "Promemoria: controllo PR #150 del Registro",
+   "quando": "Una volta: 30 novembre alle 23:41",
+   "stato": "conclusa",
+   "ultimo": {
+    "quando": "2026-11-30T22:41:36Z",
     "esito": "riuscito"
    }
   }
