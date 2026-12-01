@@ -99,6 +99,14 @@ Riepilogo dei cambiamenti principali ricostruito dalla cronologia Git dei reposi
 - **6.8 — 30 novembre, ONLINE.** «Il Girrr sotto la neve»: skin Inverno dal 1° dicembre al 6 gennaio in tre edizioni per data (Winter, Christmas, New Year 2027), kit grafico «Glacial Core» disegnato con Gemini, entrata una volta per edizione, «Tutto il Girrr» a calendario dell'Avvento; tendine alla stessa velocità e file di schede solo in orizzontale in tutto il sito; Statistiche solo per Oranje VC; Giornale (n. 10–13), Radio (10ª–13ª giornata) e Curva (1° dicembre, Natale, Capodanno) a tema.
 - **6.8.1 — 30 novembre, ONLINE.** CSS della skin compatto, sotto i limiti dello standard, con lo stesso aspetto.
 
+## 30 novembre – 1° dicembre · 6.9–6.9.2: il Girrr allo stesso passo, uscite più rapide, pagelle più giuste
+
+- **6.9 — 30 novembre, ONLINE.** «Il Girrr allo stesso passo»: lo standard del sito applicato a tutte le pagine; Notte Tropicale resta solo come grafica a scelta nello Spogliatoio; le release su GitHub si creano da sole a ogni versione.
+- **6.9.1 — 1° dicembre, ONLINE.** Le uscite di una giornata compaiono 20 minuti dopo il calcolo (prima un'ora); il selettore di «Le squadre» nella grafica Inverno torna a schede ovali.
+- **6.9.2 — 1° dicembre, ONLINE.** Nuova formula del voto della settimana nel Giornale (esito, avversario, vittoria brutta); vale dal Giornale n. 10.
+- **FATTO — 1° dicembre.** Chiusa la 9ª giornata di campionato e il 5º turno di Champions Cup. Il giro della Redazione dopo la giornata non era nella procedura: aggiunto a mano, con il voto «Squadra della settimana» aperto fino al primo calcio d'inizio della 10ª (venerdì 4 dicembre, 20:45).
+- **DECISO — 1° dicembre.** Riordino delle due repository: `STATO.md` solo con gli ultimi giorni (il resto in `storico/`), indice unico `INDICE.md`, regole in un solo posto, pulizia dei file pesanti e inutili, release automatiche al rilascio sul sito. Ramificazioni si aggiorna solo a richiesta.
+
 ## Procedura di prova e pubblicazione (dal 25 ottobre 2026)
 
 - Da questa data le novità destinate al sito devono essere mostrate e provate prima nel [Laboratorio](https://giandjcosta.github.io/o-girrr-registro/lab/). Il link a un branch Git o a un file isolato non sostituisce la preview navigabile in `/lab`.
