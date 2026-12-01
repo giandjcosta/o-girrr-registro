@@ -17,6 +17,18 @@ Stati: `Da fare` · `In corso` · `In prova nel Lab` · `Aspetta Gianluca` · `B
 
 Ultimo aggiornamento: 16 novembre 2026, Claude.
 
+## 1° dicembre 2026 — Si lavora per la 7.0 (Gianluca)
+«Da ora in poi lavoriamo per la 7.0»; nel frattempo solo bug e cose minori segnalate da Gianluca (6.9.x).
+
+- **Lega e Stadio con un solo codice** · Claude · `Da fare` (Gianluca: «da fare, assolutamente»).
+  - **Misura del 1° dicembre** sulle sorgenti ufficiali: le due copie sono uguali per l'87-100 %. Righe diverse per pagina: campo 28, curva 76, albo 91, tabellone 147, app 157, index 165, giornale 91 su 329. La differenza è quasi tutta stile e percorsi (`../../`).
+  - **Piano, una pagina per volta, dalle più simili** (Campo, Curva, Albo, poi le altre):
+    1. una sola sorgente per pagina;
+    2. lo stile Stadio in un file a parte (`assets/stadio.css`, sopra `assets/base.css`);
+    3. la pagina dello Stadio generata da quella della Lega da uno script, oppure la stessa pagina che sceglie la grafica (da decidere con Gianluca guardando la prima pagina nel Lab);
+    4. i due indirizzi di oggi restano, per segnalibri e app installate.
+  - **Controllo:** a ogni pagina unificata, la prova delle foto confronta Lega e Stadio prima e dopo: devono restare identiche.
+
 ## 1° dicembre 2026 — Idee approvate da Gianluca e come rendere il sito più solido (proposta di Claude)
 Idee che piacciono a Gianluca, da preparare nel Lab una per volta:
 1. Prova delle foto nelle PR.
