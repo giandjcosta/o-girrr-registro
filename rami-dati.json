@@ -1,6 +1,6 @@
 {
- "generato": 1794832208,
- "versione": "6.2",
+ "generato": 1796131199,
+ "versione": "6.9.2",
  "repository": [
   {
    "repo": "o-fant-a-girrr",
@@ -1655,7 +1655,7 @@
      "nascita": "40837e6",
      "dataNascita": 1794728639,
      "avanti": 2,
-     "stato": "attivo",
+     "stato": "fermo",
      "commit": [
       [
        "7aaac184331889d76a77b42729c44897fb102712",
@@ -1739,7 +1739,7 @@
      "nascita": "66a6b2f",
      "dataNascita": 1794785898,
      "avanti": 2,
-     "stato": "attivo",
+     "stato": "fermo",
      "commit": [
       [
        "432505d542177c2b158225640e584f4bc0c39ecd",
@@ -1757,180 +1757,6 @@
      "totale": 2
     },
     {
-     "nome": "gh-pages",
-     "punta": "c313e1a",
-     "data": 1794819267,
-     "titolo": "Claude: rilascio 6.2 «Il Campo della Champions Cup» (Campo con Champions Cup, voto unico con Cambia il mio vot",
-     "autore": "Claude",
-     "padre": null,
-     "nascita": null,
-     "avanti": 0,
-     "indietro": 0,
-     "stato": "principale",
-     "commit": [
-      [
-       "c313e1a408f6ec4020759dab1c37779871b80589",
-       1794819267,
-       "Claude",
-       "Claude: rilascio 6.2 «Il Campo della Champions Cup» (Campo con Champions Cup, voto unico con Cambia il mio voto, Albo › Record, MVP in Giorn"
-      ],
-      [
-       "a1b5c35788e6bed54bebf7af36b8a5c183429343",
-       1794813098,
-       "github-actions[bot]",
-       "Calcoli dopo la giornata"
-      ],
-      [
-       "dfd4201b6b6350d7d0b335065ab13ab5eb8ed00a",
-       1794795322,
-       "github-actions[bot]",
-       "Aggiorna statistiche e voti in automatico"
-      ],
-      [
-       "a3b43a54c94e80b1f42ad8c850c64afb289bb953",
-       1794776784,
-       "github-actions[bot]",
-       "Aggiorna statistiche e voti in automatico"
-      ],
-      [
-       "98c0adde22aba19ba2ad831c30d9d1659f14370d",
-       1794759088,
-       "github-actions[bot]",
-       "Aggiorna statistiche e voti in automatico"
-      ],
-      [
-       "1112d94871d3a097b198499781979e8eef19f032",
-       1794759026,
-       "Claude",
-       "Claude: unisce la lettura di ammonizioni ed espulsioni (PR #17, «Vai» di Gianluca)"
-      ],
-      [
-       "13e87e4ccec016441f21cea30212cdbf5949a138",
-       1794754291,
-       "github-actions[bot]",
-       "Aggiorna statistiche e voti in automatico"
-      ],
-      [
-       "ad341cd11f0cc9fd26fa551a03bf1be68a7f98e7",
-       1794744405,
-       "github-actions[bot]",
-       "Aggiorna statistiche e voti in automatico"
-      ],
-      [
-       "13c88bbe7a3d931daa06892e72455d3f23ae4f7a",
-       1794708335,
-       "github-actions[bot]",
-       "Calcoli dopo la giornata"
-      ],
-      [
-       "3bcfaf4aba9397bbed1d7c8ebc4d4965b02dbe16",
-       1794707981,
-       "github-actions[bot]",
-       "Aggiorna statistiche e voti in automatico"
-      ],
-      [
-       "58ceccfce577427f769d9d3ebb45e558e2f9514b",
-       1794689281,
-       "github-actions[bot]",
-       "Aggiorna statistiche e voti in automatico"
-      ],
-      [
-       "a6fcf03c50da1fd762e49e1096e5e2146a4a7f54",
-       1794672940,
-       "ChatGPT",
-       "ChatGPT: pubblica O Girrr 6.1, la stagione da raccontare"
-      ]
-     ],
-     "totale": 665
-    },
-    {
-     "nome": "main",
-     "punta": "cd233e2",
-     "data": 1794819543,
-     "titolo": "Claude: AGENTS.md, sul sito la 6.2",
-     "autore": "Claude",
-     "padre": null,
-     "nascita": null,
-     "avanti": 0,
-     "indietro": 0,
-     "stato": "principale",
-     "commit": [
-      [
-       "cd233e25af1de7ad7f976896ee6eb4a82cc2f240",
-       1794819543,
-       "Claude",
-       "Claude: AGENTS.md, sul sito la 6.2"
-      ],
-      [
-       "532c4d2d86943281a3c6c919ccd78017eaaa6646",
-       1794819499,
-       "Claude",
-       "Claude: rilascio 6.2 sul main, catalogo e finestre dei sondaggi, giurie, verdetto MVP nella Curva e Radio con le battute MVP · «Vai» di Gian"
-      ],
-      [
-       "66a6b2fed4f83882dc6b5c059ded0c894e62340a",
-       1794785898,
-       "ChatGPT",
-       "ChatGPT: elimina gli avvisi Ramificazioni per ogni push, PR e ramo; solo comando manuale"
-      ],
-      [
-       "40837e6192a1f91ecff803815a7b5285d5d89b6b",
-       1794728639,
-       "Curva",
-       "Curva: post nuovi"
-      ],
-      [
-       "b5a6b88c6729dde20603a151827de51ff98250b1",
-       1794673265,
-       "ChatGPT",
-       "ChatGPT: attiva i calcoli dei bilanci della stagione 6.1"
-      ],
-      [
-       "8f6e6a9a9f57b9a2cf8955c72e62d0e751dd456c",
-       1794673042,
-       "giandjcosta",
-       "Merge pull request #16 from giandjcosta/claude/avvisa-ramificazioni"
-      ],
-      [
-       "0f0cc3dea79632ca5c00b923db26c760566ac136",
-       1794649740,
-       "giandjcosta",
-       "Merge pull request #14 from giandjcosta/claude/sito-601"
-      ],
-      [
-       "ff29fa200671f0bc06e43c70018ae9359317890b",
-       1794587335,
-       "Claude",
-       "Claude: AGENTS.md, sul sito la 6.0 (#11)"
-      ],
-      [
-       "da338dcddd03cc54c41d574e2a80a4bd5996bc4c",
-       1794587023,
-       "Claude",
-       "Claude: 6.0 nel main del sito, workflow del video e dell'MVP (#10)"
-      ],
-      [
-       "22da7aa2c6486344bf5d671896f7191e0c2b68aa",
-       1794496372,
-       "Claude",
-       "Claude: AGENTS.md, sul sito la 5.8.2"
-      ],
-      [
-       "ad578e5811440ed92af8fd7c90700487f22ae07c",
-       1794483831,
-       "ChatGPT",
-       "ChatGPT: integra il controllo preliminare dei premi autorizzato da Gianluca"
-      ],
-      [
-       "e4465da0b41b556c6daf75f05c2d7ac040e9d270",
-       1794369002,
-       "Claude",
-       "Claude: 5.8 · aspettano il giudizio solo le conferenze delle giornate su cui lavora la redazione"
-      ]
-     ],
-     "totale": 104
-    },
-    {
      "nome": "release/621-ready",
      "punta": "93ad1a6",
      "data": 1794825477,
@@ -1940,7 +1766,7 @@
      "nascita": "c313e1a",
      "dataNascita": 1794819267,
      "avanti": 3,
-     "stato": "attivo",
+     "stato": "fermo",
      "commit": [
       [
        "93ad1a6e0a9c445dace42a8e8638376227e362df",
@@ -1973,13 +1799,1051 @@
      "nascita": "cd233e2",
      "dataNascita": 1794819543,
      "avanti": 1,
-     "stato": "attivo",
+     "stato": "fermo",
      "commit": [
       [
        "326fea4716a0170b16d7acde3b585364511cba65",
        1794825527,
        "O Girrr 6.2.1",
        "O Girrr 6.2.1: 11 personaggi MVP dalla ottava giornata"
+      ]
+     ],
+     "totale": 1
+    },
+    {
+     "nome": "claude/totogirrr-ui-responsive-b2pgee",
+     "punta": "f808740",
+     "data": 1794875176,
+     "titolo": "Claude: rilascio 6.2.4 «Spogliatoio e Totogirrr più fluidi», versioni.json · «Vai» di Gianluca",
+     "autore": "Claude",
+     "padre": "claude/cartellini-voti",
+     "nascita": "a44a4bc",
+     "dataNascita": 1794757160,
+     "avanti": 14,
+     "stato": "unito",
+     "unione": {
+      "in": "gh-pages",
+      "data": 1794875211,
+      "commit": "6276dc6",
+      "titolo": "Merge pull request #22: pubblicazione 6.2.4 «Spogliatoio e Totogirrr più fluidi»"
+     },
+     "commit": [
+      [
+       "f80874037e7966e247ccca719135b6433539d515",
+       1794875176,
+       "Claude",
+       "Claude: rilascio 6.2.4 «Spogliatoio e Totogirrr più fluidi», versioni.json · «Vai» di Gianluca"
+      ],
+      [
+       "f25bea096519bf887b769949d2ad1afa25fac85e",
+       1794868778,
+       "giandjcosta",
+       "Refine 'messaggio' content in versioni.json"
+      ],
+      [
+       "082bd229e87a64e2beb4efcc9f0f201a4fdc32e0",
+       1794868215,
+       "Claude",
+       "Claude: rilascio 6.2.3 «Il Totogirrr su ogni schermo», versioni.json"
+      ],
+      [
+       "27c68c0388464504ab0e272df601da4d8dc4f2d9",
+       1794848953,
+       "github-actions[bot]",
+       "Aggiorna statistiche e voti in automatico"
+      ],
+      [
+       "64a243b474663878e561c06185215a7286797a4e",
+       1794837318,
+       "Claude",
+       "Claude: rilascio 6.2.2 «Carriera e Derby più fluidi», versioni.json · «Vai» di Gianluca"
+      ],
+      [
+       "19653baf8b346e3c4bf41fb7184abbdae7cb102f",
+       1794835172,
+       "Claude",
+       "Claude: rilascio 6.2.1 «Correzioni e personaggi in Curva», versioni.json · «Vai» di Gianluca"
+      ],
+      [
+       "b4114fb087d06e18811f7369d80039629ed60352",
+       1794834018,
+       "github-actions[bot]",
+       "Aggiorna statistiche e voti in automatico"
+      ],
+      [
+       "c313e1a408f6ec4020759dab1c37779871b80589",
+       1794819267,
+       "Claude",
+       "Claude: rilascio 6.2 «Il Campo della Champions Cup» (Campo con Champions Cup, voto unico con Cambia il mio voto, Albo › Record, MVP in Giorn"
+      ],
+      [
+       "a1b5c35788e6bed54bebf7af36b8a5c183429343",
+       1794813098,
+       "github-actions[bot]",
+       "Calcoli dopo la giornata"
+      ],
+      [
+       "dfd4201b6b6350d7d0b335065ab13ab5eb8ed00a",
+       1794795322,
+       "github-actions[bot]",
+       "Aggiorna statistiche e voti in automatico"
+      ],
+      [
+       "a3b43a54c94e80b1f42ad8c850c64afb289bb953",
+       1794776784,
+       "github-actions[bot]",
+       "Aggiorna statistiche e voti in automatico"
+      ],
+      [
+       "98c0adde22aba19ba2ad831c30d9d1659f14370d",
+       1794759088,
+       "github-actions[bot]",
+       "Aggiorna statistiche e voti in automatico"
+      ]
+     ],
+     "totale": 14
+    },
+    {
+     "nome": "claude/65-pubblicazione",
+     "punta": "547d038",
+     "data": 1795042666,
+     "titolo": "ChatGPT: conserva la quarta scheda Numeri nel Tabellone 6.5",
+     "autore": "ChatGPT",
+     "padre": "chatgpt/rilascio-6-1",
+     "nascita": "2536af2",
+     "dataNascita": 1794672383,
+     "avanti": 42,
+     "stato": "unito",
+     "unione": {
+      "in": "gh-pages",
+      "data": 1795042766,
+      "commit": "0d6d1dd",
+      "titolo": "Release 6.5 · Notte Tropicale, Nuvola e Numeri"
+     },
+     "commit": [
+      [
+       "547d0382de09ea7e6a3989d3b475794efbea7e09",
+       1795042666,
+       "ChatGPT",
+       "ChatGPT: conserva la quarta scheda Numeri nel Tabellone 6.5"
+      ],
+      [
+       "7e6b3a8d92bd14e2b0055b47cb7064538309e662",
+       1795042559,
+       "ChatGPT",
+       "ChatGPT: completa la correzione strisce della Lega su iPhone"
+      ],
+      [
+       "e4ae72e88ddd642a41f0cca8487afccb3b424ddf",
+       1795042542,
+       "ChatGPT",
+       "ChatGPT: allinea le strisce della Lega su iPhone (seconda serie)"
+      ],
+      [
+       "1a04a29b626e85356f779bc818574e568f04e661",
+       1795042525,
+       "ChatGPT",
+       "ChatGPT: allinea le strisce della Lega su iPhone (prima serie)"
+      ],
+      [
+       "5b84f581d808dccdb9ae604844d4dd2c9fbe94fd",
+       1795042444,
+       "ChatGPT",
+       "ChatGPT: integra copertina e Nuvola nella PR 6.5 (anteprima)"
+      ],
+      [
+       "5fa4f43f5d2f2987d1e834dda5a864f7c1ff4dfe",
+       1795041889,
+       "Claude",
+       "Claude: 6.5, Versioni con il riquadro del messaggio dentro quello obliquo"
+      ],
+      [
+       "04e99b7c3897dd9cec09371797a06428e0c70522",
+       1795041781,
+       "Claude",
+       "Claude: 6.5, copertina fissa con Continua e tendina dalla grafica di sempre a Notte Tropicale"
+      ],
+      [
+       "09c5faf8439bd18da615f4bcc65b9d50934764d5",
+       1795040990,
+       "Claude",
+       "Claude: 6.5 con ingresso di ChatGPT, Girrr Sport e Carriera sistemati, easter egg del neon"
+      ],
+      [
+       "0c450fb19b7af49b634b207e64bc0c7de62b57de",
+       1795039828,
+       "Claude",
+       "Claude: 6.5, niente grafica vecchia mentre si carica la skin e link giusti anche nella copia di prova"
+      ],
+      [
+       "f09b166ea0f44fe2c546865c959d3f219270ae2f",
+       1795038825,
+       "Claude",
+       "Claude: avviso della nuova versione sempre in cima alla Home, con qualsiasi skin"
+      ],
+      [
+       "41c02ec150dfbc04440bf3b3c18085f2e84f898c",
+       1795038694,
+       "Claude",
+       "Claude: riepiloghi lasciati ai workflow, senza caricatore della skin"
+      ],
+      [
+       "12d8ac97df441a11908795667b0cd9443aeaa47c",
+       1795038683,
+       "Claude",
+       "Claude: pubblicazione 6.5 Notte Tropicale"
+      ]
+     ],
+     "totale": 42
+    },
+    {
+     "nome": "chatgpt/65-1-fix-home-campo",
+     "punta": "c297a73",
+     "data": 1795047011,
+     "titolo": "ChatGPT: conferma spostamento punteggi di 18px nelle sezioni Squadre",
+     "autore": "ChatGPT",
+     "padre": "gh-pages",
+     "nascita": "0d6d1dd",
+     "dataNascita": 1795042766,
+     "avanti": 6,
+     "stato": "fermo",
+     "commit": [
+      [
+       "c297a732606cbd25baa8966375e7003821c1fc62",
+       1795047011,
+       "ChatGPT",
+       "ChatGPT: conferma spostamento punteggi di 18px nelle sezioni Squadre"
+      ],
+      [
+       "62cf54378ee4fd15f39662fbad254d75151f57c1",
+       1795046991,
+       "ChatGPT",
+       "ChatGPT: mantieni solo il fix punteggi della Champions Cup in Squadre"
+      ],
+      [
+       "2af289a0549fd1bb46c10dcf50b43f8451c31515",
+       1795046957,
+       "ChatGPT",
+       "ChatGPT: 6.5, punteggi rientrati anche negli ultimi risultati del Campionato"
+      ],
+      [
+       "22079c4b9c0ab84d2fb9a2584b604659fcab082c",
+       1795046856,
+       "ChatGPT",
+       "ChatGPT: 6.5 preview — rientra i punti della Champions Cup nelle pillole Squadre"
+      ],
+      [
+       "169057bcf5a0cff0d70c9342e623f71a02ec862c",
+       1795046172,
+       "ChatGPT",
+       "ChatGPT: compatta riquadri del changelog Versioni (6.5.1 anteprima)"
+      ],
+      [
+       "cbce71e39abb141f1b039eb91dcfcc9176342c1e",
+       1795044228,
+       "ChatGPT",
+       "ChatGPT: 6.5.1 preview — Nuvola una volta, titolo Tutto il Girrr fermo, tab Campo squadrate"
+      ]
+     ],
+     "totale": 6
+    },
+    {
+     "nome": "claude/65-numeri",
+     "punta": "5e7d22d",
+     "data": 1795048113,
+     "titolo": "Claude: regole di Numeri accanto a quelle della fila del Tabellone, senza conflitti con le altre PR",
+     "autore": "Claude",
+     "padre": "chatgpt/65-1-fix-home-campo",
+     "nascita": "0d6d1dd",
+     "dataNascita": 1795042766,
+     "avanti": 2,
+     "stato": "unito",
+     "unione": {
+      "in": "gh-pages",
+      "data": 1795050528,
+      "commit": "40fe21e",
+      "titolo": "Claude: 6.5, Tabellone › Numeri sistemato (#26)"
+     },
+     "commit": [
+      [
+       "5e7d22d2f3f907c1ac6ddec9e840d15994e859d7",
+       1795048113,
+       "Claude",
+       "Claude: regole di Numeri accanto a quelle della fila del Tabellone, senza conflitti con le altre PR"
+      ],
+      [
+       "ff04a78fdd6a7b86142fe42f525d5f9d8adb157b",
+       1795048096,
+       "Claude",
+       "Claude: Numeri si apre dall'inizio, solo i numeri della stagione, quattro schede su una riga e intestazione giusta"
+      ]
+     ],
+     "totale": 2
+    },
+    {
+     "nome": "claude/65-versioni-schede",
+     "punta": "fe52d07",
+     "data": 1795049323,
+     "titolo": "ChatGPT: integra ritocchi Campo, Versioni e punteggi Squadre nella PR Claude #24",
+     "autore": "ChatGPT",
+     "padre": "chatgpt/65-1-fix-home-campo",
+     "nascita": "0d6d1dd",
+     "dataNascita": 1795042766,
+     "avanti": 11,
+     "stato": "unito",
+     "unione": {
+      "in": "gh-pages",
+      "data": 1795050525,
+      "commit": "81bc293",
+      "titolo": "Claude: 6.5, Versioni, Campo, Totogirrr, Albo d'oro e Derby nello stile della skin (#24)"
+     },
+     "commit": [
+      [
+       "fe52d072aad46b3793d6647a04caed6c59577ac2",
+       1795049323,
+       "ChatGPT",
+       "ChatGPT: integra ritocchi Campo, Versioni e punteggi Squadre nella PR Claude #24"
+      ],
+      [
+       "3eba4301d970234432c0d26fb3a63ebf0337c91f",
+       1795049265,
+       "Claude",
+       "Claude: Albo d'oro › Derby, sottoschede, riquadro e Campionato/Champions Cup nello stile della skin"
+      ],
+      [
+       "fdaf027d7dc9e7b62367956ecb9c54d9599614c5",
+       1795049082,
+       "Claude",
+       "Claude: Albo d'oro, pillole nello stile della skin"
+      ],
+      [
+       "ee6df2428db420499faf199ff212e889d3684339",
+       1795048944,
+       "Claude",
+       "Claude: Totogirrr, le nove schede in una fila che scorre invece della griglia 3×3"
+      ],
+      [
+       "74d3267ece1fa20443cb82cc3de296744bcf2f63",
+       1795048527,
+       "Claude",
+       "Claude: Campo, in Champions Cup anche la partita scelta passa al ciano-lilla"
+      ],
+      [
+       "de4944299bce971978fa5b5a8916470d5035f03e",
+       1795048441,
+       "Claude",
+       "Claude: Versioni, centratura scritta a metà file per non scontrarsi con la PR di ChatGPT"
+      ],
+      [
+       "e8d203603514d1a548910cb44703802e51c68f5a",
+       1795048416,
+       "Claude",
+       "Claude: Versioni, riquadro del messaggio centrato e senza spazio vuoto sotto"
+      ],
+      [
+       "bf8da10ccb86fb2a8f62926fb20f8aa7f7c19261",
+       1795046285,
+       "Claude",
+       "Claude: Versioni, regola del Messaggio a metà file per non toccare la PR di ChatGPT"
+      ],
+      [
+       "7955c7a42869cceaea7d664bb0b7a21b360c7924",
+       1795046256,
+       "Claude",
+       "Claude: Versioni, solo il riquadro del Messaggio (il Changelog lo sistema ChatGPT), senza conflitti con la sua PR"
+      ],
+      [
+       "0fd6edd364610e850f4a55dbd8d7fe4821cae781",
+       1795046231,
+       "Claude",
+       "Claude: messaggio della 6.5, «Dal 19 al 27 novembre» al posto di «Da mezzanotte»"
+      ],
+      [
+       "9148de3fb820ba0e173c4e29b6c65bcafffdf87a",
+       1795046043,
+       "Claude",
+       "Claude: Versioni, riquadri del 6.5 della dimensione giusta in Messaggio e Changelog"
+      ]
+     ],
+     "totale": 11
+    },
+    {
+     "nome": "claude/65-niente-doppio-ingresso",
+     "punta": "ebf629c",
+     "data": 1795050496,
+     "titolo": "Claude: chiave della prima visita rinnovata, copertina e nuvola tornano una volta su ogni dispositivo",
+     "autore": "Claude",
+     "padre": "chatgpt/65-1-fix-home-campo",
+     "nascita": "0d6d1dd",
+     "dataNascita": 1795042766,
+     "avanti": 3,
+     "stato": "unito",
+     "unione": {
+      "in": "gh-pages",
+      "data": 1795050521,
+      "commit": "b7e1972",
+      "titolo": "Claude: 6.5, niente doppio ingresso, nuvola una volta e prima visita rinnovata (#25)"
+     },
+     "commit": [
+      [
+       "ebf629c1b11cf2ea6aa4192d50327e40fc8acb14",
+       1795050496,
+       "Claude",
+       "Claude: chiave della prima visita rinnovata, copertina e nuvola tornano una volta su ogni dispositivo"
+      ],
+      [
+       "89ef42536a48ea115cb4865855013b9189a1bfb0",
+       1795049346,
+       "ChatGPT",
+       "ChatGPT: prima visita Nuvola una volta, titolo Tutto il Girrr fisso nella PR Claude #25"
+      ],
+      [
+       "e7d91479763da62e8e897fcf67a641abccdaf31a",
+       1795047400,
+       "Claude",
+       "Claude: niente doppio ingresso, i risultati non spariscono e ricompaiono passando da Campionato a Champions Cup"
+      ]
+     ],
+     "totale": 3
+    },
+    {
+     "nome": "claude/readme-home",
+     "punta": "605a1a0",
+     "data": 1795083722,
+     "titolo": "Claude: README, il link apre la Home della lega invece dello Spogliatoio",
+     "autore": "Claude",
+     "padre": "release/621-backend",
+     "nascita": "cd233e2",
+     "dataNascita": 1794819543,
+     "avanti": 3,
+     "stato": "unito",
+     "unione": {
+      "in": "main",
+      "data": 1795083743,
+      "commit": "cc07971",
+      "titolo": "Claude: README, il link apre la Home della lega (#28)"
+     },
+     "commit": [
+      [
+       "605a1a0f64ae94d2d98f133f2b10075941a9262f",
+       1795083722,
+       "Claude",
+       "Claude: README, il link apre la Home della lega invece dello Spogliatoio"
+      ],
+      [
+       "51588f1a3500e5d83cd6e6245bb86ec3dbb465fc",
+       1794835856,
+       "Claude",
+       "Claude: AGENTS.md, sul sito la 6.2.1"
+      ],
+      [
+       "4074b62d3ed3690cdd19ab5563eee0cfc8496c86",
+       1794835382,
+       "Claude",
+       "Claude: 6.2.1, MVP dei tifosi con undici personaggi della Curva dalla votazione della 8ª giornata · «Vai» di Gianluca"
+      ]
+     ],
+     "totale": 3
+    },
+    {
+     "nome": "claude/65-entrata-pc",
+     "punta": "63d3dbe",
+     "data": 1795083724,
+     "titolo": "Claude: README, il link apre la Home della lega invece dello Spogliatoio",
+     "autore": "Claude",
+     "padre": "chatgpt/65-1-fix-home-campo",
+     "nascita": "0d6d1dd",
+     "dataNascita": 1795042766,
+     "avanti": 23,
+     "stato": "unito",
+     "unione": {
+      "in": "gh-pages",
+      "data": 1795083988,
+      "commit": "318d5b1",
+      "titolo": "Claude: copertina della 6.5 ottimizzata per PC e TV, README verso la Home (#27)"
+     },
+     "commit": [
+      [
+       "63d3dbe23724ed5cde727c95a4234b13fd127982",
+       1795083724,
+       "Claude",
+       "Claude: README, il link apre la Home della lega invece dello Spogliatoio"
+      ],
+      [
+       "a18391a76348bb0f0a05788de3e09cbaeac9eca1",
+       1795083568,
+       "Claude",
+       "Claude: copertina della 6.5 su PC, tablet orizzontale e TV, locandina a sinistra e titoli a destra"
+      ],
+      [
+       "9db8d8fbfbbbac28a35c5febccd7565bc687869a",
+       1795060079,
+       "github-actions[bot]",
+       "Calcoli dopo la giornata"
+      ],
+      [
+       "c7406f7b9d9313d7d67f5b545d62a674d8f69fe1",
+       1795051020,
+       "github-actions[bot]",
+       "Aggiorna statistiche e voti in automatico"
+      ],
+      [
+       "ebf629c1b11cf2ea6aa4192d50327e40fc8acb14",
+       1795050496,
+       "Claude",
+       "Claude: chiave della prima visita rinnovata, copertina e nuvola tornano una volta su ogni dispositivo"
+      ],
+      [
+       "89ef42536a48ea115cb4865855013b9189a1bfb0",
+       1795049346,
+       "ChatGPT",
+       "ChatGPT: prima visita Nuvola una volta, titolo Tutto il Girrr fisso nella PR Claude #25"
+      ],
+      [
+       "fe52d072aad46b3793d6647a04caed6c59577ac2",
+       1795049323,
+       "ChatGPT",
+       "ChatGPT: integra ritocchi Campo, Versioni e punteggi Squadre nella PR Claude #24"
+      ],
+      [
+       "3eba4301d970234432c0d26fb3a63ebf0337c91f",
+       1795049265,
+       "Claude",
+       "Claude: Albo d'oro › Derby, sottoschede, riquadro e Campionato/Champions Cup nello stile della skin"
+      ],
+      [
+       "fdaf027d7dc9e7b62367956ecb9c54d9599614c5",
+       1795049082,
+       "Claude",
+       "Claude: Albo d'oro, pillole nello stile della skin"
+      ],
+      [
+       "ee6df2428db420499faf199ff212e889d3684339",
+       1795048944,
+       "Claude",
+       "Claude: Totogirrr, le nove schede in una fila che scorre invece della griglia 3×3"
+      ],
+      [
+       "74d3267ece1fa20443cb82cc3de296744bcf2f63",
+       1795048527,
+       "Claude",
+       "Claude: Campo, in Champions Cup anche la partita scelta passa al ciano-lilla"
+      ],
+      [
+       "de4944299bce971978fa5b5a8916470d5035f03e",
+       1795048441,
+       "Claude",
+       "Claude: Versioni, centratura scritta a metà file per non scontrarsi con la PR di ChatGPT"
+      ]
+     ],
+     "totale": 23
+    },
+    {
+     "nome": "claude/65-spogliatoio",
+     "punta": "afaa43f",
+     "data": 1795084990,
+     "titolo": "Claude: Spogliatoio, logo dentro la scheda e la scheda toccata scorre al centro della fila",
+     "autore": "Claude",
+     "padre": "claude/65-entrata-pc",
+     "nascita": "63d3dbe",
+     "dataNascita": 1795083724,
+     "avanti": 4,
+     "stato": "unito",
+     "unione": {
+      "in": "gh-pages",
+      "data": 1795085007,
+      "commit": "9b262cf",
+      "titolo": "Claude: Spogliatoio, logo dentro la scheda e schede che si fanno vedere (#29)"
+     },
+     "commit": [
+      [
+       "afaa43f73deb9b37f07ac4ef812be0e4a49a100f",
+       1795084990,
+       "Claude",
+       "Claude: Spogliatoio, logo dentro la scheda e la scheda toccata scorre al centro della fila"
+      ],
+      [
+       "97dbff5883d72caf5b0eeec1079a073bc05fb659",
+       1795083576,
+       "github-actions[bot]",
+       "Aggiorna il riepilogo della giornata"
+      ],
+      [
+       "bcd4608d43df5d60a0883c3acf2aecd527b88355",
+       1795083565,
+       "Infortuni",
+       "Infortuni: aggiornamento da giornali"
+      ]
+     ],
+     "totale": 4
+    },
+    {
+     "nome": "claude/65-versioni-chiuse",
+     "punta": "61cbc72",
+     "data": 1795085239,
+     "titolo": "Claude: Versioni, titolo centrato nella scheda e niente fascia vuota nelle versioni chiuse",
+     "autore": "Claude",
+     "padre": "claude/65-spogliatoio",
+     "nascita": "afaa43f",
+     "dataNascita": 1795084990,
+     "avanti": 2,
+     "stato": "unito",
+     "unione": {
+      "in": "gh-pages",
+      "data": 1795085254,
+      "commit": "5ad7aed",
+      "titolo": "Claude: Versioni, titolo centrato e niente fascia vuota (#30)"
+     },
+     "commit": [
+      [
+       "61cbc72bdbf40a95f37bbe598f6d829cf75d686c",
+       1795085239,
+       "Claude",
+       "Claude: Versioni, titolo centrato nella scheda e niente fascia vuota nelle versioni chiuse"
+      ]
+     ],
+     "totale": 2
+    },
+    {
+     "nome": "claude/65-novita",
+     "punta": "8207d4c",
+     "data": 1795088807,
+     "titolo": "Claude: 6.5, messaggio e changelog con le novità uscite il 19 novembre",
+     "autore": "Claude",
+     "padre": "claude/65-entrata-pc",
+     "nascita": "63d3dbe",
+     "dataNascita": 1795083724,
+     "avanti": 8,
+     "stato": "unito",
+     "unione": {
+      "in": "gh-pages",
+      "data": 1795088829,
+      "commit": "0af7452",
+      "titolo": "Claude: 6.5, messaggio e changelog con tutte le novità (#31)"
+     },
+     "commit": [
+      [
+       "8207d4c9762d16865ebc9a6ea9b8a93148263250",
+       1795088807,
+       "Claude",
+       "Claude: 6.5, messaggio e changelog con le novità uscite il 19 novembre"
+      ],
+      [
+       "61cbc72bdbf40a95f37bbe598f6d829cf75d686c",
+       1795085239,
+       "Claude",
+       "Claude: Versioni, titolo centrato nella scheda e niente fascia vuota nelle versioni chiuse"
+      ],
+      [
+       "afaa43f73deb9b37f07ac4ef812be0e4a49a100f",
+       1795084990,
+       "Claude",
+       "Claude: Spogliatoio, logo dentro la scheda e la scheda toccata scorre al centro della fila"
+      ],
+      [
+       "97dbff5883d72caf5b0eeec1079a073bc05fb659",
+       1795083576,
+       "github-actions[bot]",
+       "Aggiorna il riepilogo della giornata"
+      ],
+      [
+       "bcd4608d43df5d60a0883c3acf2aecd527b88355",
+       1795083565,
+       "Infortuni",
+       "Infortuni: aggiornamento da giornali"
+      ]
+     ],
+     "totale": 8
+    },
+    {
+     "nome": "claude/65-stagione-numeri",
+     "punta": "bbf8500",
+     "data": 1795112210,
+     "titolo": "Claude: Notte Tropicale, «Stagione» apre Numeri e caselle di Numeri nello stile della skin",
+     "autore": "Claude",
+     "padre": "claude/65-novita",
+     "nascita": "8207d4c",
+     "dataNascita": 1795088807,
+     "avanti": 4,
+     "stato": "unito",
+     "unione": {
+      "in": "gh-pages",
+      "data": 1795112259,
+      "commit": "68ef482",
+      "titolo": "Merge pull request #32 from giandjcosta/claude/65-stagione-numeri"
+     },
+     "commit": [
+      [
+       "bbf8500fdc1297d22d1624d70cefbd026510b1f6",
+       1795112210,
+       "Claude",
+       "Claude: Notte Tropicale, «Stagione» apre Numeri e caselle di Numeri nello stile della skin"
+      ],
+      [
+       "7e784f95022c269ed62188330332d6509d1100f6",
+       1795106347,
+       "github-actions[bot]",
+       "Aggiorna statistiche e voti in automatico"
+      ],
+      [
+       "166800416c0deaccb485d17ac690c5bf90cf7ccd",
+       1795095576,
+       "github-actions[bot]",
+       "Aggiorna statistiche e voti in automatico"
+      ]
+     ],
+     "totale": 4
+    },
+    {
+     "nome": "claude/65-numeri-scheda",
+     "punta": "aac012b",
+     "data": 1795112521,
+     "titolo": "Claude: Tabellone, Numeri terza scheda nella stessa pagina e Campo ultima",
+     "autore": "Claude",
+     "padre": "claude/65-novita",
+     "nascita": "8207d4c",
+     "dataNascita": 1795088807,
+     "avanti": 6,
+     "stato": "unito",
+     "unione": {
+      "in": "gh-pages",
+      "data": 1795112549,
+      "commit": "474091a",
+      "titolo": "Merge pull request #33 from giandjcosta/claude/65-numeri-scheda"
+     },
+     "commit": [
+      [
+       "aac012bf8bd65ee83ff8b92030cf7780f9bdce39",
+       1795112521,
+       "Claude",
+       "Claude: Tabellone, Numeri terza scheda nella stessa pagina e Campo ultima"
+      ],
+      [
+       "bbf8500fdc1297d22d1624d70cefbd026510b1f6",
+       1795112210,
+       "Claude",
+       "Claude: Notte Tropicale, «Stagione» apre Numeri e caselle di Numeri nello stile della skin"
+      ],
+      [
+       "7e784f95022c269ed62188330332d6509d1100f6",
+       1795106347,
+       "github-actions[bot]",
+       "Aggiorna statistiche e voti in automatico"
+      ],
+      [
+       "166800416c0deaccb485d17ac690c5bf90cf7ccd",
+       1795095576,
+       "github-actions[bot]",
+       "Aggiorna statistiche e voti in automatico"
+      ]
+     ],
+     "totale": 6
+    },
+    {
+     "nome": "claude/65-barre-partite",
+     "punta": "2cee50b",
+     "data": 1795112646,
+     "titolo": "Claude: Notte Tropicale, partite del Tabellone con barra rossa in Campionato e blu in Champions Cup",
+     "autore": "Claude",
+     "padre": "chatgpt/65-1-fix-home-campo",
+     "nascita": "0d6d1dd",
+     "dataNascita": 1795042766,
+     "avanti": 39,
+     "stato": "unito",
+     "unione": {
+      "in": "gh-pages",
+      "data": 1795112664,
+      "commit": "edea6ae",
+      "titolo": "Merge pull request #34 from giandjcosta/claude/65-barre-partite"
+     },
+     "commit": [
+      [
+       "2cee50bed5740bb4605907c238cbcf55d652364e",
+       1795112646,
+       "Claude",
+       "Claude: Notte Tropicale, partite del Tabellone con barra rossa in Campionato e blu in Champions Cup"
+      ],
+      [
+       "aac012bf8bd65ee83ff8b92030cf7780f9bdce39",
+       1795112521,
+       "Claude",
+       "Claude: Tabellone, Numeri terza scheda nella stessa pagina e Campo ultima"
+      ],
+      [
+       "bbf8500fdc1297d22d1624d70cefbd026510b1f6",
+       1795112210,
+       "Claude",
+       "Claude: Notte Tropicale, «Stagione» apre Numeri e caselle di Numeri nello stile della skin"
+      ],
+      [
+       "7e784f95022c269ed62188330332d6509d1100f6",
+       1795106347,
+       "github-actions[bot]",
+       "Aggiorna statistiche e voti in automatico"
+      ],
+      [
+       "166800416c0deaccb485d17ac690c5bf90cf7ccd",
+       1795095576,
+       "github-actions[bot]",
+       "Aggiorna statistiche e voti in automatico"
+      ],
+      [
+       "8207d4c9762d16865ebc9a6ea9b8a93148263250",
+       1795088807,
+       "Claude",
+       "Claude: 6.5, messaggio e changelog con le novità uscite il 19 novembre"
+      ],
+      [
+       "61cbc72bdbf40a95f37bbe598f6d829cf75d686c",
+       1795085239,
+       "Claude",
+       "Claude: Versioni, titolo centrato nella scheda e niente fascia vuota nelle versioni chiuse"
+      ],
+      [
+       "afaa43f73deb9b37f07ac4ef812be0e4a49a100f",
+       1795084990,
+       "Claude",
+       "Claude: Spogliatoio, logo dentro la scheda e la scheda toccata scorre al centro della fila"
+      ],
+      [
+       "63d3dbe23724ed5cde727c95a4234b13fd127982",
+       1795083724,
+       "Claude",
+       "Claude: README, il link apre la Home della lega invece dello Spogliatoio"
+      ],
+      [
+       "97dbff5883d72caf5b0eeec1079a073bc05fb659",
+       1795083576,
+       "github-actions[bot]",
+       "Aggiorna il riepilogo della giornata"
+      ],
+      [
+       "a18391a76348bb0f0a05788de3e09cbaeac9eca1",
+       1795083568,
+       "Claude",
+       "Claude: copertina della 6.5 su PC, tablet orizzontale e TV, locandina a sinistra e titoli a destra"
+      ],
+      [
+       "bcd4608d43df5d60a0883c3acf2aecd527b88355",
+       1795083565,
+       "Infortuni",
+       "Infortuni: aggiornamento da giornali"
+      ]
+     ],
+     "totale": 39
+    },
+    {
+     "nome": "claude/ofant-girrr-scheduled-actions-14phso",
+     "punta": "d2b6f8d",
+     "data": 1795180513,
+     "titolo": "Claude: Controllo fallimenti segnala solo i workflow ancora rotti, non quelli già tornati verdi",
+     "autore": "Claude",
+     "padre": "main",
+     "nascita": "0ea51d3",
+     "dataNascita": 1795180413,
+     "avanti": 1,
+     "stato": "fermo",
+     "commit": [
+      [
+       "d2b6f8db1be526cad12b2814da350210ad9ac014",
+       1795180513,
+       "Claude",
+       "Claude: Controllo fallimenti segnala solo i workflow ancora rotti, non quelli già tornati verdi"
+      ]
+     ],
+     "totale": 1
+    },
+    {
+     "nome": "main",
+     "punta": "cc6e112",
+     "data": 1796121557,
+     "titolo": "Claude: MVP · Ripristinato il comportamento ordinario della chiusura (annulla il tetto una tantum della giorna",
+     "autore": "Claude",
+     "padre": null,
+     "nascita": null,
+     "avanti": 0,
+     "indietro": 0,
+     "stato": "principale",
+     "commit": [
+      [
+       "cc6e112b6c6e87cdab380bfc18efee925b5ad5cd",
+       1796121557,
+       "Claude",
+       "Claude: MVP · Ripristinato il comportamento ordinario della chiusura (annulla il tetto una tantum della giornata 9)"
+      ],
+      [
+       "65f9239ec12a3ef809a5fc65f6db508d3039e1e5",
+       1796121439,
+       "Claude",
+       "Claude: MVP · Chiusura entro 48 ore dalla prima apertura (solo per la giornata 9, poi si ripristina)"
+      ],
+      [
+       "9dff638fa2f4aaa7a7154a1f8e999b7f937f5a23",
+       1796118734,
+       "Claude",
+       "Claude: Calcoli e Radio con attesa di 20 minuti e Radio dopo 25"
+      ],
+      [
+       "e2fd5f49db0c476b26c8e6e1c6bb4192ee843001",
+       1796118187,
+       "Curva",
+       "Curva: post nuovi"
+      ],
+      [
+       "e2428ec69a85cd578acfa5eb0692d6ab6feb421a",
+       1796110578,
+       "Curva e Moviola",
+       "Curva e Moviola: coda, post ed episodi aggiornati"
+      ],
+      [
+       "3b6957b5000d5ff12487efb6d2c54345d84ab79e",
+       1796079656,
+       "Claude",
+       "Claude: 6.9 · Release automatiche, link da ospite nel README e riordino (#35)"
+      ],
+      [
+       "e11ac4c60c0f502f94abef8e5577e9f325e2a2b0",
+       1796026941,
+       "Curva",
+       "Curva: post nuovi"
+      ],
+      [
+       "2a402b2a2cf27caf89202d4a5e830afef1517c3c",
+       1796026901,
+       "Claude",
+       "Claude: 6.8, post delle feste in Curva (inverno, Natale, Capodanno)"
+      ],
+      [
+       "510b4c4a3e34e13aa1cda55e4883648cb98863ee",
+       1795827920,
+       "Claude",
+       "Claude: rimando alle regole comuni (parte 2) e modello di Pull Request"
+      ],
+      [
+       "adfacfdb967dcbaabf9b76eba99f9325ddf44426",
+       1795693186,
+       "Curva",
+       "Curva: post nuovi"
+      ],
+      [
+       "12d51e4994e729d8b305345d281c640c26b7d356",
+       1795547271,
+       "Scambi dell'app",
+       "Scambi dell'app: post e notizia per la Radio"
+      ],
+      [
+       "20fcc192a9244a41e1e8f0fa7eaa6d58f4fceca9",
+       1795547249,
+       "Claude",
+       "Claude: 6.6, scambi dell'app una volta al giorno (rose, classifica delle rose, Giornale, post della Lega con Ciro e notizia per la Radio)"
+      ]
+     ],
+     "totale": 130
+    },
+    {
+     "nome": "gh-pages",
+     "punta": "87f6035",
+     "data": 1796122710,
+     "titolo": "Aggiorna statistiche e voti in automatico",
+     "autore": "github-actions[bot]",
+     "padre": null,
+     "nascita": null,
+     "avanti": 0,
+     "indietro": 0,
+     "stato": "principale",
+     "commit": [
+      [
+       "87f6035d444f192b2c703448d2cc437e9ee29008",
+       1796122710,
+       "github-actions[bot]",
+       "Aggiorna statistiche e voti in automatico"
+      ],
+      [
+       "c240ecf2d5d2506043cea8dfdadec5f1ec65d05c",
+       1796121462,
+       "github-actions[bot]",
+       "Aggiorna il dossier MVP per i canali ordinari"
+      ],
+      [
+       "d44fb64bf260393141b856d1c9acfc16b2eaf83e",
+       1796121241,
+       "Claude",
+       "Claude: Redazione · Settimana dei tifosi e scelta della redazione per la 9ª giornata"
+      ],
+      [
+       "5b0251f9b25012518abe07121f97d64f6f02e615",
+       1796121241,
+       "Claude",
+       "Claude: Redazione · Domande della conferenza per la 10ª giornata"
+      ],
+      [
+       "a77caf4142dc37d89c43569d96d2db0b13a61e11",
+       1796120591,
+       "github-actions[bot]",
+       "Radio Girrr, puntata della giornata 9"
+      ],
+      [
+       "31e874ca5e113dbe8e91568a5370540d75bc5897",
+       1796120087,
+       "Claude",
+       "Claude: Versione 6.9.2, pagelle del Giornale più giuste"
+      ],
+      [
+       "bf20c0ac9d8d93289dd189abf14d574c4424a477",
+       1796119999,
+       "Claude",
+       "Claude: Voto della settimana con esito, avversario e vittoria brutta"
+      ],
+      [
+       "1e44fbb1ab1d33633c9959a8b9901f824885c88e",
+       1796118620,
+       "Claude",
+       "Claude: Versione 6.9.1, uscite a 20 minuti e selettore squadre Inverno"
+      ],
+      [
+       "7a391bbe145b7bf7ad7f045c6dfb777ef03a31cb",
+       1796118601,
+       "Claude",
+       "Claude: Inverno, selettore delle squadre in schede ovali"
+      ],
+      [
+       "eb1a45c228dc9428070d0b1a10bb86104024ef95",
+       1796118595,
+       "Claude",
+       "Claude: Uscite 20 minuti dopo i calcoli e Radio dopo 5 minuti"
+      ],
+      [
+       "caa505fd267df56c1b959550013434904e05c36f",
+       1796110848,
+       "github-actions[bot]",
+       "Aggiorna statistiche e voti in automatico"
+      ],
+      [
+       "6d699741fdbea92089f6adbac1fbdfb4582a1388",
+       1796110783,
+       "Claude",
+       "Claude: Giornale n. 9 e tabelloni della 9ª giornata di campionato e del 5º turno di Champions Cup"
+      ]
+     ],
+     "totale": 843
+    },
+    {
+     "nome": "claude/documenti-ordine",
+     "punta": "3aa53f5",
+     "data": 1796131177,
+     "titolo": "Claude: AGENTS.md del sito senza le regole doppie, con rimando al registro",
+     "autore": "Claude",
+     "padre": "main",
+     "nascita": "cc6e112",
+     "dataNascita": 1796121557,
+     "avanti": 1,
+     "stato": "attivo",
+     "commit": [
+      [
+       "3aa53f575ee1a4a60964ba694490bdfe964345e3",
+       1796131177,
+       "Claude",
+       "Claude: AGENTS.md del sito senza le regole doppie, con rimando al registro"
       ]
      ],
      "totale": 1
@@ -6592,7 +7456,7 @@
      "nascita": "1f9b84a",
      "dataNascita": 1794484606,
      "avanti": 2,
-     "stato": "attivo",
+     "stato": "fermo",
      "commit": [
       [
        "0ef3c5ceed16c5fa88c9faf4bdb5ca5df47d8796",
@@ -6712,7 +7576,7 @@
      "nascita": "1f9b84a",
      "dataNascita": 1794484606,
      "avanti": 9,
-     "stato": "attivo",
+     "stato": "fermo",
      "commit": [
       [
        "c90eb656cd97c095f759cd568fb7f42b3402d0d9",
@@ -8092,7 +8956,7 @@
      "nascita": "410f975",
      "dataNascita": 1794753341,
      "avanti": 5,
-     "stato": "attivo",
+     "stato": "fermo",
      "commit": [
       [
        "05419a859eb8d138713ca95627641fad4a3849b9",
@@ -8230,7 +9094,7 @@
      "nascita": "2c856aa",
      "dataNascita": 1794781146,
      "avanti": 6,
-     "stato": "attivo",
+     "stato": "fermo",
      "commit": [
       [
        "a31fab6d0b4b40f3849930d6c6ee273fccf82e0e",
@@ -8584,11 +9448,1775 @@
      "totale": 37
     },
     {
+     "nome": "claude/fervent-thompson-rwlwrh",
+     "punta": "d6280d5",
+     "data": 1794836058,
+     "titolo": "Claude: prove allineate all'Archivio con l'anteprima storica e al ripristino dell'Anteprima",
+     "autore": "Claude",
+     "padre": "chatgpt/621-completamento",
+     "nascita": "6573411",
+     "dataNascita": 1794825138,
+     "avanti": 112,
+     "stato": "unito",
+     "unione": {
+      "in": "main",
+      "data": 1794836911,
+      "commit": "28ff8a3",
+      "titolo": "Claude: 6.2.1 online, 6.2.2 in prova nel Lab, Registro alla versione online, regole comuni (#115)"
+     },
+     "commit": [
+      [
+       "d6280d5176d7096059ef6bdc650593ec339f35b8",
+       1794836058,
+       "Claude",
+       "Claude: prove allineate all'Archivio con l'anteprima storica e al ripristino dell'Anteprima"
+      ],
+      [
+       "7498ccf5bda2f543954f6cf439e111ee7c32a305",
+       1794835841,
+       "Claude",
+       "Claude: 6.2.1 online, migliorie del pomeriggio spostate nella 6.2.2 (rilascio/r622, in prova nel Lab)"
+      ],
+      [
+       "18af1aac5c592139059ce0cb882332be9851eda6",
+       1794835036,
+       "Claude",
+       "Claude: Anteprima del Registro di nuovo alla versione online in sola lettura, Ramificazioni solo a mano (decisioni di Gianluca)"
+      ],
+      [
+       "e630f92279e22ea5b643ef710c98b20c720801dc",
+       1794834700,
+       "Claude",
+       "Claude: schede del Derby al centro su PC, Campionato e Champions Cup affiancati e in oro nello Stadio (6.2.1 in prova)"
+      ],
+      [
+       "0dd364b453a2205142c96b37de3e83817f4dc1c6",
+       1794834251,
+       "Claude",
+       "Claude: i rami claude/ fanno le prove della 6.2.1 come main, non più quelle prima del rilascio 6.2"
+      ],
+      [
+       "15aeb375deda789f5557e64167a8dbaa2f82fc1a",
+       1794834176,
+       "Claude",
+       "Claude: Notifiche con logo e titolo come nelle altre pagine (6.2.1 in prova)"
+      ],
+      [
+       "7fd475c2eed98813ae7787b443b6b50ba0c9b744",
+       1794833893,
+       "Claude",
+       "Claude: Carriera sul telefono senza salti, tabellone della Fiducia a ogni ingresso, niente alone al tocco (6.2.1 in prova); Registro più com"
+      ],
+      [
+       "cd1f8425468f8e399e74f0b8c1eb23afa7a4f264",
+       1794832208,
+       "Claude",
+       "Claude: Anteprima di nuovo generabile dopo il nuovo menu del Lab"
+      ],
+      [
+       "43dbb0d9b66f3fe0b9922df35b93338cd3dd3d8f",
+       1794831375,
+       "Claude",
+       "Claude: 6.2.1, sito e Lab dalla stessa fonte (correzioni di ChatGPT nel rilascio), Carriera senza pulsanti ricostruiti a ogni tocco, linea d"
+      ],
+      [
+       "a8581716a054af32f5253e6a238762f43c9a806f",
+       1794831374,
+       "ChatGPT",
+       "ChatGPT: forza aggiornamento browser del badge Anteprima 6.2.1"
+      ],
+      [
+       "2d480e3e81499e90439692719317dc248db52ad5",
+       1794831374,
+       "ChatGPT",
+       "ChatGPT: mostra 6.2.1 nel badge Registro quando è selezionata l'anteprima, 6.2 per il pubblicato"
+      ],
+      [
+       "b7f072bfc375c469c7b10bdec539874e881f5656",
+       1794831374,
+       "ChatGPT",
+       "ChatGPT: centra sottoschede Derby e mostra sottolineatura già all'apertura"
+      ]
+     ],
+     "totale": 112
+    },
+    {
+     "nome": "claude/rilascio-622-registro",
+     "punta": "341faf9",
+     "data": 1794838214,
+     "titolo": "Claude: lascio l'allineamento di versioni.json del registro al workflow",
+     "autore": "Claude",
+     "padre": "main",
+     "nascita": "3621d51",
+     "dataNascita": 1794836945,
+     "avanti": 2,
+     "stato": "fermo",
+     "commit": [
+      [
+       "341faf909c4fce25302b72874f2f6338b30f743e",
+       1794838214,
+       "Claude",
+       "Claude: lascio l'allineamento di versioni.json del registro al workflow"
+      ],
+      [
+       "7a06404a5dfb6b6583ba7e3e3b197bd32ff7b3ca",
+       1794837661,
+       "Claude",
+       "Claude: registro dopo il rilascio 6.2.2 (gh-pages 64a243b), sorgenti allineate"
+      ]
+     ],
+     "totale": 2
+    },
+    {
+     "nome": "giandjcosta/prima-pr",
+     "punta": "19bf679",
+     "data": 1794864275,
+     "titolo": "Gianluca : First Pull Request, nota nel quaderno dei lavori",
+     "autore": "Gianluca ",
+     "padre": "claude/rilascio-622-registro",
+     "nascita": "3621d51",
+     "dataNascita": 1794836945,
+     "avanti": 10,
+     "stato": "unito",
+     "unione": {
+      "in": "main",
+      "data": 1794864319,
+      "commit": "e31553f",
+      "titolo": "Merge pull request #119 from giandjcosta/giandjcosta/prima-pr"
+     },
+     "commit": [
+      [
+       "19bf67994fe808369fa4e161e146aa3b8ad52463",
+       1794864275,
+       "Gianluca ",
+       "Gianluca : First Pull Request, nota nel quaderno dei lavori"
+      ],
+      [
+       "d7c2097e77233fa2a9b0fcaa48c2ce6e5c058df3",
+       1794863205,
+       "ChatGPT",
+       "ChatGPT: Registro allineato automaticamente al sito e al Laboratorio"
+      ],
+      [
+       "a88a954347451e7d5e271f2ae8d86a36c133f1f2",
+       1794863143,
+       "Claude",
+       "Claude: 6.2.3, Curva uguale in Lega e Stadio e «C» che non porta alla Home"
+      ],
+      [
+       "c780f8af951dcba671f2b6791b8d71e4c634b4cc",
+       1794862588,
+       "Claude",
+       "Claude: 6.2.3, cambio Lega/Stadio senza scatti e Spogliatoio con i suoi sfondi"
+      ],
+      [
+       "67d5dae48a95ef3784a06f4ba4e216b931583e5b",
+       1794862179,
+       "Claude",
+       "Claude: 6.2.3, Condividi in ordine e «‹ O Girrr» senza alone in tutta l'app"
+      ],
+      [
+       "efeb2739f4388e17c214887d36bef53dd70281d0",
+       1794861391,
+       "Claude",
+       "Claude: la 6.3 diventa 6.2.3 (correzione minore, decisione di Gianluca)"
+      ],
+      [
+       "dee5fa94b63afbd6e1a4be364da4ec8d0fe59030",
+       1794859470,
+       "Claude",
+       "Claude: 6.3, «Esci» in fondo alla Home e Totogirrr più grigio"
+      ],
+      [
+       "9b3a7616bd3d3df2744374242fa8882ba0f6e7cb",
+       1794858784,
+       "Claude",
+       "Claude: 6.3 «Il Totogirrr su ogni schermo» in prova nel Lab"
+      ],
+      [
+       "4f111b010a3aa16838008680e576461875447ef0",
+       1794854569,
+       "Registro",
+       "Registro: elenco attività aggiornato"
+      ]
+     ],
+     "totale": 10
+    },
+    {
+     "nome": "chatgpt/miami-nights-fusione-lab",
+     "punta": "74f527a",
+     "data": 1794925798,
+     "titolo": "ChatGPT: annota ingresso unico senza scelta Lega/Stadio nel quaderno",
+     "autore": "ChatGPT",
+     "padre": "main",
+     "nascita": "9431b58",
+     "dataNascita": 1794917312,
+     "avanti": 16,
+     "stato": "fermo",
+     "commit": [
+      [
+       "74f527adf98d82cd2622ef91037f20aea1e9ed91",
+       1794925798,
+       "ChatGPT",
+       "ChatGPT: annota ingresso unico senza scelta Lega/Stadio nel quaderno"
+      ],
+      [
+       "d6d7059e4fef81383086ff3eb7c4fbe905b1e6c5",
+       1794925771,
+       "ChatGPT",
+       "ChatGPT: un solo ingresso alla grafica evento Notte Tropicale"
+      ],
+      [
+       "b8029bdc83b7034d5d59a01f609f7cbb2fa7538f",
+       1794925740,
+       "ChatGPT",
+       "ChatGPT: durante l'evento rimuovi scelta Lega/Stadio, una sola grafica"
+      ],
+      [
+       "dc794c8d71ecfd61b084d88ec464333d75c40201",
+       1794925738,
+       "ChatGPT",
+       "ChatGPT: durante l'evento rimuovi scelta Lega/Stadio, una sola grafica"
+      ],
+      [
+       "091c2bfcb036d2ca454a1448d9f86e9947b724bd",
+       1794924945,
+       "ChatGPT",
+       "ChatGPT: stato evento unico — no produzione, QA Lab aperta"
+      ],
+      [
+       "59bf8457de09cd78b992bd8eeb5b73906ad0badf",
+       1794924901,
+       "ChatGPT",
+       "ChatGPT: quaderno aggiornato per takeover evento unico"
+      ],
+      [
+       "b02ddee64d7c17b9fb7272d1df838c76cd5d19f8",
+       1794924886,
+       "ChatGPT",
+       "ChatGPT: documenta takeover grafica unica e QA reale vs prototipo"
+      ],
+      [
+       "37ac2ca7e6d975e7678005e40b9979dba190450e",
+       1794924780,
+       "ChatGPT",
+       "ChatGPT: piano QA grafica evento identica su Lega/Stadio, da eseguire nel Lab"
+      ],
+      [
+       "e87d86cfd86f55861dc0015cf01cbcd6ea5b9d70",
+       1794924171,
+       "ChatGPT",
+       "ChatGPT: replica unica grafica evento nel Lab, Lega e Stadio"
+      ],
+      [
+       "b624a47fcce9a5cfa4ccecd04279f185c6c1c591",
+       1794924168,
+       "ChatGPT",
+       "ChatGPT: unifica identità grafica evento su Lega e Stadio senza toccare dati"
+      ],
+      [
+       "1b0ac75070a741d7007a74e681372c81864e1138",
+       1794920368,
+       "ChatGPT",
+       "ChatGPT: passaggio di consegne fusione UI nel quaderno comune (solo branch)"
+      ],
+      [
+       "255d731d135761f23a5f86de121360a1fce3c83b",
+       1794920347,
+       "ChatGPT",
+       "ChatGPT: relazione fusione UI Claude e Home V3 nel Lab, test e limiti"
+      ]
+     ],
+     "totale": 16
+    },
+    {
+     "nome": "chatgpt/theme-engine-vice-city-event",
+     "punta": "cb33e3b",
+     "data": 1794939243,
+     "titolo": "ChatGPT: crea anteprima navigabile delle pagine reali 6.2.x con nuovo UI Miami",
+     "autore": "ChatGPT",
+     "padre": "main",
+     "nascita": "f8cd378",
+     "dataNascita": 1794867722,
+     "avanti": 40,
+     "stato": "fermo",
+     "commit": [
+      [
+       "cb33e3bde651ad672068ee2f4126c761610f09b7",
+       1794939243,
+       "ChatGPT",
+       "ChatGPT: crea anteprima navigabile delle pagine reali 6.2.x con nuovo UI Miami"
+      ],
+      [
+       "7022f74f3ffe1c15f04882e4450afa52875e1d26",
+       1794939181,
+       "ChatGPT",
+       "ChatGPT: implementa UI Miami Nights reale sopra componenti Lab Lega e Stadio"
+      ],
+      [
+       "dd44ad72104673613d99d3d12b9c435c678e7871",
+       1794939057,
+       "ChatGPT",
+       "ChatGPT: registra avvio prova UI reale su pagine Lab, separata da Claude"
+      ],
+      [
+       "01562c62b77e1fe0996d11b889631fb75296cb29",
+       1794917387,
+       "ChatGPT",
+       "ChatGPT: documenta Home V3 reale, test statici e integrazione Claude"
+      ],
+      [
+       "d0ee4bceeaecc490732de28d22a83de09a5ab055",
+       1794917254,
+       "ChatGPT",
+       "ChatGPT: QA ripetibile Home V3 su sei viewport, switch, overflow e screenshot"
+      ],
+      [
+       "0348720e7a845b9a7d5018e83f4be375566fcf9c",
+       1794917164,
+       "ChatGPT",
+       "ChatGPT: Home V3 ora raggiungibile dall'hub demo, V2 conservata"
+      ],
+      [
+       "410e3bd66b9dcbe04a7d5c30c54b563b5a144f72",
+       1794917142,
+       "ChatGPT",
+       "ChatGPT: interazione reale foto tramonto/notte e fallback Home V3"
+      ],
+      [
+       "cc35a90afd4f02fe89b47b95133959f4428507fe",
+       1794917114,
+       "ChatGPT",
+       "ChatGPT: Home Miami Nights V3 navigabile, nuove tab, Big Match e classifica demo"
+      ],
+      [
+       "f195e449ecce3b294ac4f338098f8bfde3675230",
+       1794917059,
+       "ChatGPT",
+       "ChatGPT: nuovo design system Home V3 Miami Nights responsive"
+      ],
+      [
+       "0695fa0559e1d3313cef68e3ce01ab501cb5bdb9",
+       1794901086,
+       "ChatGPT",
+       "ChatGPT: coordina design e loader con Claude senza conflitti"
+      ],
+      [
+       "898b83ddd8540309fe08f10784fe522b611e042a",
+       1794901029,
+       "ChatGPT",
+       "ChatGPT: applica review Claude, controlli tema non più sovrapposti su mobile"
+      ],
+      [
+       "e4d6028ff77fd57fe9ee2605b58dc5c3bd8ecd37",
+       1794900691,
+       "ChatGPT",
+       "ChatGPT: documenta immagini libere, font e revisione Vice City"
+      ]
+     ],
+     "totale": 40
+    },
+    {
+     "nome": "chatgpt/miami-ux-claude-base",
+     "punta": "ccdd854",
+     "data": 1794940261,
+     "titolo": "ChatGPT: ridisegna anche tab native del Lab con gradiente evento unico",
+     "autore": "ChatGPT",
+     "padre": "main",
+     "nascita": "98f1b16",
+     "dataNascita": 1794932392,
+     "avanti": 33,
+     "stato": "fermo",
+     "commit": [
+      [
+       "ccdd8544b49bffc905024f10a769172e3efef9a5",
+       1794940261,
+       "ChatGPT",
+       "ChatGPT: ridisegna anche tab native del Lab con gradiente evento unico"
+      ],
+      [
+       "5e80da4a37b17064280f996c44b5c4c26d0723f7",
+       1794940200,
+       "ChatGPT",
+       "ChatGPT: aggiorna lavoro parallelo con grafica unica e palette cobalto"
+      ],
+      [
+       "216a776839eb5be8263e3777c33896845f34e4a4",
+       1794940175,
+       "ChatGPT",
+       "ChatGPT: documenta alternativa unica Miami Nights vs Claude, palette e font liberi"
+      ],
+      [
+       "a72737af06c2f87deac09052d0c7ef86e4e2dce3",
+       1794940124,
+       "ChatGPT",
+       "ChatGPT: aggiorna QA cornice alla grafica unica, 12 casi"
+      ],
+      [
+       "28fadf6f72d3bd7d4d1dcd0f913e72cf4f8d80ed",
+       1794940106,
+       "ChatGPT",
+       "ChatGPT: applicatore Miami una grafica, quattro pagine canoniche"
+      ],
+      [
+       "e6fa688cb99dcb2da92798ccb430ca604d5081fc",
+       1794940029,
+       "ChatGPT",
+       "ChatGPT: QA 12 casi della singola grafica evento senza Lega/Stadio"
+      ],
+      [
+       "139c3aea4493423b0b4f03a0ec6a63c2fb5e2937",
+       1794940014,
+       "ChatGPT",
+       "ChatGPT: ripristina base Stadio di Claude; Miami Nights ha una sola grafica"
+      ],
+      [
+       "a0c5c3570e926b1d15e98ac2e4be537eda59b776",
+       1794940010,
+       "ChatGPT",
+       "ChatGPT: ripristina base Stadio di Claude; Miami Nights ha una sola grafica"
+      ],
+      [
+       "e72ab95b2597eeb5b97112c71ad76be26be78b9d",
+       1794940007,
+       "ChatGPT",
+       "ChatGPT: ripristina base Stadio di Claude; Miami Nights ha una sola grafica"
+      ],
+      [
+       "6a48b6922a4599c0af76de6784712ca9eeda2cac",
+       1794940004,
+       "ChatGPT",
+       "ChatGPT: ripristina base Stadio di Claude; Miami Nights ha una sola grafica"
+      ],
+      [
+       "94d54c4c457e6eb640d452a9f8f6d069af357eb3",
+       1794939993,
+       "ChatGPT",
+       "ChatGPT: palette cobalt-magenta-arancio e font OFL art déco per tema unico"
+      ],
+      [
+       "dcb69e2983323e65c1f0ad740f01ae4ecf78396f",
+       1794939954,
+       "ChatGPT",
+       "ChatGPT: una sola preview Miami Nights, elimina scelta Lega/Stadio"
+      ]
+     ],
+     "totale": 33
+    },
+    {
+     "nome": "grok/palette-notte-tropicale",
+     "punta": "4549a14",
+     "data": 1794945868,
+     "titolo": "Grok: spiega la licenza di Pricedown, il file non entra nel ramo",
+     "autore": "Grok",
+     "padre": "main",
+     "nascita": "aa77d88",
+     "dataNascita": 1794940977,
+     "avanti": 3,
+     "stato": "fermo",
+     "commit": [
+      [
+       "4549a14b861fd9b05c716b425a0c676bb144541d",
+       1794945868,
+       "Grok",
+       "Grok: spiega la licenza di Pricedown, il file non entra nel ramo"
+      ],
+      [
+       "aff5ec6f42ff30adaeca95ab4323c168b7e14de8",
+       1794945669,
+       "Grok",
+       "Grok: tolta la pagina dei campioni, non serve un'app"
+      ],
+      [
+       "9ddf52b87f1ff0abfc69bed3c6d0a7ad83281d5b",
+       1794941939,
+       "Grok",
+       "Grok: campioni di colore e caratteri della Notte tropicale"
+      ]
+     ],
+     "totale": 3
+    },
+    {
+     "nome": "chatgpt/651-tabellone",
+     "punta": "048d55b",
+     "data": 1794957362,
+     "titolo": "Claude: 6.5, Curva senza «vince» per i pareggi; scaletta con la skin",
+     "autore": "Claude",
+     "padre": "chatgpt/notte-tropicale-pagine",
+     "nascita": "f3c1088",
+     "dataNascita": 1794941365,
+     "avanti": 40,
+     "stato": "unito",
+     "unione": {
+      "in": "main",
+      "data": 1794957362,
+      "commit": "048d55b",
+      "titolo": "Claude: 6.5, Curva senza «vince» per i pareggi; scaletta con la skin"
+     },
+     "commit": [
+      [
+       "048d55be5f8ca6e713b403007621f2e2304a8ae3",
+       1794957362,
+       "Claude",
+       "Claude: 6.5, Curva senza «vince» per i pareggi; scaletta con la skin"
+      ],
+      [
+       "6eaef6ea5481a41f594480045647dc97038e6028",
+       1794957288,
+       "Claude",
+       "Claude: 6.5, skin Notte Tropicale pronta per il sito vero"
+      ],
+      [
+       "9dc7ad8cc2150eb550b92f95d45fa15632c9ca53",
+       1794946487,
+       "Claude",
+       "Claude: tema evento, spazio a sinistra nei riquadri delle altre pagine"
+      ],
+      [
+       "c2e1fb34322053a5a29389f4974fca0d6abc37ba",
+       1794946438,
+       "Claude",
+       "Claude: Curva e sponsor di nuovo fuori dalla fila «Tutto il Girrr»"
+      ],
+      [
+       "205445321f797bc96381830c55c4f07de22ca263",
+       1794946390,
+       "ChatGPT",
+       "ChatGPT: registra la Home Notte Tropicale corretta e gli screenshot verificati"
+      ],
+      [
+       "870313ac289d8a4ec4280dc951f3f216e2d26693",
+       1794946390,
+       "ChatGPT",
+       "ChatGPT: documenta correzioni Home e QA Chromium 41 su 41"
+      ],
+      [
+       "1a1ed0af85b6fdc357c269bffcc2930c52d715e0",
+       1794946390,
+       "ChatGPT",
+       "ChatGPT: sincronizza ordine visivo corretto della Home nel Lab"
+      ],
+      [
+       "71205b7005eb300563be754aacf90ec5aac8c282",
+       1794946390,
+       "ChatGPT",
+       "ChatGPT: test verifica la posizione visiva del titolo oltre all'ordine DOM"
+      ],
+      [
+       "b683537a0743ada49f5688dfdcab32255dddcdb6",
+       1794946389,
+       "ChatGPT",
+       "ChatGPT: colloca Tutto il Girrr sopra la fila nell'ordine flex della Home"
+      ],
+      [
+       "a52d7e6a86b32811a861e35fbeb9ea1a876cd3ff",
+       1794946389,
+       "ChatGPT",
+       "ChatGPT: esegue nel runner anche i test mirati della Home su quattro schermi"
+      ],
+      [
+       "fcaa4d928ad3efca39eefe24297237324742d271",
+       1794946389,
+       "ChatGPT",
+       "ChatGPT: aggiunge test vero per schede Home, titolo fermo e azioni allineate"
+      ],
+      [
+       "5b520033ea0c9d3dc942627fcab44b69c0a49d29",
+       1794946389,
+       "ChatGPT",
+       "ChatGPT: sincronizza il nuovo layout della Home nel Lab"
+      ]
+     ],
+     "totale": 40
+    },
+    {
+     "nome": "chatgpt/65-edizione-speciale",
+     "punta": "f5deec1",
+     "data": 1794960247,
+     "titolo": "ChatGPT: allinea banca Curva del Lab alla versione collaudata e alla scadenza",
+     "autore": "ChatGPT",
+     "padre": "main",
+     "nascita": "aa77d88",
+     "dataNascita": 1794940977,
+     "avanti": 22,
+     "stato": "fermo",
+     "commit": [
+      [
+       "f5deec153715fef2998d5558aaadce4b540322dd",
+       1794960247,
+       "ChatGPT",
+       "ChatGPT: allinea banca Curva del Lab alla versione collaudata e alla scadenza"
+      ],
+      [
+       "e800759e8abbeefe22d0e68696aaac3a3424b912",
+       1794960243,
+       "ChatGPT",
+       "ChatGPT: allinea banca Curva del Lab alla versione collaudata e alla scadenza"
+      ],
+      [
+       "30beefbd83e7da34e8165aba9b3ae9727b87824f",
+       1794959191,
+       "ChatGPT",
+       "ChatGPT: aggiunge QA della 6.5 con screenshot Remotion e zero chiamate Gemini"
+      ],
+      [
+       "cbe9fee37acabe8dab51eb3cdb6884fa9958f44e",
+       1794959158,
+       "ChatGPT",
+       "ChatGPT: verifica testuale della Radio 7 e 8 senza Gemini"
+      ],
+      [
+       "bbb2f771365a1dbfecc1c8ac4fd336100c5bd58c",
+       1794959135,
+       "ChatGPT",
+       "ChatGPT: aggiunge prova senza costi per le date della Curva e la giornata 8"
+      ],
+      [
+       "ab92ff00590dccde8102b0f59172d272566318ac",
+       1794959084,
+       "ChatGPT",
+       "ChatGPT: corregge lettura della scaletta nei fotogrammi QA"
+      ],
+      [
+       "45da09efe1b52c45d39e496fb58e0223760c3ec7",
+       1794959061,
+       "ChatGPT",
+       "ChatGPT: abilita tre fotogrammi QA Remotion senza generare né pubblicare video"
+      ],
+      [
+       "3738ae4d2d2c3fe0500e9d56af8febc9bb7d191a",
+       1794958940,
+       "ChatGPT",
+       "ChatGPT: annota stato e limiti della Parte D della 6.5"
+      ],
+      [
+       "23053e3880d1eea831f405bab739b535ed711986",
+       1794958907,
+       "ChatGPT",
+       "ChatGPT: documenta la Parte D della 6.5 e le prove ancora richieste"
+      ],
+      [
+       "04dadd27d9b215e01c698bd94d9f5bb54dc83ae2",
+       1794958820,
+       "ChatGPT",
+       "ChatGPT: lascia invariato il video ordinario e rende rossa l'ultima posizione solo nello speciale"
+      ],
+      [
+       "bf33827961b9cf4e946cf729a7fa4c0349cb46cc",
+       1794958786,
+       "ChatGPT",
+       "ChatGPT: conserva nella Curva i post speciali dopo il 23 novembre"
+      ],
+      [
+       "6d281cebb828efedb2d55b4392a24ad0b28e777d",
+       1794958782,
+       "ChatGPT",
+       "ChatGPT: conserva nella Curva i post speciali dopo il 23 novembre"
+      ]
+     ],
+     "totale": 22
+    },
+    {
+     "nome": "chatgpt/65-tabellone-curva",
+     "punta": "4cc63aa",
+     "data": 1794961181,
+     "titolo": "ChatGPT: registra il link di anteprima 6.5 senza deploy",
+     "autore": "ChatGPT",
+     "padre": "main",
+     "nascita": "a55fabc",
+     "dataNascita": 1794957584,
+     "avanti": 30,
+     "stato": "fermo",
+     "commit": [
+      [
+       "4cc63aa20c30672e2d00cb8bffa2fb4d809ec0ae",
+       1794961181,
+       "ChatGPT",
+       "ChatGPT: registra il link di anteprima 6.5 senza deploy"
+      ],
+      [
+       "daf23e619ea293a12a3ae53e873436fb3998cd03",
+       1794961177,
+       "ChatGPT",
+       "ChatGPT: registra il link di anteprima 6.5 senza deploy"
+      ],
+      [
+       "8c515f0c5c348c502a8eff33d21a296fb1199519",
+       1794961128,
+       "ChatGPT",
+       "ChatGPT: crea ingresso navigabile di prova 6.5 senza pubblicare su GitHub Pages"
+      ],
+      [
+       "da5004222f05a1dd5a6fda55fde7902b3b29c92f",
+       1794960581,
+       "ChatGPT",
+       "ChatGPT: aggiunge pagina unica per provare tutta la 6.5 nel Lab senza GitHub Pages"
+      ],
+      [
+       "896aba7c301c4e7dda488b653eef1cc1eac624d9",
+       1794960483,
+       "ChatGPT",
+       "ChatGPT: allinea anteprima Notte Tropicale alla scadenza del 24 novembre"
+      ],
+      [
+       "fee2ba87007e19cf102131d2f0ea120442b35f43",
+       1794960153,
+       "ChatGPT",
+       "ChatGPT: sincronizza Numeri nel Lab con la sorgente unica 6.5"
+      ],
+      [
+       "e5d2d46c38b98c98557c7192913813cd9630f413",
+       1794960062,
+       "ChatGPT",
+       "ChatGPT: aggiunge verifica della versione prima delle sostituzioni 6.5"
+      ],
+      [
+       "49592362cca8b571f66db837ca84a9e1a329e1b1",
+       1794960056,
+       "ChatGPT",
+       "ChatGPT: integra i post temporanei della Curva senza perdere i fix comuni 6.5"
+      ],
+      [
+       "13a10f8699e7c58ef510c4d88be29496b2091a54",
+       1794960050,
+       "ChatGPT",
+       "ChatGPT: corregge percorso dati di Numeri e rispetta la pubblicazione dei risultati"
+      ],
+      [
+       "aa46d31a4a4a9e28d342fe9ea2dc15d19b53dc68",
+       1794960001,
+       "ChatGPT",
+       "ChatGPT: collega Numeri al Tabellone e alla Home 6.5 in tutte le grafiche"
+      ],
+      [
+       "2ac15d9124717d9821fce1abdfb5447d639afe52",
+       1794959961,
+       "ChatGPT",
+       "ChatGPT: aggiunge sezione Numeri nel Lab 6.5"
+      ],
+      [
+       "7af3488fe9ee6222d95e175c2ca29a8b5dadc7a8",
+       1794959959,
+       "ChatGPT",
+       "ChatGPT: aggiunge modulo comune Numeri per Tabellone 6.5"
+      ]
+     ],
+     "totale": 30
+    },
+    {
+     "nome": "chatgpt/notte-tropicale-pagine",
+     "punta": "3563361",
+     "data": 1794989174,
+     "titolo": "ChatGPT: prova anche le due ancore Classifica e Risultati",
+     "autore": "ChatGPT",
+     "padre": "main",
+     "nascita": "f3c1088",
+     "dataNascita": 1794941365,
+     "avanti": 89,
+     "stato": "fermo",
+     "commit": [
+      [
+       "3563361301bb1b81896dea8f1fdba0c0550b121d",
+       1794989174,
+       "ChatGPT",
+       "ChatGPT: prova anche le due ancore Classifica e Risultati"
+      ],
+      [
+       "13d82b96e97d1c3e03aecb702742eac983350dfe",
+       1794989139,
+       "ChatGPT",
+       "ChatGPT: preserva esattamente la voce Campo quando il tema è spento"
+      ],
+      [
+       "b6beb2cb61663d66935a9ce69a0cf5c8f0d80b85",
+       1794989075,
+       "ChatGPT",
+       "ChatGPT: documenta Home ripristinata e quattro viste unificate del Tabellone"
+      ],
+      [
+       "61616857af71ccd6e23e4eedc9124885863739ad",
+       1794989039,
+       "ChatGPT",
+       "ChatGPT: registra grafica uniforme delle quattro sezioni e ripristino fondo Home"
+      ],
+      [
+       "526d781b20e6b2f53c6faccd0faf5d017cfd6a51",
+       1794988982,
+       "ChatGPT",
+       "ChatGPT: allinea font e grafica quattro tab nel Lab"
+      ],
+      [
+       "1b64d5f8c46d17ca0c326bc9cb55dc635916f193",
+       1794988972,
+       "ChatGPT",
+       "ChatGPT: allinea anche il font delle quattro voci alla pagina Numeri"
+      ],
+      [
+       "878cd4a86a2916634ebac41adefc4e3a6c1c5f5b",
+       1794988881,
+       "ChatGPT",
+       "ChatGPT: QA delle quattro voci e dello stile coerente con Numeri"
+      ],
+      [
+       "1d97eb3c407119b5027c0815e2ffa1ffe417513e",
+       1794988782,
+       "ChatGPT",
+       "ChatGPT: sincronizza nel Lab la grafica uniforme del Tabellone"
+      ],
+      [
+       "47401b3b9d93276a1f4349384042264f4a21861a",
+       1794988778,
+       "ChatGPT",
+       "ChatGPT: sincronizza nel Lab la grafica uniforme del Tabellone"
+      ],
+      [
+       "f39c794fdfb4bf1dd3115959a6795e6c97a3d3bc",
+       1794988665,
+       "ChatGPT",
+       "ChatGPT: unifica quattro viste del Tabellone con lo stile delle card Numeri"
+      ],
+      [
+       "535977b9a289bcee2bd6181300262064ec1fae26",
+       1794988558,
+       "ChatGPT",
+       "ChatGPT: rende robusta la ricerca delle tab con più classi"
+      ],
+      [
+       "51063e2356d23c73762f4c32ddfa259c26489ed5",
+       1794988542,
+       "ChatGPT",
+       "ChatGPT: quattro destinazioni Tabellone con navigazione originale preservata"
+      ]
+     ],
+     "totale": 89
+    },
+    {
+     "nome": "chatgpt/65-qa-base",
+     "punta": "4764de7",
+     "data": 1794998926,
+     "titolo": "ChatGPT: prepara collaudo screenshot separato dal rilascio",
+     "autore": "ChatGPT",
+     "padre": "main",
+     "nascita": "a55fabc",
+     "dataNascita": 1794957584,
+     "avanti": 46,
+     "stato": "fermo",
+     "commit": [
+      [
+       "4764de7cbb347b1ff3768afd4eecb1f34eb1a967",
+       1794998926,
+       "ChatGPT",
+       "ChatGPT: prepara collaudo screenshot separato dal rilascio"
+      ],
+      [
+       "696b0573d118a4260ef4ca75bf7253bf79f839b5",
+       1794998784,
+       "ChatGPT",
+       "ChatGPT: abilita collaudo del solo ramo di anteprima senza conflitti con Claude"
+      ],
+      [
+       "bcaa2d851acfcc09d3692e04e6ed0eac916aead3",
+       1794998701,
+       "ChatGPT",
+       "ChatGPT: aggiunge screenshot automatici a 320, 390, 1024, 1440, 1920 e 2560 px"
+      ],
+      [
+       "8b1a82942f4ff25a939224ab8b097653c1f903b7",
+       1794998676,
+       "ChatGPT",
+       "ChatGPT: aggiunge QA visuale per iPhone, iPad, PC, Smart TV e Home"
+      ],
+      [
+       "ce591a7f44f977864420e06811a3276fda6b95cb",
+       1794998552,
+       "ChatGPT",
+       "ChatGPT: accorcia Numeri per i quattro pulsanti in riga, conserva etichetta completa accessibile"
+      ],
+      [
+       "c74181f6d3fdd5941d410324612f18d0d2cf9deb",
+       1794998550,
+       "ChatGPT",
+       "ChatGPT: accorcia Numeri per i quattro pulsanti in riga, conserva etichetta completa accessibile"
+      ],
+      [
+       "ff66bf1dba651f4bf239eaa56aade438328fba57",
+       1794998521,
+       "ChatGPT",
+       "ChatGPT: quattro tab allineate anche su iPhone da 320 px"
+      ],
+      [
+       "7813581397f63dc1f325c2a7c0cca2191c379019",
+       1794998519,
+       "ChatGPT",
+       "ChatGPT: quattro tab allineate anche su iPhone da 320 px"
+      ],
+      [
+       "f9ab14dc54167dd7a7c4e5320daf8d2a2288e874",
+       1794997227,
+       "ChatGPT",
+       "ChatGPT: documenta la correzione 6.5 solo in anteprima e i test mancanti"
+      ],
+      [
+       "fa5e23eac36eb1b96e88bcbaed864008ec361138",
+       1794997224,
+       "ChatGPT",
+       "ChatGPT: documenta la correzione 6.5 solo in anteprima e i test mancanti"
+      ],
+      [
+       "7a82546151d5bff42f265bd2f4150402ab56501b",
+       1794997136,
+       "ChatGPT",
+       "ChatGPT: applica il gradiente delle prime tab a tutte e quattro senza doppioni"
+      ],
+      [
+       "1fe35833a7b7177688cb81b10545ae4ff2fce2a9",
+       1794997134,
+       "ChatGPT",
+       "ChatGPT: applica il gradiente delle prime tab a tutte e quattro senza doppioni"
+      ]
+     ],
+     "totale": 46
+    },
+    {
+     "nome": "chatgpt/65-qa-screenshots",
+     "punta": "9f6cb59",
+     "data": 1794999366,
+     "titolo": "ChatGPT: risolve regressione 2×2 nel Tabellone e ripristina griglia Home",
+     "autore": "ChatGPT",
+     "padre": "chatgpt/65-qa-base",
+     "nascita": "4764de7",
+     "dataNascita": 1794998926,
+     "avanti": 6,
+     "stato": "fermo",
+     "commit": [
+      [
+       "9f6cb598b4e97b21a28d324f27c228cd3112fc94",
+       1794999366,
+       "ChatGPT",
+       "ChatGPT: risolve regressione 2×2 nel Tabellone e ripristina griglia Home"
+      ],
+      [
+       "c95712a3b477724ffe4487f3333f90ee7d0addad",
+       1794999363,
+       "ChatGPT",
+       "ChatGPT: risolve regressione 2×2 nel Tabellone e ripristina griglia Home"
+      ],
+      [
+       "20af0183e50c3477604290ff74ad62e8b41b132d",
+       1794999129,
+       "ChatGPT",
+       "ChatGPT: include le frecce Numeri e Campo nel collaudo screenshot"
+      ],
+      [
+       "9c15146a722dbd67afc6f972a4a53c002f315e15",
+       1794999126,
+       "ChatGPT",
+       "ChatGPT: include le frecce Numeri e Campo nel collaudo screenshot"
+      ],
+      [
+       "64c9ea04f2c047ceb87ddbbbdd5d86ded814aa8d",
+       1794999110,
+       "ChatGPT",
+       "ChatGPT: usa runner Ubuntu 24.04 supportato da Playwright per screenshot reali"
+      ],
+      [
+       "2eb009d8334010df2bbe76bb76b6d232c571fb28",
+       1794998953,
+       "ChatGPT",
+       "ChatGPT: avvia collaudo screenshot senza merge o deploy"
+      ]
+     ],
+     "totale": 6
+    },
+    {
+     "nome": "chatgpt/65-tab-uniche-curva-separata",
+     "punta": "ccddbb8",
+     "data": 1795017296,
+     "titolo": "ChatGPT: aggiorna la bozza annuncio per finestra 19–27, fine 28 senza promettere skin già attiva",
+     "autore": "ChatGPT",
+     "padre": "chatgpt/65-due-ingressi-preview",
+     "nascita": "e791c35",
+     "dataNascita": 1795016574,
+     "avanti": 1,
+     "stato": "fermo",
+     "commit": [
+      [
+       "ccddbb81aeebd8073f9c0d490f997af85714cecb",
+       1795017296,
+       "ChatGPT",
+       "ChatGPT: aggiorna la bozza annuncio per finestra 19–27, fine 28 senza promettere skin già attiva"
+      ]
+     ],
+     "totale": 1
+    },
+    {
+     "nome": "chatgpt/65-due-ingressi-preview",
+     "punta": "76fc39c",
+     "data": 1795023428,
+     "titolo": "ChatGPT: testa durata visibile della copertina e nuova dissolvenza senza toccare B",
+     "autore": "ChatGPT",
+     "padre": "main",
+     "nascita": "a55fabc",
+     "dataNascita": 1794957584,
+     "avanti": 113,
+     "stato": "fermo",
+     "commit": [
+      [
+       "76fc39c512f2ca721652645db8f920c44228f8d0",
+       1795023428,
+       "ChatGPT",
+       "ChatGPT: testa durata visibile della copertina e nuova dissolvenza senza toccare B"
+      ],
+      [
+       "13a78868147d81d6953037500fdf9e68b87f0498",
+       1795023354,
+       "ChatGPT",
+       "ChatGPT: dissolve la locandina in 1,8 s senza nasconderla immediatamente"
+      ],
+      [
+       "4f277f4a3166792417799bf9d03583dfa535d82a",
+       1795023351,
+       "ChatGPT",
+       "ChatGPT: dissolve la locandina in 1,8 s senza nasconderla immediatamente"
+      ],
+      [
+       "c265fcb48e34fcfcb2b16323f118eb76f149e0b9",
+       1795023321,
+       "ChatGPT",
+       "ChatGPT: mostra la copertina GTA VI dal DOM e prolunga ingresso a 4,5 s con uscita morbida"
+      ],
+      [
+       "9fa880e5eb1e15c3d640999ec8fb7d67832c6ba4",
+       1795023318,
+       "ChatGPT",
+       "ChatGPT: mostra la copertina GTA VI dal DOM e prolunga ingresso a 4,5 s con uscita morbida"
+      ],
+      [
+       "0ba0fb40cddb0e2ccc855bfb386001f4a06a4cef",
+       1795021594,
+       "ChatGPT",
+       "ChatGPT: aggiunge dissolvenza CSS ottimizzata come fallback della transizione"
+      ],
+      [
+       "93469b13652fdaef97ce737334930e3bc096b5bb",
+       1795021591,
+       "ChatGPT",
+       "ChatGPT: aggiunge dissolvenza CSS ottimizzata come fallback della transizione"
+      ],
+      [
+       "89df24b4a8119e29f5bf2bb462d30fb2e15922a3",
+       1795021589,
+       "ChatGPT",
+       "ChatGPT: fallback dissolvenza fluida anche su browser senza View Transitions"
+      ],
+      [
+       "1d0762870782fe5c5ba453e435a8971617260858",
+       1795021586,
+       "ChatGPT",
+       "ChatGPT: fallback dissolvenza fluida anche su browser senza View Transitions"
+      ],
+      [
+       "a9468ebeb4c0a6b45c49d73a661058cea58f861a",
+       1795021422,
+       "ChatGPT",
+       "ChatGPT: QA verifica che copertina GTA VI utente sia visibile e caricata ad alta risoluzione"
+      ],
+      [
+       "73c66aaddeaba28440df37233269ab696f9656fb",
+       1795021375,
+       "ChatGPT",
+       "ChatGPT: evita flash iniziale con copertina GTA VI precaricata nel primo fotogramma"
+      ],
+      [
+       "4650e8cae28124eadeaeea7a52f656d8dbf5e6d7",
+       1795021372,
+       "ChatGPT",
+       "ChatGPT: evita flash iniziale con copertina GTA VI precaricata nel primo fotogramma"
+      ]
+     ],
+     "totale": 113
+    },
+    {
+     "nome": "chatgpt/65-transizione-b-sfumata-60fps",
+     "punta": "3346bed",
+     "data": 1795023906,
+     "titolo": "ChatGPT: anima B a dissolvenza morbida solo opacity/transform per migliore fluidità",
+     "autore": "ChatGPT",
+     "padre": "chatgpt/65-due-ingressi-preview",
+     "nascita": "76fc39c",
+     "dataNascita": 1795023428,
+     "avanti": 2,
+     "stato": "fermo",
+     "commit": [
+      [
+       "3346bed2992a1b32abafb2ad9e020b45191485ca",
+       1795023906,
+       "ChatGPT",
+       "ChatGPT: anima B a dissolvenza morbida solo opacity/transform per migliore fluidità"
+      ],
+      [
+       "a66ba97020e694f578a0ff9a373afc537cfe5a79",
+       1795023903,
+       "ChatGPT",
+       "ChatGPT: anima B a dissolvenza morbida solo opacity/transform per migliore fluidità"
+      ]
+     ],
+     "totale": 2
+    },
+    {
+     "nome": "claude/totogirrr-ui-responsive-b2pgee",
+     "punta": "de00cd8",
+     "data": 1795038156,
+     "titolo": "Claude: prompt di uscita aggiornato al nuovo commit",
+     "autore": "Claude",
+     "padre": "chatgpt/65-tabellone-curva",
+     "nascita": "a55fabc",
+     "dataNascita": 1794957584,
+     "avanti": 8,
+     "stato": "unito",
+     "unione": {
+      "in": "main",
+      "data": 1795038156,
+      "commit": "de00cd8",
+      "titolo": "Claude: prompt di uscita aggiornato al nuovo commit"
+     },
+     "commit": [
+      [
+       "de00cd8231ee12cc05df87c5c5c1d18db65f3b02",
+       1795038156,
+       "Claude",
+       "Claude: prompt di uscita aggiornato al nuovo commit"
+      ],
+      [
+       "e50d1267b09b25c3f2719ec8a199a593d8d52470",
+       1795038156,
+       "Claude",
+       "Claude: Notte Tropicale, foto di Miami e calcio in «Tutto il Girrr» e Curva più su"
+      ],
+      [
+       "f972d7582262891604504c31e69595874830b603",
+       1795037941,
+       "Claude",
+       "Claude: prompt per l'uscita della 6.5 entro mezzanotte"
+      ],
+      [
+       "596b4fa43a08bb6f5de4cccbb388a81ce25a4851",
+       1795037869,
+       "Claude",
+       "Claude: 6.5, riepilogo «La tua lega, oggi» chiuso la prima volta e Curva staccata"
+      ],
+      [
+       "89917956eca7399f2445305b8d8b732b38189a00",
+       1794957908,
+       "Claude",
+       "Claude: prompt, esempio della Radio senza il nome del marchio"
+      ],
+      [
+       "708cf5018d66985200bcb1e337c3ea1afbed4bef",
+       1794957898,
+       "Claude",
+       "Claude: prompt per ChatGPT, edizione speciale anche in Radio, video e Curva"
+      ],
+      [
+       "f3480428465ecea23afee21c390741635ec9ac22",
+       1794957827,
+       "Claude",
+       "Claude: Notte Tropicale fino alla fine della giornata 8"
+      ],
+      [
+       "1ae5960a94aebe445457e2021c8c487d0c7441c8",
+       1794957643,
+       "Claude",
+       "Claude: prompt completo per ChatGPT (uscita 6.5, correzioni 6.5.1, Numeri, prove)"
+      ]
+     ],
+     "totale": 8
+    },
+    {
+     "nome": "chatgpt/65-rifiniture-prima-del-rilascio",
+     "punta": "9c5caad",
+     "data": 1795039231,
+     "titolo": "ChatGPT: registra rifiniture della 6.5 prima della pubblicazione, non 6.5.1",
+     "autore": "ChatGPT",
+     "padre": "main",
+     "nascita": "c89b056",
+     "dataNascita": 1795039139,
+     "avanti": 1,
+     "stato": "fermo",
+     "commit": [
+      [
+       "9c5caad020f6a0e83438e62861dd2ea0e8f00b03",
+       1795039231,
+       "ChatGPT",
+       "ChatGPT: registra rifiniture della 6.5 prima della pubblicazione, non 6.5.1"
+      ]
+     ],
+     "totale": 1
+    },
+    {
+     "nome": "chatgpt/65-entrata",
+     "punta": "6e3ebe2",
+     "data": 1795040257,
+     "titolo": "ChatGPT: aggiorna la certificazione statica delle 61 patch della 6.5",
+     "autore": "ChatGPT",
+     "padre": "chatgpt/65-rifiniture-prima-del-rilascio",
+     "nascita": "c89b056",
+     "dataNascita": 1795039139,
+     "avanti": 14,
+     "stato": "unito",
+     "unione": {
+      "in": "main",
+      "data": 1795040257,
+      "commit": "6e3ebe2",
+      "titolo": "ChatGPT: aggiorna la certificazione statica delle 61 patch della 6.5"
+     },
+     "commit": [
+      [
+       "6e3ebe2863801b2056a378073659a7b84e306b6f",
+       1795040257,
+       "ChatGPT",
+       "ChatGPT: aggiorna la certificazione statica delle 61 patch della 6.5"
+      ],
+      [
+       "df679d7afb12001af5681410af59eafbd950ce50",
+       1795040251,
+       "ChatGPT",
+       "ChatGPT: aggiorna la certificazione statica delle 61 patch della 6.5"
+      ],
+      [
+       "32df83079bf67a618fd0b1e8bdf3c6ea2d1886a0",
+       1795040179,
+       "ChatGPT",
+       "ChatGPT: integra nuove patch destinazioni di Claude senza perdere Condividi e Classifica"
+      ],
+      [
+       "e7a798a76c4af01efa30a80c67bd391c7fca314b",
+       1795040108,
+       "ChatGPT",
+       "ChatGPT: registra preparazione 6.5 e limiti dei test per Claude"
+      ],
+      [
+       "5be0b0ef40880915877e62fc5aee00a2d13cb451",
+       1795040087,
+       "ChatGPT",
+       "ChatGPT: passa a Claude la preparazione completa della 6.5 senza deploy"
+      ],
+      [
+       "364b6d7c88fdc38739aa3605723d67667fb036c6",
+       1795039744,
+       "ChatGPT",
+       "ChatGPT: rende idempotenti le bande Condividi fra prima e seconda esecuzione"
+      ],
+      [
+       "fe5df27bbbf94967a0d47b8c9436b5593bffb579",
+       1795039733,
+       "ChatGPT",
+       "ChatGPT: accredita locandina Rockstar fornita da Gianluca"
+      ],
+      [
+       "e30c10cba8e494df2dbedf0bd5ddc8cd0e50bdd8",
+       1795039729,
+       "ChatGPT",
+       "ChatGPT: include l'ingresso GTA VI nella 6.5 e nella copia Lab"
+      ],
+      [
+       "ed78085d742bd7e988b31fc39be306927354d6b4",
+       1795039726,
+       "ChatGPT",
+       "ChatGPT: include l'ingresso GTA VI nella 6.5 e nella copia Lab"
+      ],
+      [
+       "8d628c24513e662636849844c9876c527ffa4c4c",
+       1795039638,
+       "ChatGPT",
+       "ChatGPT: carica l'ingresso solo nella Home della skin Notte Tropicale"
+      ],
+      [
+       "e7c6eec17d043ce04764d98b299ecb1f90a656eb",
+       1795039622,
+       "ChatGPT",
+       "ChatGPT: aggiunge locandina GTA VI fornita dall'utente come asset separato"
+      ],
+      [
+       "5e46b6b860d606eb2ffad2ef318afd50dd271316",
+       1795039585,
+       "ChatGPT",
+       "ChatGPT: aggiunge ingresso GTA VI quotidiano con chiusura sicura e movimento ridotto"
+      ]
+     ],
+     "totale": 14
+    },
+    {
+     "nome": "claude/girrr-transition-effects-zpfofz",
+     "punta": "ba5aa08",
+     "data": 1795041811,
+     "titolo": "Claude: fondo a strisce della Lega senza fascia vuota a sinistra sull'iPhone; nota per l'integrazione della nu",
+     "autore": "Claude",
+     "padre": "chatgpt/65-transizione-b-sfumata-60fps",
+     "nascita": "3346bed",
+     "dataNascita": 1795023906,
+     "avanti": 7,
+     "stato": "fermo",
+     "commit": [
+      [
+       "ba5aa08c39fea5d7d20da9b97073d24d6e4ec80c",
+       1795041811,
+       "Claude",
+       "Claude: fondo a strisce della Lega senza fascia vuota a sinistra sull'iPhone; nota per l'integrazione della nuvola"
+      ],
+      [
+       "865ba3d1f2c29695f81dcb35adaabed60f759f96",
+       1795041533,
+       "Claude",
+       "Claude: transizione nuvola senza lampo della grafica nuova prima dell'effetto"
+      ],
+      [
+       "1045d3cc9ad0526f023f6ffea4d780df3f45ecde",
+       1795041214,
+       "Claude",
+       "Claude: transizione B più lenta (3,0–3,2 s) e fumo senza lato dritto sugli schermi grandi"
+      ],
+      [
+       "c7af985dc82a82d80214b84f615a19ab11431a76",
+       1795040838,
+       "Claude",
+       "Claude: transizione B, i caratteri della skin si scaricano prima della foto della nuova Home"
+      ],
+      [
+       "d2782cb33164be8738af8be234de2218c8bd31bb",
+       1795040715,
+       "Claude",
+       "Claude: pagina dello studio B senza errori in console finché manca il rapporto WebKit"
+      ],
+      [
+       "402ca407e86b6084641b63215790c0e9d9aed006",
+       1795040252,
+       "Claude",
+       "Claude: STATO e Lavori in corso con lo studio della transizione B 6.5"
+      ],
+      [
+       "a4ea76ba8019e9abf10d506f3118f3a181738448",
+       1795040053,
+       "Claude",
+       "Claude: studio della transizione B 6.5 (nuvola e polvere, fumo, vento) solo nel Lab"
+      ]
+     ],
+     "totale": 7
+    },
+    {
+     "nome": "claude/65-radio-video",
+     "punta": "4486f33",
+     "data": 1795083926,
+     "titolo": "Claude: Radio e video della giornata 8 in edizione Notte Tropicale, dalla PR 129 di ChatGPT senza i post della",
+     "autore": "Claude",
+     "padre": "chatgpt/65-entrata",
+     "nascita": "6e3ebe2",
+     "dataNascita": 1795040257,
+     "avanti": 25,
+     "stato": "unito",
+     "unione": {
+      "in": "main",
+      "data": 1795083991,
+      "commit": "d6af433",
+      "titolo": "Claude: Radio e video della giornata 8 in edizione Notte Tropicale (#137)"
+     },
+     "commit": [
+      [
+       "4486f33cd98fc19c9e4c6d96cdc05a1dd7fb8481",
+       1795083926,
+       "Claude",
+       "Claude: Radio e video della giornata 8 in edizione Notte Tropicale, dalla PR 129 di ChatGPT senza i post della Curva già online, caratteri i"
+      ],
+      [
+       "2c786ead77052391384c27f40efecc5b142f3c98",
+       1795083622,
+       "Claude",
+       "Claude: elenco dei rami da cancellare con l'ultimo commit di ognuno, per poterli ricreare"
+      ],
+      [
+       "36ce32bc7727bcd4785293b2cc855beebd4c3a2a",
+       1795083570,
+       "Claude",
+       "Claude: copertina della 6.5 ottimizzata per PC (come nella PR del sito)"
+      ],
+      [
+       "99fc117c087a0076d8bed2900340115cfc91a79f",
+       1795070579,
+       "Registro",
+       "Registro: elenco attività aggiornato"
+      ],
+      [
+       "344df1e35307179dd8320db3f398f099b9a2e49c",
+       1795050571,
+       "Claude",
+       "Claude: 6.5 online con le correzioni della notte, STATO e sorgenti del sito allineati"
+      ],
+      [
+       "1108e5e7931e57a3ad9ea846d9259a02b7b11b19",
+       1795049281,
+       "Claude",
+       "Claude: Albo d'oro › Derby nello stile della skin (come sul sito)"
+      ],
+      [
+       "7828c4c1bf7eaf1b5f2c2a161c3592258437aae3",
+       1795049086,
+       "Claude",
+       "Claude: Albo d'oro, pillole della skin (come sul sito)"
+      ],
+      [
+       "2719b12b4b2d6578fc9cfe96b4f54f292aca619a",
+       1795048948,
+       "Claude",
+       "Claude: Totogirrr, schede in una fila che scorre (come sul sito)"
+      ],
+      [
+       "e2392659f6e8c3de9826b92c77d1b154d7efa93b",
+       1795048531,
+       "Claude",
+       "Claude: Campo, partita scelta ciano-lilla in Champions Cup (come sul sito)"
+      ],
+      [
+       "70339277b2ce8d526b48b6d79ca6381596307feb",
+       1795048419,
+       "Claude",
+       "Claude: Versioni, riquadro del messaggio centrato (come sul sito)"
+      ],
+      [
+       "1cfb09123807bb047847421cf2000ac8c3bbc419",
+       1795046233,
+       "Claude",
+       "Claude: messaggio della 6.5 con «Dal 19 al 27 novembre»"
+      ],
+      [
+       "4571e63e0028247dac78eac55c022209b34b34b7",
+       1795046046,
+       "Claude",
+       "Claude: Versioni, riquadri del 6.5 della dimensione giusta (come sul sito)"
+      ]
+     ],
+     "totale": 25
+    },
+    {
+     "nome": "claude/65-uscita",
+     "punta": "a0383dd",
+     "data": 1795084010,
+     "titolo": "Claude: STATO aggiornato dopo la copertina su PC e la Radio/video della giornata 8",
+     "autore": "Claude",
+     "padre": "claude/65-radio-video",
+     "nascita": "4486f33",
+     "dataNascita": 1795083926,
+     "avanti": 4,
+     "stato": "unito",
+     "unione": {
+      "in": "main",
+      "data": 1795084024,
+      "commit": "e49776b",
+      "titolo": "Claude: STATO aggiornato dopo copertina su PC e Radio/video (#138)"
+     },
+     "commit": [
+      [
+       "a0383dd0afe795bcd023e2785d0b69a5254485ac",
+       1795084010,
+       "Claude",
+       "Claude: STATO aggiornato dopo la copertina su PC e la Radio/video della giornata 8"
+      ],
+      [
+       "498729241bec0b60c13d2c70f00f88d114f436c9",
+       1795083764,
+       "Claude",
+       "Claude: script per cancellare i rami vecchi (dalla sessione la cancellazione è bloccata)"
+      ]
+     ],
+     "totale": 4
+    },
+    {
+     "nome": "claude/sincronizza-65",
+     "punta": "eb6ff5e",
+     "data": 1795084674,
+     "titolo": "Claude: sincronizzazione del registro compatibile con destinazioni55.js della 6.5",
+     "autore": "Claude",
+     "padre": "claude/65-uscita",
+     "nascita": "a0383dd",
+     "dataNascita": 1795084010,
+     "avanti": 2,
+     "stato": "unito",
+     "unione": {
+      "in": "main",
+      "data": 1795084691,
+      "commit": "3ad7239",
+      "titolo": "Claude: sincronizzazione del registro compatibile con la 6.5 (#140)"
+     },
+     "commit": [
+      [
+       "eb6ff5e1333e484b3bc47c5db7a512c331b7cb33",
+       1795084674,
+       "Claude",
+       "Claude: sincronizzazione del registro compatibile con destinazioni55.js della 6.5"
+      ]
+     ],
+     "totale": 2
+    },
+    {
+     "nome": "claude/qa-65",
+     "punta": "627a465",
+     "data": 1795085266,
+     "titolo": "Claude: skin come sul sito dopo la PR #30 (Versioni)",
+     "autore": "Claude",
+     "padre": "claude/sincronizza-65",
+     "nascita": "eb6ff5e",
+     "dataNascita": 1795084674,
+     "avanti": 7,
+     "stato": "unito",
+     "unione": {
+      "in": "main",
+      "data": 1795088447,
+      "commit": "7228b97",
+      "titolo": "Claude: prova automatica aggiornata alla 6.5, sorgenti allineate e script dei rami (#139)"
+     },
+     "commit": [
+      [
+       "627a4651cc0331b9cbf7794e5306465967c72cff",
+       1795085266,
+       "Claude",
+       "Claude: skin come sul sito dopo la PR #30 (Versioni)"
+      ],
+      [
+       "fbcfc6d12bfa71def4b6cdd97d76328a879c0a11",
+       1795085023,
+       "Claude",
+       "Claude: sorgenti dello Spogliatoio e della skin come sul sito (PR #29)"
+      ],
+      [
+       "705c374b7031a1cdb0df19998dc08d509af4339c",
+       1795084863,
+       "Claude",
+       "Claude: script dei rami aggiornato, superflui anche i rami uniti stamattina"
+      ],
+      [
+       "14fe5eb3cd43b8e6ebd55891024f0574e31bd3df",
+       1795084832,
+       "ChatGPT",
+       "ChatGPT: Registro allineato automaticamente al sito e al Laboratorio"
+      ],
+      [
+       "522a74a8307781acfcfe7a210f33ee5bb9f7047b",
+       1795084095,
+       "Claude",
+       "Claude: prova automatica aggiornata alla 6.5 online, sorgenti della skin e di Numeri allineati al sito"
+      ]
+     ],
+     "totale": 7
+    },
+    {
+     "nome": "claude/65-musica-g8",
+     "punta": "6d7730f",
+     "data": 1795088559,
+     "titolo": "Claude: video della giornata 8, finale sul culmine del ritornello (4:24-4:33) che dal fischio sfuma fino al si",
+     "autore": "Claude",
+     "padre": "claude/qa-65",
+     "nascita": "14fe5eb",
+     "dataNascita": 1795084832,
+     "avanti": 3,
+     "stato": "unito",
+     "unione": {
+      "in": "main",
+      "data": 1795088566,
+      "commit": "e093a6d",
+      "titolo": "Claude: «Welcome to Vice City» nel video della giornata 8, finale B che sfuma dopo il fischio (#141)"
+     },
+     "commit": [
+      [
+       "6d7730f89352912e9b9fe02ddeb6ef4b98e107f8",
+       1795088559,
+       "Claude",
+       "Claude: video della giornata 8, finale sul culmine del ritornello (4:24-4:33) che dal fischio sfuma fino al silenzio"
+      ],
+      [
+       "7e7f87c54e4a75bb6015f52c1d1454b726dcdfc0",
+       1795088335,
+       "Claude",
+       "Claude: video della giornata 8, finale sulla fine dell'assolo (2:46-2:54) e finale scelto con VC_FINALE"
+      ],
+      [
+       "9d7206a69081bc15200960ff705299fdea156028",
+       1795087758,
+       "Claude",
+       "Claude: musica «Welcome to Vice City» per il video della giornata 8, assolo di 2:30 sulla Champions Cup"
+      ]
+     ],
+     "totale": 3
+    },
+    {
+     "nome": "claude/readme-registro",
+     "punta": "8d74d8b",
+     "data": 1795088709,
+     "titolo": "Claude: README del registro, il link del sito vero apre la Home della lega invece dello Spogliatoio",
+     "autore": "Claude",
+     "padre": "claude/65-musica-g8",
+     "nascita": "6d7730f",
+     "dataNascita": 1795088559,
+     "avanti": 8,
+     "stato": "unito",
+     "unione": {
+      "in": "main",
+      "data": 1795088725,
+      "commit": "779509d",
+      "titolo": "Claude: README del registro, link del sito vero verso la Home (#142)"
+     },
+     "commit": [
+      [
+       "8d74d8b700146b4ee38ac81477e84aa4f6b55e5c",
+       1795088709,
+       "Claude",
+       "Claude: README del registro, il link del sito vero apre la Home della lega invece dello Spogliatoio"
+      ],
+      [
+       "627a4651cc0331b9cbf7794e5306465967c72cff",
+       1795085266,
+       "Claude",
+       "Claude: skin come sul sito dopo la PR #30 (Versioni)"
+      ],
+      [
+       "fbcfc6d12bfa71def4b6cdd97d76328a879c0a11",
+       1795085023,
+       "Claude",
+       "Claude: sorgenti dello Spogliatoio e della skin come sul sito (PR #29)"
+      ],
+      [
+       "705c374b7031a1cdb0df19998dc08d509af4339c",
+       1795084863,
+       "Claude",
+       "Claude: script dei rami aggiornato, superflui anche i rami uniti stamattina"
+      ],
+      [
+       "522a74a8307781acfcfe7a210f33ee5bb9f7047b",
+       1795084095,
+       "Claude",
+       "Claude: prova automatica aggiornata alla 6.5 online, sorgenti della skin e di Numeri allineati al sito"
+      ]
+     ],
+     "totale": 8
+    },
+    {
+     "nome": "claude/65-novita-registro",
+     "punta": "a58eb6e",
+     "data": 1795088809,
+     "titolo": "Claude: 6.5, messaggio e changelog aggiornati come sul sito",
+     "autore": "Claude",
+     "padre": "claude/readme-registro",
+     "nascita": "8d74d8b",
+     "dataNascita": 1795088709,
+     "avanti": 2,
+     "stato": "unito",
+     "unione": {
+      "in": "main",
+      "data": 1795088833,
+      "commit": "40a0e8b",
+      "titolo": "Claude: 6.5, messaggio e changelog aggiornati come sul sito (#143)"
+     },
+     "commit": [
+      [
+       "a58eb6ee01e42bd2b5cd267b464467502ff2a80f",
+       1795088809,
+       "Claude",
+       "Claude: 6.5, messaggio e changelog aggiornati come sul sito"
+      ]
+     ],
+     "totale": 2
+    },
+    {
+     "nome": "claude/65-stagione-numeri",
+     "punta": "041f1e7",
+     "data": 1795112237,
+     "titolo": "Claude: Notte Tropicale, «Stagione» apre Numeri e caselle di Numeri nello stile della skin (allineato a gh-pag",
+     "autore": "Claude",
+     "padre": "claude/65-novita-registro",
+     "nascita": "a58eb6e",
+     "dataNascita": 1795088809,
+     "avanti": 3,
+     "stato": "unito",
+     "unione": {
+      "in": "main",
+      "data": 1795112267,
+      "commit": "82d9870",
+      "titolo": "Merge pull request #144 from giandjcosta/claude/65-stagione-numeri"
+     },
+     "commit": [
+      [
+       "041f1e715ec4df1aa42d66a34a7c4f1e804ddfda",
+       1795112237,
+       "Claude",
+       "Claude: Notte Tropicale, «Stagione» apre Numeri e caselle di Numeri nello stile della skin (allineato a gh-pages)"
+      ],
+      [
+       "5c66d8bb45ffe6d55983fd389f80c8b3d84b6a0d",
+       1795089059,
+       "ChatGPT",
+       "ChatGPT: Registro allineato automaticamente al sito e al Laboratorio"
+      ]
+     ],
+     "totale": 3
+    },
+    {
+     "nome": "claude/65-numeri-scheda",
+     "punta": "977e989",
+     "data": 1795112530,
+     "titolo": "Claude: Tabellone, Numeri terza scheda nella stessa pagina e Campo ultima (allineato a gh-pages)",
+     "autore": "Claude",
+     "padre": "claude/65-stagione-numeri",
+     "nascita": "041f1e7",
+     "dataNascita": 1795112237,
+     "avanti": 2,
+     "stato": "unito",
+     "unione": {
+      "in": "main",
+      "data": 1795112553,
+      "commit": "bc24ddb",
+      "titolo": "Merge pull request #145 from giandjcosta/claude/65-numeri-scheda"
+     },
+     "commit": [
+      [
+       "977e9892d5abd3a54d303c4d99674a28c744f9b3",
+       1795112530,
+       "Claude",
+       "Claude: Tabellone, Numeri terza scheda nella stessa pagina e Campo ultima (allineato a gh-pages)"
+      ]
+     ],
+     "totale": 2
+    },
+    {
+     "nome": "claude/65-barre-partite",
+     "punta": "3a6427d",
+     "data": 1795112649,
+     "titolo": "Claude: Notte Tropicale, partite del Tabellone con barra rossa in Campionato e blu in Champions Cup (allineato",
+     "autore": "Claude",
+     "padre": "claude/65-numeri-scheda",
+     "nascita": "977e989",
+     "dataNascita": 1795112530,
+     "avanti": 2,
+     "stato": "unito",
+     "unione": {
+      "in": "main",
+      "data": 1795112667,
+      "commit": "0fe7d14",
+      "titolo": "Merge pull request #146 from giandjcosta/claude/65-barre-partite"
+     },
+     "commit": [
+      [
+       "3a6427d569f7590d640ad8e85bb0f34ff1b965d5",
+       1795112649,
+       "Claude",
+       "Claude: Notte Tropicale, partite del Tabellone con barra rossa in Campionato e blu in Champions Cup (allineato a gh-pages)"
+      ]
+     ],
+     "totale": 2
+    },
+    {
      "nome": "main",
-     "punta": "1987fd6",
-     "data": 1794831455,
-     "titolo": "Merge pull request #114 from giandjcosta/claude/fervent-thompson-rwlwrh",
-     "autore": "giandjcosta",
+     "punta": "02d0fb9",
+     "data": 1796122792,
+     "titolo": "ChatGPT: Registro allineato automaticamente al sito e al Laboratorio",
+     "autore": "ChatGPT",
      "padre": null,
      "nascita": null,
      "avanti": 0,
@@ -8596,97 +11224,145 @@
      "stato": "principale",
      "commit": [
       [
-       "1987fd60937ac9a312b1708956fe03e84986dcd1",
-       1794831455,
-       "giandjcosta",
-       "Merge pull request #114 from giandjcosta/claude/fervent-thompson-rwlwrh"
+       "02d0fb90082a9fe9b225d3ed50d64ec7f23629e0",
+       1796122792,
+       "ChatGPT",
+       "ChatGPT: Registro allineato automaticamente al sito e al Laboratorio"
       ],
       [
-       "b01435b1b0b8a9d1549bd7215d1ee7b35a7719f4",
-       1794828390,
-       "ChatGPT",
-       "ChatGPT: forza aggiornamento browser del badge Anteprima 6.2.1"
+       "dfe80c251236412ae8da79f7c2dc21863dc90c49",
+       1796122754,
+       "Claude",
+       "Claude: Radio · L'apertura di Giulia segue la situazione vera e non è più sempre «un bel caos» (#158)"
       ],
       [
-       "45f034a93930b317f0efad965c268459ad043ce2",
-       1794828382,
-       "ChatGPT",
-       "ChatGPT: mostra 6.2.1 nel badge Registro quando è selezionata l'anteprima, 6.2 per il pubblicato"
+       "d459c1ac2b158cc6c893bf44925efda0c3ea098c",
+       1796122752,
+       "Claude",
+       "Claude: Redazione · Giro dopo la 9ª giornata e domande per la 10ª (#157)"
       ],
       [
-       "94cf0f076d1445b9291ecf00ade75919bd799f24",
-       1794828294,
+       "3721ca9586bd25ac062d1d689c5e2b566b720144",
+       1796120055,
        "ChatGPT",
-       "ChatGPT: centra sottoschede Derby e mostra sottolineatura già all'apertura"
+       "ChatGPT: Registro allineato automaticamente al sito e al Laboratorio"
       ],
       [
-       "bb52fc7a5ca274adee36f127caf5268ffa8c2259",
-       1794828288,
-       "ChatGPT",
-       "ChatGPT: centra sottoschede Derby e mostra sottolineatura già all'apertura"
+       "d6270ff0db8f6454e273c7cfe6412e961147525b",
+       1796120020,
+       "Claude",
+       "Claude: Versione 6.9.2 in versioni.json e STATO.md (#156)"
       ],
       [
-       "40ccf602cfab2b5f4a6ab593f312be1ec5fba56b",
-       1794828254,
+       "19633d4aa22ac8b886d5ba6dc32390735091e089",
+       1796118797,
        "ChatGPT",
-       "ChatGPT: chiarisci limiti dello Spogliatoio ospite nella copia di prova"
+       "ChatGPT: Registro allineato automaticamente al sito e al Laboratorio"
       ],
       [
-       "cbdf78e67258128dcec4337383360778da2340c3",
-       1794828250,
-       "ChatGPT",
-       "ChatGPT: chiarisci limiti dello Spogliatoio ospite nella copia di prova"
+       "67b47ffeb6cb7a751e09c15a6dd31404548a76b0",
+       1796118787,
+       "Claude",
+       "Claude: Versione 6.9.1 in versioni.json e in STATO.md (#155)"
       ],
       [
-       "7161dc27d41f8d936ef2a92650206320f579ddc2",
-       1794828242,
-       "ChatGPT",
-       "ChatGPT: ripara ingresso Spogliatoio ospite e Totogirrr demo dalla Home"
+       "b2831ff50fc42397a4f21d25202667435cc43b02",
+       1796118757,
+       "Claude",
+       "Claude: Lab, anteprima 6.9.1 (selettore delle squadre nella grafica Inverno) e CSS nelle sorgenti (#154)"
       ],
       [
-       "77b292311d67d42b4efda2682bbb6bdca0c41d98",
-       1794828236,
-       "ChatGPT",
-       "ChatGPT: ripara ingresso Spogliatoio ospite e Totogirrr demo dalla Home"
+       "80363870f2fdcd3d125295e9ee31a9c54c93f344",
+       1796118751,
+       "Claude",
+       "Claude: sorgenti allineate, la giornata esce 20 minuti dopo il calcolo (#153)"
       ],
       [
-       "a07411450b1d09e2a0c63a00eebadb70b4d85e5d",
-       1794828226,
-       "ChatGPT",
-       "ChatGPT: uniforma loghi e rimuove aloni menu, mostra versione di prova 6.2.1"
+       "4fe856d281b846ca457ef18e1a69423e45468f0e",
+       1796118746,
+       "Claude",
+       "Claude: STATO.md, chiusa la 9ª giornata di campionato (#152)"
       ],
       [
-       "450b9e0e87a4e56a3ecab7f48b69ef172b82c073",
-       1794828190,
-       "ChatGPT",
-       "ChatGPT: abilita Totogirrr guest demo per tutta la copia di prova"
+       "23a639b90f87a529ca727b39afdafbc137b3fe06",
+       1796107399,
+       "Registro",
+       "Registro: elenco attività aggiornato"
       ],
       [
-       "b095b1a368dd6898836f651a08b33bdac2b00e62",
-       1794828186,
+       "0563f63d46615a30857109aa971efe689cb60ce4",
+       1796080679,
        "ChatGPT",
-       "ChatGPT: abilita Totogirrr guest demo per tutta la copia di prova"
+       "ChatGPT: Registro allineato automaticamente al sito e al Laboratorio"
       ]
      ],
-     "totale": 1448
+     "totale": 1776
     },
     {
-     "nome": "claude/fervent-thompson-rwlwrh",
-     "punta": "cd1f842",
-     "data": 1794832208,
-     "titolo": "Claude: Anteprima di nuovo generabile dopo il nuovo menu del Lab",
+     "nome": "claude/stato-1-dicembre-sera",
+     "punta": "0d93966",
+     "data": 1796130237,
+     "titolo": "Claude: STATO · Radio, Redazione e voto della settimana della 9ª giornata",
      "autore": "Claude",
      "padre": "main",
-     "nascita": "1987fd6",
-     "dataNascita": 1794831455,
+     "nascita": "02d0fb9",
+     "dataNascita": 1796122792,
      "avanti": 1,
      "stato": "attivo",
      "commit": [
       [
-       "cd1f8425468f8e399e74f0b8c1eb23afa7a4f264",
-       1794832208,
+       "0d939665e2b008bbe6a232d7063f368aa26812dc",
+       1796130237,
        "Claude",
-       "Claude: Anteprima di nuovo generabile dopo il nuovo menu del Lab"
+       "Claude: STATO · Radio, Redazione e voto della settimana della 9ª giornata"
+      ]
+     ],
+     "totale": 1
+    },
+    {
+     "nome": "claude/pulizia-registro",
+     "punta": "cb1445a",
+     "data": 1796131065,
+     "titolo": "Claude: Pulizia · Script aggiornato con i 206 rami conclusi ancora presenti (38 sito, 168 registro)",
+     "autore": "Claude",
+     "padre": "main",
+     "nascita": "02d0fb9",
+     "dataNascita": 1796122792,
+     "avanti": 2,
+     "stato": "attivo",
+     "commit": [
+      [
+       "cb1445adf0e5732c4a8c77f933a22cb79e26f4b1",
+       1796131065,
+       "Claude",
+       "Claude: Pulizia · Script aggiornato con i 206 rami conclusi ancora presenti (38 sito, 168 registro)"
+      ],
+      [
+       "1f3974b6dc077358d88c5503f5740d0a8a646ff7",
+       1796130877,
+       "Claude",
+       "Claude: Pulizia · Tolti 120 MB di ruote Python, vecchi risultati di prova, proposte concluse e storico 6.0"
+      ]
+     ],
+     "totale": 2
+    },
+    {
+     "nome": "claude/documenti-ordine",
+     "punta": "6282ecb",
+     "data": 1796131199,
+     "titolo": "Claude: Documenti in ordine · Indice unico, STATO spezzato, README per chi viene da fuori, release automatiche",
+     "autore": "Claude",
+     "padre": "main",
+     "nascita": "02d0fb9",
+     "dataNascita": 1796122792,
+     "avanti": 1,
+     "stato": "attivo",
+     "commit": [
+      [
+       "6282ecbaa27e89efb11d3db93ee17bbbe74d0f04",
+       1796131199,
+       "Claude",
+       "Claude: Documenti in ordine · Indice unico, STATO spezzato, README per chi viene da fuori, release automatiche"
       ]
      ],
      "totale": 1
