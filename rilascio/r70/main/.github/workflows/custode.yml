@@ -44,6 +44,25 @@ jobs:
               r = subprocess.run(["gh", *args], capture_output=True, text=True)
               return r.returncode, r.stdout, r.stderr
 
+          def run_recente_o_attivo(nome, minuti):
+              rc, out, err = gh("run", "list", "--workflow", nome, "--limit", "20",
+                                "--json", "status,conclusion,createdAt")
+              if rc:
+                  print(f"Custode: non posso leggere i run di {nome}: {err.strip()}")
+                  return True
+              ora = datetime.datetime.now(datetime.timezone.utc)
+              for run in json.loads(out or "[]"):
+                  stato = run.get("status")
+                  if stato in ("queued", "in_progress", "pending", "waiting", "requested"):
+                      return True
+                  if run.get("conclusion") == "success":
+                      creato = datetime.datetime.fromisoformat(
+                          run["createdAt"].replace("Z", "+00:00")
+                      )
+                      if (ora - creato).total_seconds() < minuti * 60:
+                          return True
+              return False
+
           # Ultima giornata chiusa
           d = json.load(open("site/data.json"))
           lega = d.get("cal", {}).get("lega", [])
@@ -73,6 +92,8 @@ jobs:
 
           # 1) Calcoli mancanti da > 180 min dalla chiusura (approssimata con votiTs/calcTs)
           if not fatta and minuti_da_calcolo is not None and minuti_da_calcolo > 180:
+              if run_recente_o_attivo("dopo-giornata.yml", 180):
+                  print("Custode: calcoli già in corso o riusciti di recente"); raise SystemExit(0)
               print("Custode: calcoli assenti da troppo → rilancio «Calcoli dopo la giornata» una volta")
               gh("workflow", "run", "dopo-giornata.yml", "--ref", "main")
               print("Rilancio richiesto")
@@ -93,6 +114,8 @@ jobs:
               ha_radio = True
 
           if not ha_radio and minuti_da_calcolo is not None and minuti_da_calcolo > 30:
+              if run_recente_o_attivo("radio-giornata.yml", 30):
+                  print("Custode: Radio già in corso o riuscita di recente"); raise SystemExit(0)
               print(f"Custode: Radio della {n} mancante → rilancio una volta (subito=1)")
               gh("workflow", "run", "radio-giornata.yml", "--ref", "main", "-f", "subito=1")
               print("Rilancio Radio richiesto")
@@ -106,6 +129,8 @@ jobs:
                       ha_video = True
                       break
           if not ha_video and minuti_da_calcolo is not None and minuti_da_calcolo > 40:
+              if run_recente_o_attivo("video-giornata.yml", 40):
+                  print("Custode: Video già in corso o riuscito di recente"); raise SystemExit(0)
               print(f"Custode: Video della {n} mancante → rilancio una volta")
               gh("workflow", "run", "video-giornata.yml", "--ref", "main", "-f", f"giornata={n}")
               print("Rilancio Video richiesto")

@@ -22,6 +22,7 @@ Ultimo aggiornamento: 16 novembre 2026, Claude.
 
 ## 1° dicembre 2026 — Si lavora per la 7.0 (Gianluca)
 «Da ora in poi lavoriamo per la 7.0»; nel frattempo solo bug e cose minori segnalate da Gianluca (6.9.x).
+- **Passo 2 · Workflow più affidabili · VS Code · In corso · ramo `vscode/workflow-affidabili`**.
 
 - **Lega e Stadio con un solo codice** · Claude · `Da fare` (Gianluca: «da fare, assolutamente»).
   - **Misura del 1° dicembre** sulle sorgenti ufficiali: le due copie sono uguali per l'87-100 %. Righe diverse per pagina: campo 28, curva 76, albo 91, tabellone 147, app 157, index 165, giornale 91 su 329. La differenza è quasi tutta stile e percorsi (`../../`).
