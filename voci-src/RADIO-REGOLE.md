@@ -63,3 +63,5 @@ Nessuno dei due è britannico (era così solo con le voci in inglese): niente t�
 - Per rifare la puntata di una giornata già uscita: workflow «Radio della giornata» con `subito` = 1 e `rifai` = 1 (la nuova sostituisce la vecchia; se Gemini non risponde resta quella di prima).
 
 - La puntata 6 non si rifà (Gianluca, 3 novembre): le correzioni valgono dalla prossima puntata. L'ultimo tentativo si è fermato da solo per la quota di Gemini finita (100 richieste al giorno per modello) e non ha pubblicato niente.
+
+- **Apertura di Giulia (Gianluca, 1° dicembre 2026):** dopo «Grazie Beppe!» la frase non è sempre «Qui è un bel caos!». Segue la situazione vera: presidente scontento → tono teso (anche «un bel caos»); la squadra sorpresa ha appena perso → umori contrastanti; qualcuno è primo o il presidente è al settimo cielo → «una bella giornata»; altrimenti una frase neutra e vivace. Le frasi sono in `voci-src/copione.py`.

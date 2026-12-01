@@ -201,7 +201,12 @@ def build(D, rng, mercato, nomi=None, conf=None, curva_=None, regole=None):
     add("B", "Ora ci colleghiamo con la nostra inviata sul campo! Giulia, a te!", "urlo")
     sup = max(((r["t"], EXP.get(r["t"], 5), r["pos"]) for r in T), key=lambda x: x[1] - x[2])
     _ko = _sconfitta(sup[0])
-    add("S", f"Grazie {b0}! Qui è un bel caos! Prima notizia: {sup[0]} sta superando le aspettative! Il presidente la voleva intorno al {ORDM.get(sup[1], str(sup[1]))} posto, e invece oggi è {ORD.get(sup[2], str(sup[2])+'ª')}"
+    # Gianluca, 1° dicembre 2026: l'apertura di Giulia segue la situazione vera, non è sempre «un bel caos»
+    if fid(basso) <= 30: _ap = ["Qui è un bel caos!", "Qui l'aria è tesa, signori!", "Qui si discute parecchio!"]   # un presidente è arrabbiato
+    elif _ko: _ap = ["Qui gli umori sono contrastanti!", "Qui c'è chi sorride e chi un po' meno!"]   # la sorpresa ha appena perso
+    elif sup[2] == 1 or fid(alto) >= 85: _ap = ["Qui è una bella giornata!", "Qui si respira entusiasmo!", "Qui è stata una gran bella giornata!"]   # qualcuno vola
+    else: _ap = ["Qui c'è parecchio movimento!", "Qui si respira aria nuova!", "Qui la giornata è stata vivace!"]
+    add("S", f"Grazie {b0}! {rng.choice(_ap)} Prima notizia: {sup[0]} sta superando le aspettative! Il presidente la voleva intorno al {ORDM.get(sup[1], str(sup[1]))} posto, e invece oggi è {ORD.get(sup[2], str(sup[2])+'ª')}"
         + (f", anche se questa volta ha perso con {_ko}!" if _ko else "!"), "entusiasmo")
     g = D["cal"][0]["m"]
     # --- conferenze stampa della settimana (solo se qualcuno le ha fatte): le mischiamo in un piccolo riepilogo e le confrontiamo col campo
