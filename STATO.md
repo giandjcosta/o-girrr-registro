@@ -1,5 +1,13 @@
-# Stato del progetto O Girrr (ultimi giorni — aggiornato 18 novembre 2026)
+# Stato del progetto O Girrr (aggiornato 1° dicembre 2026)
 
+
+## 1° dicembre 2026 (mattina) — Radio, Redazione e voto della settimana della 9ª giornata (Claude)
+- **Radio della 9** uscita (`puntata-g09.mp3`, `gh-pages` «Radio Girrr, puntata della giornata 9»), lanciata a mano perché le schedulazioni di GitHub non partivano. Nessun post della Curva della settimana fornito.
+- **Giro della Redazione dopo la 9ª** (mancava dalla procedura): `girrr/dati/tifosi-settimane.json` (racconti dei tifosi, scelta della redazione: Grodah) e `girrr/dati/redazione.json` (domande della conferenza per la 10ª) su `gh-pages` (`5b0251f`, `d44fb64`). Dati nel registro con la PR #157.
+- **Voto «Squadra della settimana» della 9ª aperto.** Il workflow `tifosi-giornata.yml` rispondeva 400: il database ammette al massimo 48 ore dalla prima apertura, lo script chiude al primo calcio d'inizio della giornata dopo. Tetto una tantum su `main` del sito (`65f9239`, ripristinato con `cc6e112`); poi, con il «Vai» di Gianluca, `UPDATE` della sola colonna `chiude` della riga della 9ª a venerdì 4 dicembre 2026, 19:45 UTC (nessun voto espresso).
+- **Radio · apertura di Giulia** non più sempre «un bel caos»: segue la situazione vera (PR #158, `voci-src/copione.py`).
+- **Procedura**: proposta la modifica alla skill `chiudi-giornata-girrr` con il passaggio della Redazione subito dopo il Giornale e il limite delle 48 ore.
+- **Aperto**: il conflitto tra regola del database (48 ore) e regola del 24 novembre (chiusura al primo calcio d'inizio) quando il voto si apre in ritardo; scheda «Dopo la partita» che si chiude da sola e nuove automazioni (6.9.3); ordine delle due repo e skin per la 7.0.
 
 ## 1° dicembre 2026 — ONLINE la 6.9.2 «Pagelle più giuste nel Giornale» (Claude, con il «Vai» di Gianluca, correzione minore)
 - **Sito `gh-pages` `4723289`** (PR #38 `bf20c0a`, `versioni.json` `4723289`): nuova formula del voto della settimana in `scripts/pdf_giornale.py` (Fantapunti sull'atteso ogni 5, esito ±1, avversario ±0,5 o ±1 nei casi speciali, minimo 6 se vinci salvo 1-0). Vale dal Giornale n. 10; i Giornali già usciti non cambiano. Nessuna pagina del sito toccata.
