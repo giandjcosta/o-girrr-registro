@@ -1,0 +1,13 @@
+name: Proposta 7.0 · Aggiorna dati
+# Solo proposta nel registro: non applicare sul sito senza il «Vai» di Gianluca.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proposta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Nessuna scrittura
+        run: echo "Proposta non eseguita sul sito"
