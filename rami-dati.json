@@ -1,5 +1,5 @@
 {
- "generato": 1796131199,
+ "generato": 1796138598,
  "versione": "6.9.2",
  "repository": [
   {
@@ -2655,9 +2655,9 @@
     },
     {
      "nome": "main",
-     "punta": "cc6e112",
-     "data": 1796121557,
-     "titolo": "Claude: MVP · Ripristinato il comportamento ordinario della chiusura (annulla il tetto una tantum della giorna",
+     "punta": "90c4747",
+     "data": 1796134244,
+     "titolo": "Claude: AGENTS.md del sito senza le regole doppie, con rimando al registro (#40)",
      "autore": "Claude",
      "padre": null,
      "nascita": null,
@@ -2665,6 +2665,12 @@
      "indietro": 0,
      "stato": "principale",
      "commit": [
+      [
+       "90c474751fa3051f362bd917752e9ddfcf7e3d80",
+       1796134244,
+       "Claude",
+       "Claude: AGENTS.md del sito senza le regole doppie, con rimando al registro (#40)"
+      ],
       [
        "cc6e112b6c6e87cdab380bfc18efee925b5ad5cd",
        1796121557,
@@ -2730,28 +2736,28 @@
        1795547271,
        "Scambi dell'app",
        "Scambi dell'app: post e notizia per la Radio"
-      ],
-      [
-       "20fcc192a9244a41e1e8f0fa7eaa6d58f4fceca9",
-       1795547249,
-       "Claude",
-       "Claude: 6.6, scambi dell'app una volta al giorno (rose, classifica delle rose, Giornale, post della Lega con Ciro e notizia per la Radio)"
       ]
      ],
-     "totale": 130
+     "totale": 131
     },
     {
      "nome": "gh-pages",
-     "punta": "87f6035",
-     "data": 1796122710,
-     "titolo": "Aggiorna statistiche e voti in automatico",
-     "autore": "github-actions[bot]",
+     "punta": "c9c9567",
+     "data": 1796136260,
+     "titolo": "Claude: AGENTS.md allineato a quello del ramo main (solo documento, il sito non cambia)",
+     "autore": "Claude",
      "padre": null,
      "nascita": null,
      "avanti": 0,
      "indietro": 0,
      "stato": "principale",
      "commit": [
+      [
+       "c9c9567132b99a68110524526bbe8024fd367d23",
+       1796136260,
+       "Claude",
+       "Claude: AGENTS.md allineato a quello del ramo main (solo documento, il sito non cambia)"
+      ],
       [
        "87f6035d444f192b2c703448d2cc437e9ee29008",
        1796122710,
@@ -2817,36 +2823,9 @@
        1796110848,
        "github-actions[bot]",
        "Aggiorna statistiche e voti in automatico"
-      ],
-      [
-       "6d699741fdbea92089f6adbac1fbdfb4582a1388",
-       1796110783,
-       "Claude",
-       "Claude: Giornale n. 9 e tabelloni della 9ª giornata di campionato e del 5º turno di Champions Cup"
       ]
      ],
-     "totale": 843
-    },
-    {
-     "nome": "claude/documenti-ordine",
-     "punta": "3aa53f5",
-     "data": 1796131177,
-     "titolo": "Claude: AGENTS.md del sito senza le regole doppie, con rimando al registro",
-     "autore": "Claude",
-     "padre": "main",
-     "nascita": "cc6e112",
-     "dataNascita": 1796121557,
-     "avanti": 1,
-     "stato": "attivo",
-     "commit": [
-      [
-       "3aa53f575ee1a4a60964ba694490bdfe964345e3",
-       1796131177,
-       "Claude",
-       "Claude: AGENTS.md del sito senza le regole doppie, con rimando al registro"
-      ]
-     ],
-     "totale": 1
+     "totale": 844
     }
    ]
   },
@@ -11213,16 +11192,46 @@
     },
     {
      "nome": "main",
-     "punta": "02d0fb9",
-     "data": 1796122792,
-     "titolo": "ChatGPT: Registro allineato automaticamente al sito e al Laboratorio",
-     "autore": "ChatGPT",
+     "punta": "9a89ce3",
+     "data": 1796138598,
+     "titolo": "Claude: STATO · Riordino unito, soglia di peso e segnalazione sulla Home (#163)",
+     "autore": "Claude",
      "padre": null,
      "nascita": null,
      "avanti": 0,
      "indietro": 0,
      "stato": "principale",
      "commit": [
+      [
+       "9a89ce39949104f21c7c177c915de6b798df9ab7",
+       1796138598,
+       "Claude",
+       "Claude: STATO · Riordino unito, soglia di peso e segnalazione sulla Home (#163)"
+      ],
+      [
+       "f8f3ee985f45815f0a6e484d4cb6bd6d7e0072be",
+       1796136236,
+       "Claude",
+       "Claude: Standard · Peso dei repository, soglia di allarme a 850 MB e regola dei file pesanti (#162)"
+      ],
+      [
+       "3ff51d73e8d5946f97815a169902663f4eda6fcc",
+       1796135396,
+       "Claude",
+       "Claude: Documenti in ordine · Indice unico, STATO spezzato, README per chi viene da fuori, release automatiche (#161)"
+      ],
+      [
+       "5ebda8ecbae2c5f3a9745ad5a98ad00d6aca73e6",
+       1796134232,
+       "Claude",
+       "Claude: Pulizia · Tolti 120 MB di ruote Python, risultati di prova vecchi e proposte concluse (#160)"
+      ],
+      [
+       "17040e49d750ae3a8a3ec1f34600218ef0dc85fb",
+       1796134226,
+       "Claude",
+       "Claude: STATO · Radio, Redazione e voto della settimana della 9ª giornata (#159)"
+      ],
       [
        "02d0fb90082a9fe9b225d3ed50d64ec7f23629e0",
        1796122792,
@@ -11264,108 +11273,9 @@
        1796118787,
        "Claude",
        "Claude: Versione 6.9.1 in versioni.json e in STATO.md (#155)"
-      ],
-      [
-       "b2831ff50fc42397a4f21d25202667435cc43b02",
-       1796118757,
-       "Claude",
-       "Claude: Lab, anteprima 6.9.1 (selettore delle squadre nella grafica Inverno) e CSS nelle sorgenti (#154)"
-      ],
-      [
-       "80363870f2fdcd3d125295e9ee31a9c54c93f344",
-       1796118751,
-       "Claude",
-       "Claude: sorgenti allineate, la giornata esce 20 minuti dopo il calcolo (#153)"
-      ],
-      [
-       "4fe856d281b846ca457ef18e1a69423e45468f0e",
-       1796118746,
-       "Claude",
-       "Claude: STATO.md, chiusa la 9ª giornata di campionato (#152)"
-      ],
-      [
-       "23a639b90f87a529ca727b39afdafbc137b3fe06",
-       1796107399,
-       "Registro",
-       "Registro: elenco attività aggiornato"
-      ],
-      [
-       "0563f63d46615a30857109aa971efe689cb60ce4",
-       1796080679,
-       "ChatGPT",
-       "ChatGPT: Registro allineato automaticamente al sito e al Laboratorio"
       ]
      ],
-     "totale": 1776
-    },
-    {
-     "nome": "claude/stato-1-dicembre-sera",
-     "punta": "0d93966",
-     "data": 1796130237,
-     "titolo": "Claude: STATO · Radio, Redazione e voto della settimana della 9ª giornata",
-     "autore": "Claude",
-     "padre": "main",
-     "nascita": "02d0fb9",
-     "dataNascita": 1796122792,
-     "avanti": 1,
-     "stato": "attivo",
-     "commit": [
-      [
-       "0d939665e2b008bbe6a232d7063f368aa26812dc",
-       1796130237,
-       "Claude",
-       "Claude: STATO · Radio, Redazione e voto della settimana della 9ª giornata"
-      ]
-     ],
-     "totale": 1
-    },
-    {
-     "nome": "claude/pulizia-registro",
-     "punta": "cb1445a",
-     "data": 1796131065,
-     "titolo": "Claude: Pulizia · Script aggiornato con i 206 rami conclusi ancora presenti (38 sito, 168 registro)",
-     "autore": "Claude",
-     "padre": "main",
-     "nascita": "02d0fb9",
-     "dataNascita": 1796122792,
-     "avanti": 2,
-     "stato": "attivo",
-     "commit": [
-      [
-       "cb1445adf0e5732c4a8c77f933a22cb79e26f4b1",
-       1796131065,
-       "Claude",
-       "Claude: Pulizia · Script aggiornato con i 206 rami conclusi ancora presenti (38 sito, 168 registro)"
-      ],
-      [
-       "1f3974b6dc077358d88c5503f5740d0a8a646ff7",
-       1796130877,
-       "Claude",
-       "Claude: Pulizia · Tolti 120 MB di ruote Python, vecchi risultati di prova, proposte concluse e storico 6.0"
-      ]
-     ],
-     "totale": 2
-    },
-    {
-     "nome": "claude/documenti-ordine",
-     "punta": "6282ecb",
-     "data": 1796131199,
-     "titolo": "Claude: Documenti in ordine · Indice unico, STATO spezzato, README per chi viene da fuori, release automatiche",
-     "autore": "Claude",
-     "padre": "main",
-     "nascita": "02d0fb9",
-     "dataNascita": 1796122792,
-     "avanti": 1,
-     "stato": "attivo",
-     "commit": [
-      [
-       "6282ecbaa27e89efb11d3db93ee17bbbe74d0f04",
-       1796131199,
-       "Claude",
-       "Claude: Documenti in ordine · Indice unico, STATO spezzato, README per chi viene da fuori, release automatiche"
-      ]
-     ],
-     "totale": 1
+     "totale": 1781
     }
    ]
   }
