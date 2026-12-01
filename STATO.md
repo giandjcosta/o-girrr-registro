@@ -1,6 +1,11 @@
 # Stato del progetto O Girrr (ultimi giorni — aggiornato 18 novembre 2026)
 
 
+## 1° dicembre 2026 — ONLINE la 6.9.2 «Pagelle più giuste nel Giornale» (Claude, con il «Vai» di Gianluca, correzione minore)
+- **Sito `gh-pages` `4723289`** (PR #38 `bf20c0a`, `versioni.json` `4723289`): nuova formula del voto della settimana in `scripts/pdf_giornale.py` (Fantapunti sull'atteso ogni 5, esito ±1, avversario ±0,5 o ±1 nei casi speciali, minimo 6 se vinci salvo 1-0). Vale dal Giornale n. 10; i Giornali già usciti non cambiano. Nessuna pagina del sito toccata.
+- **Provato**: formula su casi di prova e confronto sulle 9 giornate già giocate; non ancora usata in un Giornale vero.
+- **Tornare indietro**: `git revert` di `bf20c0a` e `4723289` su `gh-pages`.
+
 ## 1° dicembre 2026 — ONLINE la 6.9.1 «Uscite più rapide e Squadre in ordine» (Claude, con il «Vai» di Gianluca, correzione minore)
 - **Sito `gh-pages` `1e44fbb`** (PR #37 `eb1a45c`, PR #39 `7a391bb`, `versioni.json` `1e44fbb`): le uscite di una giornata compaiono 20 minuti dopo il calcolo (prima 1 ora) e il selettore di «Le squadre» nella grafica Inverno torna a schede ovali (prima cerchi alti 178 px).
 - **Sito `main` `9dff638`** (PR #36): script dei calcoli e Radio con l'attesa di 20 minuti; la Radio parte dopo 25 minuti dal calcolo.
