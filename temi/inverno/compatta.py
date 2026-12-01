@@ -70,6 +70,9 @@ b=pezzi[len(a):]
 TESTA='/* O Girrr · Skin «Inverno». File generato da temi/inverno/compatta.py dal sorgente temi/inverno/sorgente/inverno.css: non modificarlo a mano. */\n'
 (QUI/'inverno-a.css').write_text(TESTA+''.join(a)+'\n',encoding='utf-8')
 (QUI/'inverno-b.css').write_text(TESTA+''.join(b)+'\n',encoding='utf-8')
-(QUI/'inverno.css').write_text('\n'.join(imp)+'\n@import url(inverno-a.css);\n@import url(inverno-b.css);\n'+TESTA,encoding='utf-8')
+# 6.9.3 (Gianluca, 1° dicembre): numero di versione dal contenuto, così il telefono riprende subito le parti nuove
+import hashlib
+va=hashlib.sha256((QUI/'inverno-a.css').read_bytes()).hexdigest()[:8];vb=hashlib.sha256((QUI/'inverno-b.css').read_bytes()).hexdigest()[:8]
+(QUI/'inverno.css').write_text('\n'.join(imp)+'\n@import url(inverno-a.css?v='+va+');\n@import url(inverno-b.css?v='+vb+');\n'+TESTA,encoding='utf-8')
 for f in ('inverno.css','inverno-a.css','inverno-b.css'):
     k=(QUI/f).stat().st_size;print(f,k,'byte');assert k<=60*1024,f+' oltre 60 KB'
