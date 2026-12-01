@@ -60,6 +60,12 @@ Valori massimi; misurati dopo la compressione. Chi li supera lo scrive nella PR 
 - Le immagini si caricano solo nelle pagine che le usano; quelle sotto la prima schermata con `loading="lazy"`.
 - Sul telefono si serve la versione piccola (`image-set` o `@media`), su PC e TV quella grande.
 
+**Peso dei repository (decisione di Gianluca, 1° dicembre 2026).** GitHub consiglia di restare sotto 1 GB per repository (tetto di 100 MB per file) e conta anche la storia in `.git`, che non si riduce togliendo i file.
+- **Soglia di allarme: 850 MB** per repository. Chi se ne accorge (anche `Ramificazioni` o il controllo a mano con `du -sh .git`) lo scrive in cima a `STATO.md` e si ferma con le aggiunte pesanti finché Gianluca decide.
+- Niente file binari pesanti nel repository (video, audio, ruote Python, copie di prova): vanno nelle release di GitHub o si rigenerano. Quello che si vuole tenere in `lab/` pesa al massimo 5 MB per file.
+- Non si riscrive la storia per alleggerire (cambierebbe gli hash citati in `STATO.md`, nelle release e nelle PR). Se un repository si riempie se ne apre un secondo; l'ipotesi di collegare altro a GitHub Pages si valuta solo allora.
+- Il codice nuovo (per esempio il Mantra) va nel repository del sito, che oggi pesa circa 90 MB.
+
 ## 4. Grafica (UI)
 - **Colori, caratteri, spazi e angoli sono variabili.** Un file comune `assets/base.css` con le variabili di Lega e Stadio (`--girrr-rosso`, `--girrr-azzurro`, `--girrr-oro`, `--girrr-testo`, `--girrr-fondo`…), caricato da tutte le pagine. Le pagine nuove usano solo quelle; le vecchie si convertono quando si toccano.
 - **Colori fissi** (`AGENTS.md`): Campionato rosso, Champions Cup azzurra; nella Lega rosso e azzurro, nello Stadio tutto oro. Le skin cambiano atmosfera, non il significato dei colori.
