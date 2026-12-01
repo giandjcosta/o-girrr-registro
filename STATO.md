@@ -48,6 +48,16 @@ Aggiornato il 1° dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce
 - **Giornale n. 9** (`gh-pages` `6d69974`): `testi.json`, PDF di 4 pagine, archivio, `tabellone-lega-09.png` e `tabellone-coppa-05.png`. Tema classico (le edizioni Winter partono dal n. 10). Controllo finale: 0 errori.
 - Resta: Radio della 9 (serve il post vero della Curva della settimana da Gianluca), Moviola (solo con link), controllo dei post della Curva in scaletta e del sito vero.
 
+## 1° dicembre 2026 — ONLINE la 6.9.4 «La squadra a un tocco dalla classifica» (Claude, con il «Vai» di Gianluca)
+- **Sito `gh-pages` `131700a`** (`rilascio/r694/applica.py`):
+  - Classifica: il nome apre «Le squadre» su quella squadra, senza icone;
+  - Risultati: nomi solo da leggere;
+  - Le squadre: schede ovali compatte della skin Inverno, ripristinate.
+- **Cosa era successo:** le schede della 6.9.1 erano state cambiate solo sul sito e si erano perse rigenerando il CSS con la 6.9.3. Ora stanno in `temi/inverno/sorgente/inverno.css`.
+- **Regola:** ogni ritocco alla skin si fa nella sorgente e si rigenera con `compatta.py`, mai solo nei file compatti del sito.
+- **Prove sul sito vero:** 1450 e 390 px, Lega e Stadio, nessun errore.
+- **Per tornare indietro:** `git revert 131700a` su `gh-pages`.
+
 ## 1° dicembre 2026 — ONLINE la 6.9.3 «Il calendario in ordine» (Claude, con il «Vai» di Gianluca)
 - **Sito `gh-pages` `88b07b7` e `344412b`:**
   - skin Inverno: calendario «Tutto il Girrr» con titoli centrati e loghi alla stessa altezza; la tua partita allineata nei Risultati, in Campionato e in Champions Cup (sorgente `temi/inverno/sorgente/inverno.css`, `compatta.py`);
