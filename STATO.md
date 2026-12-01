@@ -1,6 +1,12 @@
 # Stato del progetto O Girrr (ultimi giorni — aggiornato 18 novembre 2026)
 
 
+## 1° dicembre 2026 — Chiusa la 9ª giornata di campionato e il 5º turno di Champions Cup (Claude)
+- **Importazione** (`gh-pages` `6fa98db`): Serie A 13, letta da Leghe (campionato round 9, Champions Cup round 5, gironi A e B); totali tornati per tutte le squadre. Ora «calcolata» scritta come quella dell'importazione (07:34 UTC), perché su Leghe non si legge l'ora vera: l'uscita slitta di conseguenza.
+- **Calcoli dopo la giornata** lanciato a mano sul `main` del sito (run 46599595549, verde): la 9 è in `calcoli/giornate.json`. **Aggiorna statistiche e voti** lanciato a mano (run 46600189765, verde): `votiTs` della 13 scritto.
+- **Giornale n. 9** (`gh-pages` `6d69974`): `testi.json`, PDF di 4 pagine, archivio, `tabellone-lega-09.png` e `tabellone-coppa-05.png`. Tema classico (le edizioni Winter partono dal n. 10). Controllo finale: 0 errori.
+- Resta: Radio della 9 (serve il post vero della Curva della settimana da Gianluca), Moviola (solo con link), controllo dei post della Curva in scaletta e del sito vero.
+
 ## 30 novembre 2026 — ONLINE la 6.9 «Il Girrr allo stesso passo» (Claude, con il «Vai» di Gianluca)
 - **Sito `gh-pages` `b1e1a16`**: `rilascio/r69/applica.py` (60 file, poi 0) e `ritocchi.py` (31, poi 0). Dentro:
   - movimento unico e `assets/base.css`;
