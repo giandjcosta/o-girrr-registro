@@ -1,6 +1,14 @@
 # Stato del progetto O Girrr (ultimi giorni — aggiornato 18 novembre 2026)
 
 
+## 1° dicembre 2026 — ONLINE la 6.9.1 «Uscite più rapide e Squadre in ordine» (Claude, con il «Vai» di Gianluca, correzione minore)
+- **Sito `gh-pages` `1e44fbb`** (PR #37 `eb1a45c`, PR #39 `7a391bb`, `versioni.json` `1e44fbb`): le uscite di una giornata compaiono 20 minuti dopo il calcolo (prima 1 ora) e il selettore di «Le squadre» nella grafica Inverno torna a schede ovali (prima cerchi alti 178 px).
+- **Sito `main` `9dff638`** (PR #36): script dei calcoli e Radio con l'attesa di 20 minuti; la Radio parte dopo 25 minuti dal calcolo.
+- **Registro**: PR #152, #153, #154 unite; anteprima in `lab/novita-6-9-1.html`.
+- **Provato** con Chromium su 16 schermi (prima 32 pagine su 32 con la fila troppo alta, dopo 0 problemi) e sul sito vero (Home, Versioni, Le squadre in Lega e Stadio, console pulita). Safari e Firefox da telefono vero non provati.
+- **Resta fuori**: la funzione di Supabase `push-invia` usa ancora 1 ora (serve un «vai» a parte); PR #38 (voto della settimana) in attesa.
+- **Tornare indietro**: `git revert` di `1e44fbb`, `7a391bb`, `eb1a45c` su `gh-pages` e di `9dff638` su `main`.
+
 ## 1° dicembre 2026 — Chiusa la 9ª giornata di campionato e il 5º turno di Champions Cup (Claude)
 - **Importazione** (`gh-pages` `6fa98db`): Serie A 13, letta da Leghe (campionato round 9, Champions Cup round 5, gironi A e B); totali tornati per tutte le squadre. Ora «calcolata» scritta come quella dell'importazione (07:34 UTC), perché su Leghe non si legge l'ora vera: l'uscita slitta di conseguenza.
 - **Calcoli dopo la giornata** lanciato a mano sul `main` del sito (run 46599595549, verde): la 9 è in `calcoli/giornate.json`. **Aggiorna statistiche e voti** lanciato a mano (run 46600189765, verde): `votiTs` della 13 scritto.
