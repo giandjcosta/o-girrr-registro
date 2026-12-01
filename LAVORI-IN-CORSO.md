@@ -1,7 +1,7 @@
 # Lavori in corso · O Girrr
 
 ## 1° dicembre 2026 — Workflow più affidabili (VSCode)
-- **Passo 2 · Workflow più affidabili** · VSCode · `In corso` · ramo `vscode/workflow-affidabili` · seguito il prompt «Workflow più affidabili», senza rifare il guardiano delle sorgenti già fatto da Claude; Codex farà la prova delle foto. Prossimo passo: verificare i workflow esistenti, individuare i controlli da rendere affidabili e mantenere le modifiche nel ramo richiesto.
+- **Passo 2 · Workflow più affidabili** · VSCode · `PR in bozza #167` · ramo `vscode/workflow-affidabili` · il prompt è stato seguito senza rifare il guardiano delle sorgenti già fatto da Claude e senza fare la prova delle foto assegnata a Codex. Prossimo passo: revisione di un altro assistente, poi decisione di Gianluca sul sito.
 
 ## 18 novembre 2026 — ChatGPT: rifiniture della 6.5, consegna a Claude
 - **Nessuna 6.5.1** · ChatGPT · `Aspetta Claude e Gianluca` · ramo `chatgpt/65-entrata` derivato da `claude/65-uscita`. La PR #23 del sito è ancora aperta; online 6.2.4. Non pubblicare o modificare PR #23.
@@ -22,7 +22,7 @@ Ultimo aggiornamento: 16 novembre 2026, Claude.
 
 ## 1° dicembre 2026 — Si lavora per la 7.0 (Gianluca)
 «Da ora in poi lavoriamo per la 7.0»; nel frattempo solo bug e cose minori segnalate da Gianluca (6.9.x).
-- **Passo 2 · Workflow più affidabili · VS Code · In corso · ramo `vscode/workflow-affidabili`**.
+- **Passo 2 · Workflow più affidabili · VS Code · PR in bozza #167 · ramo `vscode/workflow-affidabili`**.
 
 - **Lega e Stadio con un solo codice** · Claude · `Da fare` (Gianluca: «da fare, assolutamente»).
   - **Misura del 1° dicembre** sulle sorgenti ufficiali: le due copie sono uguali per l'87-100 %. Righe diverse per pagina: campo 28, curva 76, albo 91, tabellone 147, app 157, index 165, giornale 91 su 329. La differenza è quasi tutta stile e percorsi (`../../`).
