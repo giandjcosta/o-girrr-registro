@@ -1,14 +1,14 @@
 {
- "aggiornato": "2026-12-01T06:43:19Z",
+ "aggiornato": "2026-12-01T18:42:28Z",
  "attivita": [
   {
    "nome": "Controllo infortuni di tutta la Serie A",
    "quando": "Ogni 3 giorni alle 11:17 (giorni 1, 4, 7… del mese)",
    "stato": "attiva",
-   "prossimo": "2026-12-01T10:17:00Z",
+   "prossimo": "2026-12-04T10:17:00Z",
    "nota": "Fonte principale Sky Sport (45%), poi Fantacalcio.it e i giornali.",
    "ultimo": {
-    "quando": "2026-11-28T10:17:26Z",
+    "quando": "2026-12-01T10:17:28Z",
     "esito": "riuscito"
    }
   },
@@ -105,17 +105,20 @@
    "nome": "Conferma mensile “tutto regolare”",
    "quando": "Il primo di ogni mese alle 09:03",
    "stato": "attiva",
-   "prossimo": "2026-12-01T08:03:00Z",
+   "prossimo": "2027-01-01T08:03:00Z",
    "ultimo": {
-    "quando": "2026-11-01T08:03:34Z",
+    "quando": "2026-12-01T08:03:26Z",
     "esito": "riuscito"
    }
   },
   {
    "nome": "Fase finale Champions Cup: regole e date",
    "quando": "Una volta: 1 dicembre alle 09:00",
-   "stato": "attiva",
-   "prossimo": "2026-12-01T08:00:00Z"
+   "stato": "conclusa",
+   "ultimo": {
+    "quando": "2026-12-01T08:10:03Z",
+    "esito": "riuscito"
+   }
   },
   {
    "nome": "Export rose dopo l’asta di riparazione",
@@ -217,6 +220,15 @@
    "stato": "conclusa",
    "ultimo": {
     "quando": "2026-11-30T22:41:36Z",
+    "esito": "riuscito"
+   }
+  },
+  {
+   "nome": "Promemoria: controllo CI PR 154 del Registro",
+   "quando": "Una volta: 1 dicembre alle 10:55",
+   "stato": "conclusa",
+   "ultimo": {
+    "quando": "2026-12-01T09:56:02Z",
     "esito": "riuscito"
    }
   }
