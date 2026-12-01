@@ -37,6 +37,7 @@ Valgono per tutti (Gianluca, Claude, ChatGPT, Grok e altri) a ogni rilascio sul 
 
 - Prova: `python3 rilascio/versioni/aggiungi.py --tipo … --titolo … --messaggio … --voce … --prova`.
 - Poi la versione va in `rilascio/versioni/versioni.json` e in `versioni.json` alla radice di `gh-pages`; la pagina Versioni e l’avviso in Home si aggiornano da soli. Controllare la pagina Versioni nelle due grafiche.
+- **Release su GitHub (ogni rilascio, dal 1° dicembre 2026):** subito dopo aver pubblicato `versioni.json` su `gh-pages`, `bash rilascio/versioni/lancia-release.sh X.Y.Z` crea il tag e la release del sito con lo stesso testo della pagina Versioni (le versioni uscite prima della 6.8 non hanno la release e non servono). Il controllo ogni 3 ore del workflow resta come rete di sicurezza, ma i cron di GitHub possono saltare: non contarci.
 - Annotare in `STATO.md` del registro versione, hash dei commit e come tornare indietro (`git revert`).
 
 ## Esempio (stile corretto)
