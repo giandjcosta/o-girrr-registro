@@ -85,7 +85,6 @@ Chi aggiunge una prova aggiunge la sua riga. Prima stesura generata dai commenti
 | `prova_rilascio_cronache55.py` | Collegamenti reali del pacchetto, eseguiti solo su copie senza publisher/audio. |  | Da verificare |
 | `prova_schermi_56.js` | Prova della 5.6 su 16 schermi (Claude, 9 novembre 2026). Uso: servire una copia di gh-pages con rilascio56.py applicato su http://localhost:8771/o-fant-a-girrr/ | 5.6 | In uso |
 | `prova_schermi_conferenze.js` | Novità delle conferenze su 16 schermi (Claude, 10 novembre 2026): Conferenza (con l'avversario), Promesse, Testa a testa, Curva con ?scrivi=. |  | In uso |
-| `v70/foto/prova_foto.js` | Confronta pixel per pixel le pagine di Lega e Stadio, normali e con skin Inverno, su quattro schermi; produce rapporto e immagini. | 7.0 | Da verificare |
 | `prova_settimana_ospite.js` | Carriera (Claude, 13 novembre 2026): con la squadra «La mia settimana» prima di «Regole» (ultima voce); da ospite «La settimana delle squadre» con le 10 squadre |  | Da verificare |
 | `prova_sincronizzazione.py` | Controlla versione unica, archivio completo e protezione della copia pubblicata. |  | Da verificare |
 | `prova_spogliatoio_lazy.js` | Test isolati del wrapper lazy (nessuna dipendenza npm). |  | Da verificare |
@@ -128,6 +127,7 @@ Chi aggiunge una prova aggiunge la sua riga. Prima stesura generata dai commenti
 | `v66/prova_schermi_66.js` | Prova della 6.6 su 16 schermi (Claude, 24 novembre 2026), sul Lab: Spogliatoio › Mercato Scambi con le richieste, | 6.6 | In uso |
 | `v69/prova_standard.js` | Tutte le pagine di Lega e Stadio a 320, 390 e 1280 px, senza server: nessuno scorrimento laterale, nessun errore JavaScript, durate solo coi valori unici, file che non scorrono in verticale, variabili del movimento giuste. Anche nelle PR (`standard-qa.yml`). | 6.9 | In uso |
 | `v69/prova_pesi.py` | Pesi dei file nuovi o cambiati secondo STANDARD.md § 3 (`--tutto CARTELLA` elenca come avviso i file vecchi sopra i limiti). Anche nelle PR (`standard-qa.yml`). | 6.9 | In uso |
+| `v70/guardiano.py` | Guardiano delle sorgenti: ogni file di `ufficiale/src/sito/` e di `temi/` uguale a `gh-pages`; i CSS compatti delle skin uguali a quelli che rigenera `compatta.py` (rilanciato su una copia). Avviso per il codice online senza sorgente. Nelle PR e ogni giorno (`guardiano-sorgenti.yml`). Ultima volta verde: 1° dicembre 2026. | 7.0 | In uso |
+| `v70/foto/prova_foto.js` | Confronta pixel per pixel 13 pagine di Lega e Stadio, grafica normale e Inverno, su quattro schermi; produce rapporto e immagini. | 7.0 | Da verificare |
 
-Totale: 120 prove (16 in uso, 104 da verificare). Gli altri file di `prove/` sono dati di prova, risultati e registri.
-
+Totale: 123 prove (19 in uso, 104 da verificare). Gli altri file di `prove/` sono dati di prova, risultati e registri.
