@@ -1,0 +1,63 @@
+# 2 dicembre 2026 · Codex · Chromium confronta Lab base e candidato; foto e rapporto restano negli artefatti.
+name: Codex - Foto nelle PR
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'lab/integrata-62/**'
+      - 'temi/**'
+      - 'rilascio/**'
+      - 'ufficiale/src/sito/**'
+      - 'prove/v70/foto/**'
+      - '.github/workflows/foto-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: foto-qa-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  confronto:
+    name: Foto prima e dopo
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Scarica il ramo della PR
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+
+      - name: Prepara Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Chromium · Playwright fissato
+        run: |
+          npm install --no-save playwright@1.62.0
+          npx playwright install --with-deps chromium
+
+      - name: Crea la base del main della PR
+        run: git worktree add --detach "$RUNNER_TEMP/prima" origin/main
+
+      - name: Confronta le foto
+        run: >-
+          node prove/v70/foto/prova_foto.js
+          --prima "$RUNNER_TEMP/prima/lab/integrata-62"
+          --dopo "$GITHUB_WORKSPACE/lab/integrata-62"
+          --output "$RUNNER_TEMP/foto-qa"
+
+      - name: Carica rapporto e immagini
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: foto-qa-${{ github.run_number }}
+          path: ${{ runner.temp }}/foto-qa/
+          if-no-files-found: warn
+          retention-days: 14
+
