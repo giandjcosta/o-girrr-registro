@@ -24,8 +24,18 @@ SENZA_SORGENTE = ('riepiloghi/', 'prova/', 'lab/', 'scripts/', 'calcoli/', 'sql/
 CODICE = ('.html', '.js', '.css')
 
 
+TESTO = ('.html', '.js', '.css', '.json', '.md', '.py', '.svg', '.txt', '.webmanifest', '.patch')
+
+
+def leggi(p):
+    """Contenuto del file; nei file di testo i ritorni a capo di Windows (CRLF) contano come quelli di Linux (LF).
+    7.0 (Claude, 2 dicembre; revisione di VS Code della PR #166): su Windows Git può scaricare i file con CRLF."""
+    b = p.read_bytes()
+    return b.replace(b'\r\n', b'\n') if p.suffix.lower() in TESTO else b
+
+
 def uguali(a, b):
-    return a.read_bytes() == b.read_bytes()
+    return leggi(a) == leggi(b)
 
 
 def file_di(cartella):
@@ -71,6 +81,9 @@ def controlla(reg, sito):
         with tempfile.TemporaryDirectory() as tmp:
             copia = pathlib.Path(tmp) / skin.name
             shutil.copytree(skin, copia)
+            for f in file_di(copia):  # la copia con i ritorni a capo di Linux, come sul sito
+                if f.suffix.lower() in TESTO:
+                    f.write_bytes(leggi(f))
             r = subprocess.run([sys.executable, str(copia / 'compatta.py')], capture_output=True, text=True)
             if r.returncode:
                 errori.append(f'temi/{skin.name}/compatta.py · Non parte: {(r.stderr or r.stdout).strip().splitlines()[-1:]}')
