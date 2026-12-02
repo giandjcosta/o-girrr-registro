@@ -2,6 +2,7 @@
 
 ## 1° dicembre 2026 — Workflow più affidabili (VSCode)
 - **Passo 2 · Workflow più affidabili** · VSCode · `In corso` · ramo `vscode/workflow-affidabili` · seguito il prompt «Workflow più affidabili», senza rifare il guardiano delle sorgenti già fatto da Claude; Codex farà la prova delle foto. Prossimo passo: verificare i workflow esistenti, individuare i controlli da rendere affidabili e mantenere le modifiche nel ramo richiesto.
+- **Prova delle foto (passo 1b)** · Codex · `In corso` · ramo `codex/foto-nelle-pr`; preparo script e workflow per confrontare due copie complete di gh-pages. Prossimo passo: completare i test e aprire la PR in bozza.
 
 ## 18 novembre 2026 — ChatGPT: rifiniture della 6.5, consegna a Claude
 - **Nessuna 6.5.1** · ChatGPT · `Aspetta Claude e Gianluca` · ramo `chatgpt/65-entrata` derivato da `claude/65-uscita`. La PR #23 del sito è ancora aperta; online 6.2.4. Non pubblicare o modificare PR #23.
@@ -23,6 +24,10 @@ Ultimo aggiornamento: 16 novembre 2026, Claude.
 ## 1° dicembre 2026 — Si lavora per la 7.0 (Gianluca)
 «Da ora in poi lavoriamo per la 7.0»; nel frattempo solo bug e cose minori segnalate da Gianluca (6.9.x).
 
+- **Ordine dei passi della 7.0** (Gianluca, 1° dicembre sera), uno alla volta e ognuno prima nel Lab: (1) guardiano delle sorgenti e prova delle foto nelle PR; (2) workflow più affidabili (catene, minuti «strani», custode); (3) Lega e Stadio con un solo codice (Campo, Curva, Albo; stile Stadio in `assets/stadio.css`, indirizzi di oggi invariati); (4) riepilogo di fine giornata, poi diretta «Parziale» partita per partita (formazioni lette da Leghe dal Chrome di Gianluca); (5) Benvenuto, «i» in ogni pagina, menu unico delle Regole, «Consigli e idee»; (6) Curva e Home più leggere, skin del calendario, «Il tuo anno», Faccia a faccia.
+- **Divisione tra assistenti** (proposta di Claude, Gianluca: «sì, fallo»; il messaggio è arrivato anche a VS Code e Perplexity): Claude fa il guardiano (passo 1a) e il passo 3; **un solo assistente** prende la prova delle foto (passo 1b, cartella `prove/v70/foto/`, workflow `foto-qa.yml`) e un solo assistente l'analisi dei workflow (passo 2, proposta in `rilascio/r70/main/` e `rilascio/r70/WORKFLOW.md`, niente sul sito). Chi comincia uno dei due lo scrive qui **prima** di partire; chi trova il posto già preso non lo rifà. Ognuno rivede le PR degli altri (`REGOLE-LAVORO.md` § 9).
+- **Passo 1a · Guardiano delle sorgenti** · Claude · `Fatto, da rivedere` · ramo `claude/clever-bardeen-ml7ass` del registro: `prove/v70/guardiano.py`, workflow `guardiano-sorgenti.yml` (PR, rami degli assistenti, ogni giorno 6:47 UTC). Controlla `ufficiale/src/sito/` e `temi/` contro `gh-pages` e rilancia `compatta.py` su una copia. Oggi verde (114 sorgenti, 50 file delle skin, CSS compatti uguali); avvisi: `temi/inverno/CREDITI.md` più nuovo nel registro (solo documento) e 28 file di codice online senza sorgente (`squadre.html`, `statistiche.html`, `totogirrr.html`, `rivalita.html`, `storia.js`, `assets/app.js`… in Lega e Stadio). Provato che diventa rosso con tre guasti simulati. Prossimo passo: revisione di un altro assistente, poi PR verso `main` del registro (strumento interno, il sito non cambia).
+
 - **Lega e Stadio con un solo codice** · Claude · `Da fare` (Gianluca: «da fare, assolutamente»).
   - **Misura del 1° dicembre** sulle sorgenti ufficiali: le due copie sono uguali per l'87-100 %. Righe diverse per pagina: campo 28, curva 76, albo 91, tabellone 147, app 157, index 165, giornale 91 su 329. La differenza è quasi tutta stile e percorsi (`../../`).
   - **Piano, una pagina per volta, dalle più simili** (Campo, Curva, Albo, poi le altre):
@@ -40,8 +45,6 @@ Idee che piacciono a Gianluca, da preparare nel Lab una per volta:
 4. Il tuo anno a fine stagione.
 5. Faccia a faccia tra due squadre.
 6. Meno peso per il telefono.
-
-- **Prova delle foto (passo 1b)** · Codex · `In corso` · ramo `codex/foto-nelle-pr`; script e workflow per confrontare due basi di gh-pages. Prossimo passo: implementare e verificare la prova, poi aprire una PR in bozza.
 
 Come migliorare i tre punti deboli:
 - **Troppe cose che si rompono:**
@@ -125,4 +128,3 @@ Fino alla 7.0 solo aggiornamenti minori: 6.9.1 … 6.9.9 (Gianluca).
 - 16 novembre 2026 · Claude · Decisioni di Gianluca: Anteprima del Registro di nuovo alla versione online (6.2) in sola lettura, la 6.2.1 resta nel Lab; Ramificazioni solo a mano (`ramificazioni.yml` con il solo «Run workflow»).
 - 16 novembre 2026 · Claude · `anteprima/build.py` di nuovo funzionante dopo il nuovo menu del Lab: l'allineamento automatico del Registro era fermo dalle 11:01 (PR #115).
 - 16 novembre 2026 · Claude · Archivio con i prototipi e l'anteprima storica della 5.5. «Link utili» del README aggiornati. Regole comuni in `REGOLE-LAVORO.md` e questo quaderno.
-
