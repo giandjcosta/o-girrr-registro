@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-02T06:42:44Z",
+ "aggiornato": "2026-12-02T18:43:26Z",
  "attivita": [
   {
    "nome": "Controllo infortuni di tutta la Serie A",
@@ -253,8 +253,20 @@
   {
    "nome": "Promemoria: ricontrollo PR #166 del Registro (guardiano delle sorgenti), terzo controllo",
    "quando": "Una volta: 2 dicembre alle 08:33",
-   "stato": "attiva",
-   "prossimo": "2026-12-02T07:33:00Z"
+   "stato": "conclusa",
+   "ultimo": {
+    "quando": "2026-12-02T07:33:33Z",
+    "esito": "riuscito"
+   }
+  },
+  {
+   "nome": "Promemoria: ricontrollo PR #166 del Registro (guardiano delle sorgenti), quarto controllo",
+   "quando": "Una volta: 2 dicembre alle 12:34",
+   "stato": "conclusa",
+   "ultimo": {
+    "quando": "2026-12-02T11:34:14Z",
+    "esito": "riuscito"
+   }
   }
  ]
 }
