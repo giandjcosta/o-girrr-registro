@@ -7,8 +7,9 @@
    la tua squadra, Giornale, ultima giornata, «Tutto il Girrr», Curva, il resto come prima. La modifica è nel sorgente
    temi/inverno/sorgente/inverno.css; qui si copiano i tre CSS compatti rigenerati da temi/inverno/compatta.py (il numero di
    versione negli import cambia da solo con il contenuto).
-3. Stesso ordine nella skin Notte Tropicale (Gianluca, 2 dicembre: «giusto per avere uno standard», anche se non si usa più);
-   la skin non ha un sorgente a parte: il file è temi/notte-tropicale/notte-tropicale.css, copiato così com'è.
+3. Stesso ordine nella skin Notte Tropicale (Gianluca, 2 dicembre: «giusto per avere uno standard», anche se non si usa più).
+   Da qui anche la Notte Tropicale ha il sorgente (temi/notte-tropicale/sorgente/notte-tropicale.css) e compatta.py, come
+   l'Inverno: sul sito vanno notte-tropicale.css (solo gli import) e notte-tropicale-a.css e -b.css, sotto i 60 KB ciascuno.
 Su una copia di gh-pages, su lab/integrata-62 o su ufficiale/src/sito. Rieseguibile: la seconda volta «File cambiati: 0».
 Uso: python3 rilascio/r695/applica.py CARTELLA
 Tornare indietro: git revert del commit su gh-pages.
@@ -60,11 +61,13 @@ def main(argv):
             nuovo = (R / 'temi/inverno' / f).read_bytes()
             if not (dest / f).exists() or (dest / f).read_bytes() != nuovo:
                 (dest / f).write_bytes(nuovo); c += 1
-    nt = s / 'temi/notte-tropicale/notte-tropicale.css'
-    if nt.exists():
-        nuovo = (R / 'temi/notte-tropicale/notte-tropicale.css').read_bytes()
-        if nt.read_bytes() != nuovo:
-            nt.write_bytes(nuovo); c += 1
+    subprocess.run([sys.executable, str(R / 'temi/notte-tropicale/compatta.py')], check=True, capture_output=True)
+    dnt = s / 'temi/notte-tropicale'
+    if dnt.is_dir():
+        for f in ('notte-tropicale.css', 'notte-tropicale-a.css', 'notte-tropicale-b.css'):
+            nuovo = (R / 'temi/notte-tropicale' / f).read_bytes()
+            if not (dnt / f).exists() or (dnt / f).read_bytes() != nuovo:
+                (dnt / f).write_bytes(nuovo); c += 1
     print('File cambiati:', c)
 
 
