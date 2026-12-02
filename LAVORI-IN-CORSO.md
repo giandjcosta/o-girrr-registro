@@ -41,6 +41,8 @@ Idee che piacciono a Gianluca, da preparare nel Lab una per volta:
 5. Faccia a faccia tra due squadre.
 6. Meno peso per il telefono.
 
+- **Prova delle foto (passo 1b)** · Codex · `In corso` · ramo `codex/foto-nelle-pr`; script e workflow per confrontare due basi di gh-pages. Prossimo passo: implementare e verificare la prova, poi aprire una PR in bozza.
+
 Come migliorare i tre punti deboli:
 - **Troppe cose che si rompono:**
   - (a) «Guardiano delle sorgenti»: un controllo segnala se un file di `gh-pages` è diverso dalla sua sorgente nel registro, o se i file compatti della skin non sono quelli che rigenera `compatta.py` (avrebbe trovato la perdita delle schede ovali);
@@ -123,3 +125,4 @@ Fino alla 7.0 solo aggiornamenti minori: 6.9.1 … 6.9.9 (Gianluca).
 - 16 novembre 2026 · Claude · Decisioni di Gianluca: Anteprima del Registro di nuovo alla versione online (6.2) in sola lettura, la 6.2.1 resta nel Lab; Ramificazioni solo a mano (`ramificazioni.yml` con il solo «Run workflow»).
 - 16 novembre 2026 · Claude · `anteprima/build.py` di nuovo funzionante dopo il nuovo menu del Lab: l'allineamento automatico del Registro era fermo dalle 11:01 (PR #115).
 - 16 novembre 2026 · Claude · Archivio con i prototipi e l'anteprima storica della 5.5. «Link utili» del README aggiornati. Regole comuni in `REGOLE-LAVORO.md` e questo quaderno.
+
