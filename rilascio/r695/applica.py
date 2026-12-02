@@ -3,10 +3,12 @@
 
 1. «La tua lega, oggi»: prima il titolo, poi le notifiche (segnalazione di Gianluca del 1° dicembre; dalla 5.5 la barra delle
    notifiche stava sopra il titolo). Un file solo, girrr/v55/ui.js, usato da Lega e Stadio; ?v=695 nelle 14 pagine che lo caricano.
-2. Skin Inverno, ordine della Home (Gianluca, 2 dicembre): titolo, avviso della versione, «La tua lega, oggi», Leghe Fantacalcio,
+2. Skin Inverno, ordine della Home (Gianluca, 2 dicembre): titolo, avviso della versione, Leghe Fantacalcio, «La tua lega, oggi»,
    la tua squadra, Giornale, ultima giornata, «Tutto il Girrr», Curva, il resto come prima. La modifica è nel sorgente
    temi/inverno/sorgente/inverno.css; qui si copiano i tre CSS compatti rigenerati da temi/inverno/compatta.py (il numero di
    versione negli import cambia da solo con il contenuto).
+3. Stesso ordine nella skin Notte Tropicale (Gianluca, 2 dicembre: «giusto per avere uno standard», anche se non si usa più);
+   la skin non ha un sorgente a parte: il file è temi/notte-tropicale/notte-tropicale.css, copiato così com'è.
 Su una copia di gh-pages, su lab/integrata-62 o su ufficiale/src/sito. Rieseguibile: la seconda volta «File cambiati: 0».
 Uso: python3 rilascio/r695/applica.py CARTELLA
 Tornare indietro: git revert del commit su gh-pages.
@@ -58,6 +60,11 @@ def main(argv):
             nuovo = (R / 'temi/inverno' / f).read_bytes()
             if not (dest / f).exists() or (dest / f).read_bytes() != nuovo:
                 (dest / f).write_bytes(nuovo); c += 1
+    nt = s / 'temi/notte-tropicale/notte-tropicale.css'
+    if nt.exists():
+        nuovo = (R / 'temi/notte-tropicale/notte-tropicale.css').read_bytes()
+        if nt.read_bytes() != nuovo:
+            nt.write_bytes(nuovo); c += 1
     print('File cambiati:', c)
 
 

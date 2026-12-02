@@ -310,11 +310,11 @@
 :root[data-event-theme="inverno"] body[data-v53="home"] .wrap{display:flex;flex-direction:column}
 :root[data-event-theme="inverno"] body[data-v53="home"] .wrap>*{order:20}
 :root[data-event-theme="inverno"] body[data-v53="home"] .wrap>header.hero{order:0}
-/* 6.9.5 (Gianluca, 2 dicembre): «La tua lega, oggi» subito sotto l'avviso della versione, poi Leghe Fantacalcio, la tua squadra
+/* 6.9.5 (Gianluca, 2 dicembre): Leghe Fantacalcio subito sotto l'avviso della versione, poi «La tua lega, oggi», la tua squadra
    e il Giornale; dopo, ultima giornata, «Tutto il Girrr» e Curva. Prima «La tua lega, oggi» e il Giornale stavano in fondo. */
 :root[data-event-theme="inverno"] body[data-v53="home"] .wrap>.vv-avviso{order:1}             /* regola fissa: l'avviso della versione in cima, subito sotto il titolo */
-:root[data-event-theme="inverno"] body[data-v53="home"] .wrap>.v53-home{order:2}
-:root[data-event-theme="inverno"] body[data-v53="home"] .wrap>.lg-leghe{order:3}        /* Leghe Fantacalcio in alto (Gianluca, 17 novembre; terzo dal 2 dicembre) */
+:root[data-event-theme="inverno"] body[data-v53="home"] .wrap>.lg-leghe{order:2}        /* Leghe Fantacalcio in alto (Gianluca, 17 novembre): sopra «La tua lega, oggi» (2 dicembre) */
+:root[data-event-theme="inverno"] body[data-v53="home"] .wrap>.v53-home{order:3}
 :root[data-event-theme="inverno"] body[data-v53="home"] .wrap>.nt-cruscotto{order:4}
 :root[data-event-theme="inverno"] body[data-v53="home"] .wrap>#big{order:5}             /* Giornale */
 :root[data-event-theme="inverno"] body[data-v53="home"] .wrap>#strip{order:6}

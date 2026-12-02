@@ -293,15 +293,17 @@
 :root[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap{display:flex;flex-direction:column}
 :root[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap>*{order:20}
 :root[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap>header.hero{order:0}
-:root[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap>.lg-leghe{order:2}        /* Leghe Fantacalcio in alto (Gianluca, 17 novembre) */
-:root[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap>.nt-cruscotto{order:3}
-:root[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap>#strip{order:4}
-:root[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap>#agg{order:5}
-:root[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap>.cards{order:6}
-:root[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap>#cvw{order:7}             /* la Curva sotto le sei schede di «Tutto il Girrr» */
+/* 6.9.5 (Gianluca, 2 dicembre): stesso ordine della skin Inverno, per avere uno standard anche se la skin non si usa più:
+   Leghe Fantacalcio subito sotto l'avviso della versione, poi «La tua lega, oggi», la tua squadra e il Giornale. */
 :root[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap>.vv-avviso{order:1}             /* regola fissa: l'avviso della versione in cima, subito sotto il titolo */
-:root[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap>.v53-home{order:9}
-:root[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap>#big{order:10}
+:root[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap>.lg-leghe{order:2}        /* Leghe Fantacalcio in alto (Gianluca, 17 novembre): sopra «La tua lega, oggi» (2 dicembre) */
+:root[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap>.v53-home{order:3}
+:root[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap>.nt-cruscotto{order:4}
+:root[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap>#big{order:5}             /* Giornale */
+:root[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap>#strip{order:6}
+:root[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap>#agg{order:7}
+:root[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap>.cards{order:9}
+:root[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap>#cvw{order:10}            /* la Curva sotto le sei schede di «Tutto il Girrr» */
 :root[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap>.mini{order:11}           /* Notifiche e Statistiche sotto */
 :root[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap>.vv-riga{order:12}
 :root[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap>.sp{order:13}
@@ -675,8 +677,8 @@
    Il titolo è FUORI dal contenitore orizzontalmente scorrevole; Curva, Notifiche,
    Statistiche e sponsor vengono riposizionati da homeEvento() senza duplicare dati. */
 /* La Home usa order:1..14 sul contenitore flex: rispettare l'ordine VISIVO. */
-:root.nt-rail-integrata[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap > .nt-tutto-titolo{order:6!important}
-:root.nt-rail-integrata[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap > .cards{order:7!important}
+:root.nt-rail-integrata[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap > .nt-tutto-titolo{order:8!important}
+:root.nt-rail-integrata[data-event-theme="notte-tropicale"] body[data-v53="home"] .wrap > .cards{order:9!important}
 :root.nt-rail-integrata[data-event-theme="notte-tropicale"] body[data-v53="home"] .nt-tutto-titolo{
   position:relative;display:block;margin:18px 0 10px;padding:0 0 0 1.25em;
   font:italic 900 clamp(21px,5.2vw,29px)/1.15 'Barlow Condensed',Inter,sans-serif;
