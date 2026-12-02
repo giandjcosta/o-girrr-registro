@@ -14,6 +14,10 @@ Aggiornato il 1° dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce
 
 ## Voci recenti
 
+## 2 dicembre 2026 — Lavori in corso (VSCode)
+- **PR #167 · Workflow più affidabili:** ramo `vscode/workflow-affidabili`, conflitto con `main` risolto con merge e PR lasciata in bozza fino alla revisione di Grok.
+- **Consigli e idee:** prototipo nel Lab in `lab/v70/consigli/`; funzione SQL proposta in `sql/consigli-70.sql`, senza applicazione al database.
+
 ## 1° dicembre 2026 (pomeriggio) — Riordino unito e soglia di peso (Claude, con l'«Unisci» di Gianluca)
 - Unite nel registro le PR #159 (STATO), #160 (pulizia, circa 120 MB di file tolti), #161 (INDICE, README, STATO spezzato, release automatiche) e #162 (soglia di allarme a **850 MB** per repository in `STANDARD.md` § 3). Sul sito unita la PR #40 (`AGENTS.md` ridotto) e allineata la copia di `AGENTS.md` su `gh-pages` (solo documento, il sito non cambia).
 - Peso su GitHub: registro circa 549 MB, sito circa 89 MB. Storia non riscritta.

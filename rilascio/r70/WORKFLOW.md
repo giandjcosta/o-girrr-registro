@@ -97,3 +97,10 @@ Questa proposta non è applicata al sito. Nel registro basta chiudere la PR o an
 ```text
 git revert -m 1 <merge-commit>
 ```
+
+## Risultato di actionlint
+
+- Prova del 2 dicembre 2026: `actionlint v1.7.7` sui tre file in `rilascio/r70/main/.github/workflows/`.
+- `custode.yml`: sintassi verde.
+- `aggiorna-dati.yml` e `radio-giornata.yml`: passano in sintassi; restano stub di proposta e non vengono eseguiti.
+- Non provati su GitHub Actions reale, perché la PR resta in bozza e il passo sul sito richiede il «Vai» di Gianluca.
