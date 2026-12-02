@@ -1,7 +1,7 @@
 # Lavori in corso · O Girrr
 
 ## 1° dicembre 2026 — Workflow più affidabili (VSCode)
-- **Passo 2 · Workflow più affidabili** · VSCode · `PR in bozza #167` · ramo `vscode/workflow-affidabili` · il prompt è stato seguito senza rifare il guardiano delle sorgenti già fatto da Claude e senza fare la prova delle foto assegnata a Codex. Prossimo passo: revisione di un altro assistente, poi decisione di Gianluca sul sito.
+- **Passo 2 · Workflow più affidabili** · VSCode · `PR in bozza #167` · ramo `vscode/workflow-affidabili` · PR riallineata con `main`; aspetta la revisione di Grok prima di essere pronta.
 
 ## 18 novembre 2026 — ChatGPT: rifiniture della 6.5, consegna a Claude
 - **Nessuna 6.5.1** · ChatGPT · `Aspetta Claude e Gianluca` · ramo `chatgpt/65-entrata` derivato da `claude/65-uscita`. La PR #23 del sito è ancora aperta; online 6.2.4. Non pubblicare o modificare PR #23.
