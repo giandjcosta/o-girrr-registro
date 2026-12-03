@@ -17,6 +17,24 @@
   'notifiche':['Notifiche','Gli avvisi della lega: risultati, uscite nuove e messaggi per la tua squadra.'],
   'versioni':['Versioni','Le novità di ogni versione dell\'app, dalla più recente.']
  };
+ /* Menu unico delle Regole: le regole stanno nel Tabellone (cinque parti) e nel Totogirrr; ogni voce apre la sua. */
+ var REGOLE=[['tabellone.html#regole-punti','Punti e classifica'],['tabellone.html#regole-gol','I gol'],['tabellone.html#regole-colonne','Le colonne'],
+  ['tabellone.html#regole-champions','Champions Cup'],['tabellone.html#regole-derby','Derby e sfide'],['totogirrr.html#regole','Totogirrr']];
+ function apriRegole(){
+  var h=location.hash.slice(1);if(!/^regole/.test(h))return;
+  var tit={'regole-punti':'Punti e classifica','regole-gol':'I gol','regole-colonne':'Le colonne','regole-champions':'Champions Cup','regole-derby':'Derby e sfide'}[h];
+  var fatto=function(el){if(!el)return false;el.style.scrollMarginTop='16px';el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return true};
+  var prova=0,giro=function(){
+   var det=document.querySelector('details.reg');
+   if(det&&tit){det.open=true;var h4=[].filter.call(det.querySelectorAll('h4'),function(x){return x.textContent.trim()===tit})[0];if(fatto(h4||det))return}
+   var tb=document.querySelector('button[data-tab="regole"]');if(h==='regole'&&tb){tb.click();if(fatto(document.querySelector('.regole')||tb))return}
+   if(++prova<20){setTimeout(giro,250);return} /* le pagine disegnano dopo aver letto i dati */
+   /* Totogirrr: le schede compaiono solo dopo l'ingresso con il codice della squadra; allora si apre «Regole» */
+   if(h==='regole'){var mo=new MutationObserver(function(){var t=document.querySelector('button[data-tab="regole"]');if(t){mo.disconnect();t.click();fatto(document.querySelector('.regole')||t)}});mo.observe(document.body,{childList:true,subtree:true})}
+  };giro();
+ }
+ if(document.readyState==='complete')apriRegole();else addEventListener('load',apriRegole,{once:true});
+ addEventListener('hashchange',apriRegole);
  var m=location.pathname.match(/\/girrr\/([a-z]+)\.html$/)||(/\/girrr\/$/.test(location.pathname)?[0,'index']:null);
  var t=m&&TESTI[m[1]];if(!t)return;
  var stadio=/\/stadio\//.test(location.pathname);
@@ -33,6 +51,11 @@
  +'.gi h2{margin:0 0 6px;font:'+(stadio?'400 24px var(--girrr-font-stadio,Lobster,cursive);color:'+acc:'800 18px var(--girrr-font-testo,Inter,sans-serif)')+'}'
  +'.gi p{margin:0 0 14px;font-size:14px;line-height:1.45;color:var(--girrr-azzurro-chiaro,#bfe3ff)}'
  +'.gi button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:'+acc+';color:'+(stadio?'#1d2a52':'var(--girrr-testo,#fbf6ec)')+';font:800 14px var(--girrr-font-testo,Inter,sans-serif);cursor:pointer}'
+ +'.gi h3{margin:0 0 8px;font:800 12px var(--girrr-font-testo,Inter,sans-serif);letter-spacing:.06em;text-transform:uppercase;color:var(--girrr-testo,#fbf6ec)}'
+ +'.gi ul{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px}'
+ +'.gi li a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--girrr-linea,rgba(255,255,255,.18));color:var(--girrr-testo,#fbf6ec);text-decoration:none;font-size:13px;font-weight:700;position:relative}'
+ +'.gi li a::after{content:"";position:absolute;inset:-4px 0}' /* area di tocco 44 px */
+ +'.gi li a:hover,.gi li a:focus-visible{border-color:'+acc+';background:rgba(255,255,255,.08)}'
  +'@media print{.gi-b{display:none}}';
  function metti(){
   if(!window.HTMLDialogElement||document.querySelector('.gi-b'))return;
@@ -40,11 +63,12 @@
   var b=document.createElement('button');b.type='button';b.className='gi-b';b.textContent='i';
   b.setAttribute('aria-label','Cos\'è questa pagina: '+t[0]);b.setAttribute('aria-haspopup','dialog');
   var d=document.createElement('dialog');d.className='gi';d.setAttribute('aria-labelledby','gi-titolo');
-  d.innerHTML='<div class="gi-in"><h2 id="gi-titolo"></h2><p></p><button type="button" autofocus>Ho capito</button></div>';
+  d.innerHTML='<div class="gi-in"><h2 id="gi-titolo"></h2><p></p><h3>Tutte le regole</h3><ul>'+REGOLE.map(function(r){return '<li><a href="'+r[0]+'">'+r[1]+'</a></li>'}).join('')+'</ul><button type="button" autofocus>Ho capito</button></div>';
   d.querySelector('h2').textContent=t[0];d.querySelector('p').textContent=t[1];
   d.querySelector('button').addEventListener('click',function(){d.close()});
   d.addEventListener('click',function(e){if(e.target===d)d.close()});
-  d.addEventListener('close',function(){b.focus()});
+  d.addEventListener('close',function(){b.focus({preventScroll:true})});
+  d.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){d.close()})}); /* stessa pagina: chiude e va alla parte */
   b.addEventListener('click',function(){d.showModal()});
   document.body.appendChild(b);document.body.appendChild(d);
  }
