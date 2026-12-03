@@ -1,21 +1,21 @@
 /* O Girrr · La «i» di ogni pagina (7.0, Claude, 3 dicembre 2026). Un cerchio fisso in basso a sinistra apre una scheda
    breve: a cosa serve la pagina e cosa si può fare. La carica temi/evento-loader.js in tutte le pagine; pagine senza testo: niente «i» (la Curva ha già la sua nell'intestazione).
-   Testi provvisori, li rivede Grok (proposte/v70/testi/). Lega rossa e dritta, Stadio oro e arrotondato. */
+   Testi di Grok (proposte/v70/testi/testi-finali.md, PR #179), Squadre e Statistiche di Claude. Lega rossa e dritta, Stadio oro e arrotondato. */
 (function(){
  if(window.GIRRR_INFO)return;window.GIRRR_INFO=true;
  var TESTI={
-  'index':['Home','La giornata in breve: risultati, la tua squadra, le notizie della Curva e del Giornale.'],
-  'tabellone':['Tabellone','Classifica, risultati e numeri di Campionato e Champions Cup. Con le frecce cambi giornata; «Le squadre» apre rosa e forma di ognuna.'],
-  'campo':['Campo','Le partite della giornata una per una: formazioni, voti e Fantapunti di ogni giocatore.'],
-  'giornale':['Giornale','Il Giornale della lega: un numero dopo ogni giornata, da sfogliare.'],
-  'albo':['Albo d\'oro','Le squadre campioni e i trofei di ogni stagione.'],
-  'derby':['Derby','Le sfide più sentite della lega, con i precedenti.'],
-  'rivalita':['Rivalità','Gli scontri diretti tra due squadre: vittorie, pareggi e sconfitte.'],
-  'squadre':['Le squadre','Rosa, risultati e forma di ogni squadra della lega.'],
-  'statistiche':['Statistiche','I numeri della stagione: record, migliori e peggiori, squadra per squadra.'],
-  'totogirrr':['Totogirrr','Il gioco dei pronostici sulle partite della giornata.'],
-  'notifiche':['Notifiche','Gli avvisi della lega: risultati, uscite nuove e messaggi per la tua squadra.'],
-  'versioni':['Versioni','Le novità di ogni versione dell\'app, dalla più recente.']
+  'index':['La tua lega, oggi','Il punto di partenza: squadra, prossimo turno, novità e collegamenti a tutte le sezioni. Scegli la squadra in alto e muoviti dai riquadri.'],
+  'tabellone':['Risultati e classifiche','Campionato e Champions Cup giornata per giornata. Scorri con le frecce, tocca una partita e cambia contesto con l\'interruttore.'],
+  'campo':['Il centro della giornata','Elenco delle partite della giornata scelta. Scorri in orizzontale, tocca per i dettagli e passa tra grafica Lega e Stadio.'],
+  'giornale':['O Giornale del Girrr','L\'archivio dei numeri della stagione. Scegli il numero dall\'elenco e aprilo o scaricalo.'],
+  'albo':['Storia e record della Lega','Era dei Titani, stagioni, Derby e record. Scorri le sezioni storiche e consulta i confronti conservati.'],
+  'derby':['I Derby della lega','Elenco dei Derby e delle rivalità tra le squadre. Scorri le coppie e tocca per i dettagli.'],
+  'rivalita':['Rivalità e confronti','Le rivalità della lega con i confronti tra le squadre. Consulta le coppie e i risultati storici.'],
+  'squadre':['Le squadre','Rosa, risultati e forma di ogni squadra della lega. Ci arrivi anche dal Tabellone, con «Le squadre».'],
+  'statistiche':['Statistiche della lega','I numeri della stagione: record, migliori e peggiori, squadra per squadra.'],
+  'totogirrr':['Totogirrr','Il gioco di pronostici della lega. Scegli l\'esito delle partite e confronta i risultati con la giornata.'],
+  'notifiche':['Centro notifiche','Novità di partite, classifica, Curva e altre sezioni. Leggi l\'elenco e segna come lette.'],
+  'versioni':['Versioni dell\'app','Elenco delle versioni con messaggio e changelog. Scorri dalla più recente e leggi le novità di ogni rilascio.']
  };
  /* Menu unico delle Regole: le regole stanno nel Tabellone (cinque parti) e nel Totogirrr; ogni voce apre la sua. */
  var REGOLE=[['tabellone.html#regole-punti','Punti e classifica'],['tabellone.html#regole-gol','I gol'],['tabellone.html#regole-colonne','Le colonne'],
