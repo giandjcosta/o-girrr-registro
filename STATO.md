@@ -14,6 +14,8 @@ Aggiornato il 1° dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce
 
 ## Voci recenti
 
+## 3 dicembre 2026 — PR #171 · Consigli e idee (VSCode, poi Claude)
+- Prototipo Lega/Stadio in `lab/v70/consigli/` (salva solo nel browser; l'invio a Gianluca è da progettare e approvare); SQL proposto in `sql/consigli-70.sql`, provato solo su PostgreSQL locale (`prove/v70/prova_consigli_sql.py`), non applicato a Supabase. Due idee in `proposte/v70/idee-vscode.md`. Correzioni dopo ChatGPT fatte da Claude (VSCode non è usabile al lavoro). In revisione.
 ## 3 dicembre 2026 — PR #167 · Workflow più affidabili (VSCode, poi Claude)
 - Ramo `vscode/workflow-affidabili`, in revisione. Correzioni dopo ChatGPT fatte da Claude (VSCode non è usabile al lavoro): il marker del Custode scade (6 ore, o subito se il run avviato fallisce), al massimo 2 invii per fase, fallimento segnalato col job rosso; scenario in `test_custode.py`, recupero a mano in `rilascio/r70/WORKFLOW.md`. Niente sul sito vero.
 ## 3 dicembre 2026 — Sorgenti mancanti nel registro (Claude)
