@@ -1,0 +1,44 @@
+name: Custode dei passi attesi
+# Proposta 7.0 (Codex, presa in consegna da VSCode il 3 dicembre 2026) — solo nel registro finché non c’è il «Vai».
+# Ogni ora al minuto 13 controlla se un passo atteso è saltato (calcoli fatti ma Radio o Video non usciti,
+# oppure giornata chiusa da troppo senza calcoli) e lo rilancia: al massimo 2 invii per fase, marker che scade
+# dopo 6 ore o subito se il run avviato fallisce; run fallito o tentativi esauriti = job rosso (allarme).
+# Ogni passo resta rieseguibile (STANDARD.md § 6): il custode non inventa dati, chiama solo i workflow
+# esistenti che già sanno fermarsi se non c’è nulla da fare. Niente doppioni grazie al controllo
+# dei run attivi e del marker per giornata e fase su main (calcoli/custode-tentativi.json).
+on:
+  schedule:
+    - cron: "13 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: custode
+  cancel-in-progress: false
+jobs:
+  controlla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: code
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prova le decisioni del Custode
+        run: python3 code/calcoli/test_custode.py
+      - name: Controlla i passi e rilancia al massimo una volta
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          GH_REPO: ${{ github.repository }}  # gh run, gh workflow e gh api senza copia git nella cartella del job
+        run: |
+          python3 code/calcoli/custode.py --code code --site site
