@@ -139,4 +139,3 @@ Chi aggiunge una prova aggiunge la sua riga. Prima stesura generata dai commenti
 | `v70/foto/prova_candidato.py` | Claude, 3 dicembre 2026: prova di candidato.py con foto vere (5 casi). | 7.0 | In uso |
 
 Totale: 131 prove (24 in uso, 107 da verificare). Gli altri file di `prove/` sono dati di prova, risultati e registri.
-Totale: 131 prove (24 in uso, 107 da verificare). Gli altri file di `prove/` sono dati di prova, risultati e registri.
