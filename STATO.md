@@ -6,13 +6,23 @@ Aggiornato il 1° dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce
 
 | | |
 |---|---|
-| **Versione online** | 6.9.2, si legge sempre in [`registro-stato.json`](registro-stato.json) e nelle [release del sito](https://github.com/giandjcosta/o-fant-a-girrr/releases) |
+| **Versione online** | 6.9.5, si legge sempre in [`registro-stato.json`](registro-stato.json) e nelle [release del sito](https://github.com/giandjcosta/o-fant-a-girrr/releases) |
 | **Ultima giornata chiusa** | 9ª di campionato e 5º turno di Champions Cup (1° dicembre 2026) |
 | **Prossima versione** | 6.9.3: scheda «Dopo la partita» che si chiude da sola e passaggio della Redazione nella chiusura giornata |
 | **Dopo** | 7.0: skin, da preparare |
 | **Aperto** | Il database ammette 48 ore dalla prima apertura di un voto, la regola del 24 novembre vuole la chiusura al primo calcio d'inizio: in conflitto se il voto si apre in ritardo. Funzione `push-invia` di Supabase ancora a 1 ora (serve un «Vai» a parte). Safari e Firefox su telefono vero non provati |
 
 ## Voci recenti
+
+## 3 dicembre 2026 — 6.9.5 online «La Home d'inverno in ordine» (Claude, «Vai» di Gianluca)
+- **Sito:** PR giandjcosta/o-fant-a-girrr#42 unita su `gh-pages`, merge commit **`5d8a99c`**. Tornare indietro: `git revert -m 1 5d8a99c5bfd315b2e6c093f5772470f128c1bb3d` su `gh-pages`. Scheda: `rilascio/r695/RILASCIO.md`.
+- **Cosa:** Home con «La tua lega, oggi» col titolo sopra le notifiche; ordine della Home nelle skin Inverno e Notte Tropicale; linea fluida sotto i nomi della Classifica del Tabellone su PC e TV. Bordo oro della tua partita nel Campo provato e tolto (scelta di Gianluca).
+- **Registro:** sorgenti ufficiali e Lab nella PR #169; milestone «6.9.5» e «7.0» create nei due repository (regola in `REGOLE-LAVORO.md` § 11).
+
+## 2 dicembre 2026 — Passo 1 della 7.0: guardiano delle sorgenti unito; 6.9.5 nel Lab (Claude)
+- **Guardiano delle sorgenti** unito nel registro con l'«Unisci» di Gianluca (PR #166, `dffb828`): `prove/v70/guardiano.py` e workflow `guardiano-sorgenti.yml` controllano che `ufficiale/src/sito/` e `temi/` siano uguali a `gh-pages` e che i CSS compatti delle skin siano quelli di `compatta.py`. Nelle PR e ogni giorno alle 6:47 UTC. Revisione di VS Code (ha trovato il problema dei ritorni a capo di Windows, corretto anche in `compatta.py`) e approvazione di Grok. Avviso aperto: 28 file di codice online senza sorgente nel registro.
+- **6.9.5 · Home invernale** in prova (ramo `claude/695-home-inverno`, `rilascio/r695/applica.py`), sito vero non toccato.
+- **Squadra della 7.0**: chi fa cosa e chi rivede chi in `LAVORI-IN-CORSO.md`.
 
 ## 1° dicembre 2026 (pomeriggio) — Riordino unito e soglia di peso (Claude, con l'«Unisci» di Gianluca)
 - Unite nel registro le PR #159 (STATO), #160 (pulizia, circa 120 MB di file tolti), #161 (INDICE, README, STATO spezzato, release automatiche) e #162 (soglia di allarme a **850 MB** per repository in `STANDARD.md` § 3). Sul sito unita la PR #40 (`AGENTS.md` ridotto) e allineata la copia di `AGENTS.md` su `gh-pages` (solo documento, il sito non cambia).

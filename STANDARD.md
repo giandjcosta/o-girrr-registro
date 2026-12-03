@@ -123,4 +123,4 @@ Prima di ogni consegna, sempre:
 2. ~~`assets/base.css` con colori, caratteri, spazi e componenti~~: 6.9; le pagine nuove lo usano da subito.
 3. ~~Prova delle file e delle tendine nei controlli delle PR~~: 6.9 (`prove/v69/prova_standard.js`, workflow `standard-qa.yml`).
 4. ~~Controllo dei pesi nelle PR~~: 6.9 (`prove/v69/prova_pesi.py`, solo i file nuovi o cambiati).
-5. Alleggerire le immagini già online più pesanti: dalla 6.9 tabelloni e copertine nascono leggeri (`scripts/png_leggero.py`); restano i PNG già pubblicati (passaggio unico al rilascio, con il «Vai»), i PDF del Giornale e `curva-banca.js`, `notte-tropicale.css`, `entrata-b.css` sopra i 60 KB.
+5. Alleggerire le immagini già online più pesanti: dalla 6.9 tabelloni e copertine nascono leggeri (`scripts/png_leggero.py`); restano i PNG già pubblicati (passaggio unico al rilascio, con il «Vai»), i PDF del Giornale e `curva-banca.js`, `entrata-b.css` sopra i 60 KB (`notte-tropicale.css` diviso con `compatta.py` nella 6.9.5).
