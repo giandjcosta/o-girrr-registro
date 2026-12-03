@@ -269,26 +269,39 @@ async function fotoBase(browser, baseInfo, schermata, data, grafica, percorso) {
   try {
     const risposta = await pagina.goto(url.href, { waitUntil: 'load', timeout: 30000 });
     statoHttp = risposta ? risposta.status() : 0;
+    // Rimandi scritti nello script della pagina (app.html fa location.replace('index.html')): prima di toccare l'orologio si
+    // aspetta mezzo secondo vero che l'indirizzo cambi, e poi che la pagina nuova sia caricata.
+    await pagina.waitForURL(u => u.href !== url.href, { timeout: 500 }).catch(() => null);
+    await pagina.waitForLoadState('load', { timeout: 30000 }).catch(() => null);
     urlFinale = pagina.url();
-    await pagina.evaluate(async () => {
-      for (const img of document.images) img.loading = 'eager';
-      await Promise.all([...document.images].map(img => img.decode().catch(() => null)));
-      if (document.fonts) await document.fonts.ready;
-    });
-    // Claude, 3 dicembre: prima la rete ferma, poi l'orologio. L'anteprima della Curva (Home, Spogliatoio) sceglie i post con
-    // Date.now() quando arrivano i dati: se arrivavano prima o dopo il salto di 3,5 secondi, la foto cambiava (7-8%).
-    await pagina.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => null);
-    await contesto.clock.fastForward(3500);
-    // Claude, 3 dicembre: dati caricati dopo (per esempio l'anteprima della Curva nello Spogliatoio) arrivavano in un giro sì e
-    // in uno no (7,97% di differenza). Si aspetta che la rete sia ferma, si fa scattare un altro po' l'orologio e si riaspetta.
-    for (let i = 0; i < 2; i++) {
+    // Claude, 3 dicembre: la stessa attesa per ogni pagina aperta. Alcune pagine rimandano a un'altra dopo un attimo (app.html
+    // porta alla Home): la pagina nuova arrivava dopo il salto dell'orologio e la sua anteprima della Curva cambiava (7%).
+    for (let giro = 0; giro < 3; giro++) {
+      const indirizzo = pagina.url();
+      await pagina.waitForLoadState('load', { timeout: 30000 }).catch(() => null);
+      await pagina.evaluate(async () => {
+        for (const img of document.images) img.loading = 'eager';
+        await Promise.all([...document.images].map(img => img.decode().catch(() => null)));
+        if (document.fonts) await document.fonts.ready;
+      }).catch(() => null);
+      // Prima la rete ferma, poi l'orologio: l'anteprima della Curva sceglie i post con Date.now() quando arrivano i dati.
       await pagina.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => null);
-      await contesto.clock.fastForward(1000);
+      await contesto.clock.fastForward(3500);
+      // Dati caricati dopo: si aspetta la rete, si fa scattare un altro po' l'orologio e si riaspetta.
+      for (let i = 0; i < 2; i++) {
+        await pagina.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => null);
+        await contesto.clock.fastForward(1000);
+      }
+      await pagina.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => null);
+      // Un rimando partito durante il salto dell'orologio può entrare un attimo dopo: si guarda ancora 0,7 secondi.
+      await pagina.waitForURL(u => u.href !== indirizzo, { timeout: 700 }).catch(() => null);
+      if (pagina.url() === indirizzo) break;
     }
-    await pagina.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => null);
+    urlFinale = pagina.url();
     await attendiQuiete(pagina);
     statoPagina = await pagina.evaluate(() => ({
       titolo: document.title, altezza: document.documentElement.scrollHeight,
+      indirizzo: location.pathname, anteprimaCurva: (document.getElementById('cvp') || {}).innerHTML ? document.getElementById('cvp').innerHTML.length : -1,
       body: document.body ? document.body.scrollHeight : 0,
       testo: document.body ? document.body.innerText.slice(0, 180).replace(/\s+/g, ' ').trim() : '',
     }));
@@ -305,7 +318,18 @@ async function fotoBase(browser, baseInfo, schermata, data, grafica, percorso) {
   };
 }
 
-async function confronta(browser, prima, dopo, schermata, data, grafica, percorso, output, diffPagina) {
+// Claude, 3 dicembre: se una coppia di foto risulta diversa, si rifanno tutte e due una volta (contesti nuovi). Una modifica
+// vera resta diversa anche al secondo scatto; un caso instabile della pagina passa, ma nel rapporto resta scritto «Rifatta».
+// Caso noto: nel Lab la Home legge a volte i dati veri prima di quelli di prova di lab62.js e l'anteprima della Curva resta vuota.
+async function confronta(...argomenti) {
+  const primo = await confrontaUnaVolta(...argomenti);
+  if (primo.stato === 'ok') return primo;
+  const secondo = await confrontaUnaVolta(...argomenti);
+  secondo.rifatta = { percentoPrimo: primo.percento, statoPrimo: primo.stato };
+  return secondo;
+}
+
+async function confrontaUnaVolta(browser, prima, dopo, schermata, data, grafica, percorso, output, diffPagina) {
   const a = await fotoBase(browser, prima, schermata, data, grafica, percorso);
   const b = await fotoBase(browser, dopo, schermata, data, grafica, percorso);
   const risultato = await diffPagina.evaluate(async ({ prima, dopo, tolleranza }) => {
@@ -365,7 +389,7 @@ async function confronta(browser, prima, dopo, schermata, data, grafica, percors
 function scriviRapporto(output, righe) {
   const fallite = righe.filter(x => x.stato !== 'ok').length;
   const escape = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  const tr = righe.map(r => `<tr class="${r.stato === 'ok' ? 'ok' : 'errore'}"><td>${escape(r.tema)}</td><td>${escape(r.grafica)}</td><td>${escape(r.pagina)}</td><td>${escape(r.schermo)}</td><td>${r.diversi} / ${r.pixel} (${r.percento.toFixed(4)}%)</td><td>${escape(r.stato)}<br>HTTP ${r.httpPrima} / ${r.httpDopo}${r.apertura ? '<br>' + escape(r.apertura) : ''}${r.jsNuovi.length ? '<br>JS: ' + escape(r.jsNuovi.join(' · ')) : ''}${r.dimensioni ? '<br>' + escape(r.dimensioni) : ''}${r.urlPrima !== r.urlDopo ? '<br>URL: ' + escape(r.urlPrima) + ' / ' + escape(r.urlDopo) : ''}</td><td>${Object.entries(r.link || {}).map(([n, f]) => `<a href="${escape(f)}">${escape(n)}</a>`).join(' · ')}</td></tr>`).join('\n');
+  const tr = righe.map(r => `<tr class="${r.stato === 'ok' ? 'ok' : 'errore'}"><td>${escape(r.tema)}</td><td>${escape(r.grafica)}</td><td>${escape(r.pagina)}</td><td>${escape(r.schermo)}</td><td>${r.diversi} / ${r.pixel} (${r.percento.toFixed(4)}%)</td><td>${escape(r.stato)}<br>HTTP ${r.httpPrima} / ${r.httpDopo}${r.apertura ? '<br>' + escape(r.apertura) : ''}${r.jsNuovi.length ? '<br>JS: ' + escape(r.jsNuovi.join(' · ')) : ''}${r.dimensioni ? '<br>' + escape(r.dimensioni) : ''}${r.rifatta ? '<br>Rifatta: primo scatto ' + r.rifatta.percentoPrimo.toFixed(4) + '%' : ''}${r.urlPrima !== r.urlDopo ? '<br>URL: ' + escape(r.urlPrima) + ' / ' + escape(r.urlDopo) : ''}</td><td>${Object.entries(r.link || {}).map(([n, f]) => `<a href="${escape(f)}">${escape(n)}</a>`).join(' · ')}</td></tr>`).join('\n');
   const html = `<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Foto QA · O Girrr</title><style>body{font:15px system-ui,sans-serif;margin:2rem;color:#172033}h1{margin-bottom:.2em}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:.55rem;border:1px solid #ccd2dc;text-align:left}th{position:sticky;top:0;background:#edf0f5}.errore{background:#ffe5e8}.ok{background:#f1faf3}a{margin-right:.45rem}.riepilogo{padding:1rem;background:#edf0f5;border-radius:8px}code{overflow-wrap:anywhere}</style><h1>Prova delle foto · O Girrr</h1><p class="riepilogo">Esiti: ${righe.length - fallite} ok, ${fallite} errori su ${righe.length} confronti. Soglia: ${SOGLIA_PERCENTO}% dei pixel; tolleranza per canale: ${TOLLERANZA_CANALE}/255. Le richieste ai servizi esterni sono bloccate; confrontando una cartella con un indirizzo web, i JSON della base «prima» sono risposte fisse per entrambi i lati. Data normale: ${DATA_NORMALE}; Inverno: ${DATA_INVERNO}.</p><table><thead><tr><th>Tema</th><th>Grafica</th><th>Pagina</th><th>Schermo</th><th>Pixel diversi</th><th>Esito / errori</th><th>Immagini</th></tr></thead><tbody>${tr}</tbody></table></html>`;
   fs.writeFileSync(path.join(output, 'index.html'), html, 'utf8');
   fs.writeFileSync(path.join(output, 'risultati.json'), JSON.stringify({ sogliaPercento: SOGLIA_PERCENTO, tolleranzaCanale: TOLLERANZA_CANALE, confronti: righe }, null, 2));
@@ -396,7 +420,7 @@ function scriviRapporto(output, righe) {
           for (const schermo of schermi) {
             const r = await confronta(browser, prima, dopo, schermo, data, grafica, { nome, file }, output, diffPagina);
             righe.push(r);
-            console.log(`${r.stato} · ${r.tema} · ${r.grafica} · ${r.pagina} · ${r.schermo} · ${r.percento.toFixed(4)}%`);
+            console.log(`${r.stato} · ${r.tema} · ${r.grafica} · ${r.pagina} · ${r.schermo} · ${r.percento.toFixed(4)}%${r.rifatta ? ` · Rifatta (primo scatto ${r.rifatta.percentoPrimo.toFixed(4)}%)` : ''}`);
           }
     const fallite = scriviRapporto(output, righe);
     await diffPagina.close();
