@@ -23,10 +23,10 @@ Valutazione comparativa delle sei idee già proposte e delle tre di ChatGPT. Le 
 - «Miglior serie positiva» sostituisce le statistiche «Imbattute» che rischiano di restare vuote: conserva il record della sequenza senza sconfitte anche dopo la prima sconfitta. «No*» indica che non si prevede un nuovo database o workflow, ma va verificata la disponibilità e l'ordinamento cronologico dei risultati.
 
 ## 2 dicembre 2026 — Testi del passo 5 della 7.0 (Grok)
-- **Passo 5 · Testi (Benvenuto, «i», menu Regole)** · Grok · `PR #170` · ramo `grok/testi-70` · file in `proposte/v70/testi/` (benvenuto.md, info-pagine.md, regole-menu.md) e due idee in `proposte/v70/idee-grok.md`. Solo testi, niente codice e niente pagine. Conflitto con main risolto; prossimo passo: unire.
+- **Passo 5 · Testi (Benvenuto, «i», menu Regole)** · Grok · `PR #170` · ramo `grok/testi-70` · file in `proposte/v70/testi/` (benvenuto.md, info-pagine.md, regole-menu.md, testi-finali.md) e due idee in `proposte/v70/idee-grok.md`. Solo testi, niente codice e niente pagine. Conflitto con main risolto; prossimo passo: unire.
 
 ## 1° dicembre 2026 — Workflow più affidabili (VSCode)
-- **Passo 2 · Workflow più affidabili** · VSCode · `In corso` · ramo `vscode/workflow-affidabili` · seguito il prompt «Workflow più affidabili», senza rifare il guardiano delle sorgenti già fatto da Claude; Codex farà la prova delle foto. Prossimo passo: verificare i workflow esistenti, individuare i controlli da rendere affidabili e mantenere le modifiche nel ramo richiesto.
+- **Passo 2 · Workflow più affidabili** · VSCode, poi Claude · `Fatto, da rivedere` · ramo `vscode/workflow-affidabili`, PR #167. VSCode non è usabile al lavoro (Gianluca, 3 dicembre): le correzioni dopo la revisione le ha fatte Claude (marker del Custode che scade, fallimento segnalato, scenario in `test_custode.py`). Prossimo passo: revisione di ChatGPT.
 - **Prova delle foto (passo 1b)** · Codex · `Passato a Claude` · ramo `codex/foto-nelle-pr`, PR #168 aperta. Codex è fermo fino al 31 dicembre (Gianluca, 3 dicembre): il lavoro continua nella riga sotto.
 - **Prova delle foto · correzioni dopo la revisione** · Claude (al posto di Antigravity e di Codex) · `Fatto, da rivedere` · ramo `codex/foto-nelle-pr`, PR #168: niente falsi allarmi (orologio fermo, un contesto per foto, attese, caratteri del sito caricati prima degli script); se la PR cambia sorgenti ufficiali o skin si fotografano anche le pagine vere toccate (`candidato.py`, caso di prova `prova_candidato.py`). Prossimo passo: revisione di ChatGPT.
 
@@ -63,6 +63,7 @@ Ultimo aggiornamento: 16 novembre 2026, Claude.
 - **6.9.5 · Rilascio** · Claude · `Online` (3 dicembre, `gh-pages` `5d8a99c`, PR del sito #42) · sorgenti ufficiali e Lab nella PR #169 del registro, scheda `rilascio/r695/RILASCIO.md`. Prossimo passo: unire la #169 (Guardiano verde dopo il rilascio).
 
 - **Passo 3 · Lega e Stadio con un solo codice** · Claude · `In prova nel Lab` · ramo `claude/lega-stadio-70`, PR in bozza (la rivede ChatGPT): piano in `proposte/v70/lega-stadio.md`, generatore `rilascio/r70/lega-stadio/genera.py` (lo Stadio prodotto dalla Lega con regole fisse). Gianluca il 3 dicembre: «Vai con la pagina generata». Fatte nel Lab: Campo, Notifiche e Versioni (Stadio identico byte per byte a prima, tranne l'avviso; prova delle foto 0 errori). Prossimo passo: revisione di ChatGPT, poi Derby e Albo.
+- **7.0 · Cose visibili (Gianluca, 3 dicembre: «Hai il mio vai per tutto»; ordine: effetti, velocità, menu, diretta per ultima)** · Claude · `In prova nel Lab` · ramo `claude/70-effetti`. Fatte: passaggio morbido tra le pagine (avanti e indietro, titolo che resta), Classifica viva nel Tabellone, loghi più leggeri (da 1,9 MB a 552 KB; Home su telefono lento: elemento principale in 1,7 s invece di 3,8 s), Benvenuto nella Home (testi provvisori: **Grok** li può rivedere in `proposte/v70/testi/`). Prossimo passo: revisione, la «i» in ogni pagina e il menu unico delle Regole; la diretta «Parziale» per ultima.
 - **Lega e Stadio con un solo codice** · Claude · `Da fare` (Gianluca: «da fare, assolutamente»).
   - **Misura del 1° dicembre** sulle sorgenti ufficiali: le due copie sono uguali per l'87-100 %. Righe diverse per pagina: campo 28, curva 76, albo 91, tabellone 147, app 157, index 165, giornale 91 su 329. La differenza è quasi tutta stile e percorsi (`../../`).
   - **Piano, una pagina per volta, dalle più simili** (Campo, Curva, Albo, poi le altre):
@@ -71,49 +72,3 @@ Ultimo aggiornamento: 16 novembre 2026, Claude.
     3. la pagina dello Stadio generata da quella della Lega da uno script, oppure la stessa pagina che sceglie la grafica (da decidere con Gianluca guardando la prima pagina nel Lab);
     4. i due indirizzi di oggi restano, per segnalibri e app installate.
   - **Controllo:** a ogni pagina unificata, la prova delle foto confronta Lega e Stadio prima e dopo: devono restare identiche.
-
-## 1° dicembre 2026 — Idee approvate da Gianluca e come rendere il sito più solido (proposta di Claude)
-Idee che piacciono a Gianluca, da preparare nel Lab una per volta:
-1. Prova delle foto nelle PR.
-2. La tua partita in diretta: prima il riepilogo di fine giornata, poi il risultato provvisorio partita per partita, poi le notifiche.
-3. Benvenuto per chi entra la prima volta.
-4. Il tuo anno a fine stagione.
-5. Faccia a faccia tra due squadre.
-6. Meno peso per il telefono.
-
-Come migliorare i tre punti deboli:
-- **Troppe cose che si rompono:**
-  - (a) «Guardiano delle sorgenti»: un controllo segnala se un file di `gh-pages` è diverso dalla sua sorgente nel registro, o se i file compatti della skin non sono quelli che rigenera `compatta.py` (avrebbe trovato la perdita delle schede ovali);
-  - (b) prova delle foto (idea 1);
-  - (c) un rilascio per volta: chi rilascia lo scrive qui prima e riparte dall'ultimo `gh-pages`;
-  - (d) Lega e Stadio un pezzo alla volta verso un solo codice, con la grafica scelta dallo stile (`assets/base.css`), invece di due copie da cambiare insieme.
-- **Tanto per chi arriva da fuori:** Benvenuto (idea 3), la «i» in ogni pagina, il menu unico delle Regole, una Home da ospite con quattro ingressi chiari.
-- **Pagine pesanti sul telefono:**
-  - misura automatica del peso di ogni pagina nelle PR (limite di STANDARD.md, 300 KB);
-  - Curva: `curva-banca.js` (172 KB) diviso in parti caricate solo quando servono;
-  - Home: blocchi sotto la prima schermata caricati dopo;
-  - immagini sempre in WebP e «lazy».
-
-## 30 novembre 2026 — Verso la 7.0 (idee di Gianluca, da preparare nel Lab)
-Fino alla 7.0 solo aggiornamenti minori: 6.9.1 … 6.9.9 (Gianluca).
-- **Skin nuove già pronte** per il calendario di `temi/catalogo.json`: Primavera, Notte dello Scudetto, Halloween, Compleanno della lega. Ci vorranno giorni.
-- **Menu «Consigli e idee»**: consigli, reclami, pareri e idee nuove. Arrivano a Gianluca (email, notifica o messaggio: da decidere); lui li rivede e li segna come presi in considerazione.
-- **Un menu unico delle Regole** con i sottomenu, per vederle tutte. Le regole della Curva restano a parte.
-- **Una «i» in ogni pagina** con le informazioni di base: cosa c'è e come si usa.
-- **Altre idee di Claude**, da far decidere a Gianluca:
-  - ricerca unica in tutto il sito;
-  - novità della versione anche dentro la «i» della pagina;
-  - riepilogo settimanale nelle notifiche.
-
-## 30 novembre 2026 — 6.9 «Il Girrr allo stesso passo»: lo standard in tutto il sito (Gianluca: «facciamo tutto ora»)
-- **6.9** · Claude · `Online` (30/11, `gh-pages` `b1e1a16`, sito `main` `3b6957b`, release v6.9 automatica) · ramo `claude/ogirrr-winter-edition-design-38mj6z` del registro, `lab/novita-6-9.html`, scaletta in `rilascio/r69/RILASCIO.md`, testo in `rilascio/r69/ANNUNCIO-BOZZA.md`. Movimento unico (0,15/0,32/0,48/0,6 s) in 56 file, `assets/base.css` in ogni pagina, PNG di tabelloni e copertine a 256 colori (`scripts/png_leggero.py`), release automatiche (`rilascio/r69/main/…/release-automatiche.yml` per il `main` del sito), controlli dello standard nelle PR (`standard-qa.yml`, `prove/v69/`), `ufficiale/src/sito/` allineato da solo (`ufficiale/allinea.py`). Prossimo passo: PR verso `main` del registro con la revisione di un altro assistente, poi tipo di versione (proposta: medio) e «Vai» di Gianluca, anche per il passaggio unico sui PNG già pubblicati. La 7.0 arriva con una novità visibile.
-- **Ritocchi del 30/11 nella 6.9** · Claude · `In prova nel Lab` · `rilascio/r69/ritocchi.py`: nomi dei Risultati del Tabellone verso `squadre.html#Nome`; fondo di «Le squadre» con la giornata e la data dei risultati e la data delle rose (la pagina era giusta: la 9ª giornata non è ancora calcolata); «Guest Mode» solo nella Home per 3 secondi, una volta per visita (ospite.js anche in Campo, app, Notifiche, Versioni per le regole dell'ospite); link «Apri il sito» del README con `?ospite=1` (deciso da Gianluca). Decisioni del 30/11: 6.9 media, `--girrr-lento` 0,6 s, alleggerimento una tantum dei PNG già pubblicati, PR con revisione di un altro assistente. Riordino: `COORDINAMENTO-6.0.md` in `storico/`.
-
-## 30 novembre 2026 — Statistiche solo per Oranje VC anche nella Home (Gianluca)
-- **Scheda «Statistiche» della Home** · Claude · `Online con la 6.8` · prima compariva a tutte le squadre (era nascosta solo all'ospite); ora solo a Oranje VC con il codice giusto, come già nello Spogliatoio e nella pagina Statistiche. `lab/integrata-62/girrr/index.html` e `stadio/girrr/index.html` (nel Lab vale il codice di prova di `?squadra=`). Da portare sul sito con il prossimo rilascio, anche in `ufficiale/src/sito/`.
-
-## 29 novembre 2026 — Standard del sito approvato (Gianluca)
-- **`STANDARD.md`** · Claude · `Approvato` · movimento (tendine 0,48 s, cambio di scheda e di pagina 0,32 s, tocco 0,15 s, una sola curva), scorrimento, pesi, grafica con `assets/base.css`, front-end, back-end, prove, cosa si tocca a mano. Prossimi passi, uno per rilascio: variabili del movimento e passaggio di tutte le transizioni; `assets/base.css`; prova delle file e delle tendine nei controlli delle PR; controllo dei pesi; alleggerire le immagini più pesanti (per prima la skin Inverno, oggi circa 5 MB, limite 2 MB).
-
-## 28 novembre 2026 — Skin «Inverno» (Gianluca con Claude, immagini di Gemini)
-- **Skin Inverno** · Claude · `Online con la 6.8` (30/11, `gh-pages` `131e06f`, sito `main` `2a402b2`; manca solo l'unione della PR del registro per la Radio). Revisione della PR #149: skin sotto i 2 MB (PDF in `lab/giornale-inverno/`), controlli in `rilascio/r68/applica.py`, CSS compatto in tre file sotto i 60 KB (`temi/inverno/compatta.py`) da pubblicare con la 6.8.1 (`rilascio/r681/applica.py`) dopo il «Vai» di Gianluca · ramo `claude/ogirrr-winter-edition-design-38mj6z` del registro: `temi/inverno/` (CSS, script, kit di Gemini in `foto/`, `lab.py`, `CREDITI.md`), voce in `temi/evento-loader.js` (1° dicembre–6 gennaio, edizioni per data), `temi/catalogo.json`, prova `temi/prova_evento.js` (23 casi superati) e 225 casi Chromium (3 edizioni × 15 pagine × 5 schermi, niente scorrimento laterale né errori). Decisioni di Gianluca: grafica unica, molto evidente, tre edizioni (Winter 1–24, Christmas 25–30, New Year dal 31 al 6), entrata una volta per edizione, kit «Glacial Core», niente barra a capsula in basso, colori per edizione (navy e ghiaccio, verde, viola). Da fare: sfondi verticali di Christmas e New Year ad alta risoluzione, frecce rotonde delle giornate, schede non scelte dell'Albo in ghiaccio, foto di Giornale/Spogliatoio/Notifiche, WebKit e Firefox. Regole fisse del 29/11 (`REGOLE-LAVORO.md` § 8bis): file di schede solo in orizzontale e una sola velocità per tutte le tendine (0,48 s, `--girrr-tendina` in `temi/evento-loader.js`). Nel Lab: 25 tendine in 22 file di `lab/integrata-62/` (Lega e Stadio) e `girrr/v55/ui.js`/`ui.css` portate alla variabile; da portare sul sito con il prossimo rilascio (stesse sostituzioni sulle pagine di `gh-pages` e in `ufficiale/src/sito/`). Media della skin (piano approvato da Gianluca il 30/11, dettagli in `temi/inverno/media/README.md`): Giornale n. 10–11 Winter, n. 12 Christmas, n. 13 New Year (`temi/inverno/media/pdf_giornale.py`); Radio battute in 10ª–11ª, auguri di Natale nella 12ª, buon anno nella 13ª (`voci-src/copione.py`); Curva tre occasioni con post e commenti (`calcoli/feste-manuale.json`, `calcoli/post_curva.py`). Prossimo passo: prova di Gianluca dal telefono, poi PR verso `main` del registro (revisione di un altro assistente) e rilascio sul sito con il suo «Vai» (tipo di versione da proporre).
