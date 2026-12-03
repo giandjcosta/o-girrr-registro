@@ -1,0 +1,52 @@
+/* O Girrr · La «i» di ogni pagina (7.0, Claude, 3 dicembre 2026). Un cerchio fisso in basso a sinistra apre una scheda
+   breve: a cosa serve la pagina e cosa si può fare. La carica temi/evento-loader.js in tutte le pagine; pagine senza testo: niente «i» (la Curva ha già la sua nell'intestazione).
+   Testi provvisori, li rivede Grok (proposte/v70/testi/). Lega rossa e dritta, Stadio oro e arrotondato. */
+(function(){
+ if(window.GIRRR_INFO)return;window.GIRRR_INFO=true;
+ var TESTI={
+  'index':['Home','La giornata in breve: risultati, la tua squadra, le notizie della Curva e del Giornale.'],
+  'tabellone':['Tabellone','Classifica, risultati e numeri di Campionato e Champions Cup. Con le frecce cambi giornata; «Le squadre» apre rosa e forma di ognuna.'],
+  'campo':['Campo','Le partite della giornata una per una: formazioni, voti e Fantapunti di ogni giocatore.'],
+  'giornale':['Giornale','Il Giornale della lega: un numero dopo ogni giornata, da sfogliare.'],
+  'albo':['Albo d\'oro','Le squadre campioni e i trofei di ogni stagione.'],
+  'derby':['Derby','Le sfide più sentite della lega, con i precedenti.'],
+  'rivalita':['Rivalità','Gli scontri diretti tra due squadre: vittorie, pareggi e sconfitte.'],
+  'squadre':['Le squadre','Rosa, risultati e forma di ogni squadra della lega.'],
+  'statistiche':['Statistiche','I numeri della stagione: record, migliori e peggiori, squadra per squadra.'],
+  'totogirrr':['Totogirrr','Il gioco dei pronostici sulle partite della giornata.'],
+  'notifiche':['Notifiche','Gli avvisi della lega: risultati, uscite nuove e messaggi per la tua squadra.'],
+  'versioni':['Versioni','Le novità di ogni versione dell\'app, dalla più recente.']
+ };
+ var m=location.pathname.match(/\/girrr\/([a-z]+)\.html$/)||(/\/girrr\/$/.test(location.pathname)?[0,'index']:null);
+ var t=m&&TESTI[m[1]];if(!t)return;
+ var stadio=/\/stadio\//.test(location.pathname);
+ var acc=stadio?'var(--girrr-oro,#ffd166)':'var(--girrr-rosso,#d62839)';
+ var css='.gi-b{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:55;width:36px;height:36px;border-radius:50%;border:1px solid var(--girrr-linea,rgba(255,255,255,.18));background:rgba(20,29,61,.88);color:var(--girrr-testo,#fbf6ec);font:italic 700 18px Georgia,serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}'
+ +'.gi-b::after{content:"";position:absolute;inset:-5px}' /* area di tocco 46 px */
+ +'.gi-b:focus-visible{outline:2px solid '+acc+';outline-offset:2px}'
+ +'.gi{border:0;padding:0;margin:auto auto 16px;width:min(420px,calc(100% - 32px));background:var(--girrr-navy,#1d2a52);color:var(--girrr-testo,#fbf6ec);border-radius:'+(stadio?'var(--girrr-angolo-stadio,12px)':'var(--girrr-angolo-lega,4px 14px 14px 4px)')+';box-shadow:0 10px 32px rgba(0,0,0,.45);font-family:var(--girrr-font-testo,Inter,system-ui,sans-serif)}'
+ +'.gi::backdrop{background:rgba(10,14,32,.6)}'
+ +'.gi[open]{animation:giin var(--girrr-tendina,.48s) var(--girrr-curva,ease) both}.gi[open]::backdrop{animation:givelo var(--girrr-tendina,.48s) ease both}'
+ +'@keyframes giin{from{opacity:0;transform:translateY(16px)}}@keyframes givelo{from{opacity:0}}'
+ +'@media (prefers-reduced-motion:reduce){.gi[open],.gi[open]::backdrop{animation:none}}'
+ +'.gi-in{position:relative;padding:16px 16px 16px 22px}.gi-in::before{content:"";position:absolute;left:0;top:0;bottom:0;width:'+(stadio?'5px':'8px')+';background:'+acc+';border-radius:inherit}'
+ +'.gi h2{margin:0 0 6px;font:'+(stadio?'400 24px var(--girrr-font-stadio,Lobster,cursive);color:'+acc:'800 18px var(--girrr-font-testo,Inter,sans-serif)')+'}'
+ +'.gi p{margin:0 0 14px;font-size:14px;line-height:1.45;color:var(--girrr-azzurro-chiaro,#bfe3ff)}'
+ +'.gi button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:'+acc+';color:'+(stadio?'#1d2a52':'var(--girrr-testo,#fbf6ec)')+';font:800 14px var(--girrr-font-testo,Inter,sans-serif);cursor:pointer}'
+ +'@media print{.gi-b{display:none}}';
+ function metti(){
+  if(!window.HTMLDialogElement||document.querySelector('.gi-b'))return;
+  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+  var b=document.createElement('button');b.type='button';b.className='gi-b';b.textContent='i';
+  b.setAttribute('aria-label','Cos\'è questa pagina: '+t[0]);b.setAttribute('aria-haspopup','dialog');
+  var d=document.createElement('dialog');d.className='gi';d.setAttribute('aria-labelledby','gi-titolo');
+  d.innerHTML='<div class="gi-in"><h2 id="gi-titolo"></h2><p></p><button type="button" autofocus>Ho capito</button></div>';
+  d.querySelector('h2').textContent=t[0];d.querySelector('p').textContent=t[1];
+  d.querySelector('button').addEventListener('click',function(){d.close()});
+  d.addEventListener('click',function(e){if(e.target===d)d.close()});
+  d.addEventListener('close',function(){b.focus()});
+  b.addEventListener('click',function(){d.showModal()});
+  document.body.appendChild(b);document.body.appendChild(d);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',metti);else metti();
+})();
