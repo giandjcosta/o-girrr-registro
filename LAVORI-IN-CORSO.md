@@ -1,7 +1,7 @@
 # Lavori in corso · O Girrr
 
 ## 1° dicembre 2026 — Workflow più affidabili (VSCode)
-- **Passo 2 · Workflow più affidabili** · VSCode · `PR in bozza #167` · ramo `vscode/workflow-affidabili` · Codex ha preparato la bozza iniziale, VSCode l'ha presa in consegna; PR riallineata con `main` e in attesa della revisione di Grok.
+- **Passo 2 · Workflow più affidabili** · VSCode, poi Claude · `Fatto, da rivedere` · ramo `vscode/workflow-affidabili`, PR #167. VSCode non è usabile al lavoro (Gianluca, 3 dicembre): le correzioni dopo la revisione le ha fatte Claude (marker del Custode che scade, fallimento segnalato, scenario in `test_custode.py`). Prossimo passo: revisione di ChatGPT.
 
 ## 18 novembre 2026 — ChatGPT: rifiniture della 6.5, consegna a Claude
 - **Nessuna 6.5.1** · ChatGPT · `Aspetta Claude e Gianluca` · ramo `chatgpt/65-entrata` derivato da `claude/65-uscita`. La PR #23 del sito è ancora aperta; online 6.2.4. Non pubblicare o modificare PR #23.
