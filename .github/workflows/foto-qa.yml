@@ -1,0 +1,105 @@
+# 2 dicembre 2026 · Codex · Chromium confronta Lab base e candidato; foto e rapporto restano negli artefatti.
+# 3 dicembre · Claude: anche le pagine vere toccate da sorgenti ufficiali o skin (candidato.py). Controllo complementare.
+name: Codex - Foto nelle PR
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'lab/integrata-62/**'
+      - 'temi/**'
+      - 'ufficiale/src/sito/**'
+      - 'prove/v70/foto/**'
+      - '.github/workflows/foto-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: foto-qa-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  confronto:
+    name: Foto prima e dopo
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: Scarica il ramo della PR
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+
+      - name: Prepara Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Chromium · Playwright fissato
+        run: |
+          npm install --no-save playwright@1.62.0
+          npx playwright install --with-deps chromium
+
+      # Claude, 3 dicembre (revisione di ChatGPT): il Lab deve avere le stesse modifiche delle skin e delle sorgenti ufficiali
+      # (regola del Lab prima del sito); se manca, questo passo è rosso e dice quale file. Le foto partono comunque.
+      # rilascio/** non fa più partire la prova: uno script si vede solo quando è applicato al Lab (lab/integrata-62/**).
+      - name: La prova vede le modifiche della PR?
+        run: |
+          python3 prove/v70/foto/prova_copertura.py
+          python3 prove/v70/foto/copertura.py --base origin/main
+
+      - name: Crea la base del main della PR
+        if: ${{ !cancelled() }}
+        run: git worktree add --detach "$RUNNER_TEMP/prima" origin/main
+
+      - name: Confronta le foto del Lab
+        if: ${{ !cancelled() }}
+        run: >-
+          node prove/v70/foto/prova_foto.js
+          --prima "$RUNNER_TEMP/prima/lab/integrata-62"
+          --dopo "$GITHUB_WORKSPACE/lab/integrata-62"
+          --output "$RUNNER_TEMP/foto-qa/lab"
+
+      # Claude, 3 dicembre (revisione di ChatGPT): se la PR cambia sorgenti ufficiali o skin, si fotografano anche le pagine
+      # vere toccate: gh-pages con i file del main («prima») e con quelli della PR («dopo»). Caso di prova: prova_candidato.py.
+      - name: Copia di gh-pages del sito
+        if: ${{ !cancelled() }}
+        uses: actions/checkout@v4
+        with:
+          repository: giandjcosta/o-fant-a-girrr
+          ref: gh-pages
+          path: sito-gh-pages
+          persist-credentials: false
+
+      - name: Confronta le foto delle pagine vere toccate
+        if: ${{ !cancelled() }}
+        run: |
+          python3 prove/v70/foto/prova_candidato.py
+          python3 prove/v70/foto/candidato.py --base origin/main --sito sito-gh-pages \
+            --prima "$RUNNER_TEMP/uff-prima" --dopo "$RUNNER_TEMP/uff-dopo" --filtri "$RUNNER_TEMP/filtri.txt"
+          if [ -f "$RUNNER_TEMP/filtri.txt" ]; then
+            node prove/v70/foto/prova_foto.js --prima "$RUNNER_TEMP/uff-prima" --dopo "$RUNNER_TEMP/uff-dopo" \
+              --output "$RUNNER_TEMP/foto-qa/sito" $(cat "$RUNNER_TEMP/filtri.txt")
+          fi
+
+      - name: Cosa vuol dire questo esito
+        if: always()
+        run: |
+          {
+            echo "### Prova delle foto (Chromium)"
+            echo "Controllo visivo complementare: rosso vuol dire che ci sono foto diverse da guardare, verde che non ce ne sono."
+            echo "Non sostituisce STANDARD.md § 7 (320/390/1280, console, movimento, pesi) né la prova sui tre browser: un verde qui non approva la PR."
+            echo "Rapporti negli artefatti: lab/index.html (Lab) e, se la PR tocca sorgenti ufficiali o skin, sito/index.html (pagine vere)."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Carica rapporto e immagini
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: foto-qa-${{ github.run_number }}
+          path: ${{ runner.temp }}/foto-qa/
+          if-no-files-found: warn
+          retention-days: 14
+
