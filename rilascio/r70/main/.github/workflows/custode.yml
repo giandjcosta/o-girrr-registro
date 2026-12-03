@@ -39,5 +39,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          GH_REPO: ${{ github.repository }}  # gh run, gh workflow e gh api senza copia git nella cartella del job
         run: |
           python3 code/calcoli/custode.py --code code --site site

@@ -78,7 +78,8 @@ class ProveCustode(unittest.TestCase):
         giornate = {"9": {"fatta": True}}
         tentativi = {"9:radio": ["2026-12-03T11:00:00+00:00"]}
         runs = {"radio-giornata.yml": [{"status": "completed", "conclusion": "failure",
-                                        "event": "workflow_dispatch", "createdAt": "2026-12-03T11:00:05Z"}]}
+                                        "event": "workflow_dispatch", "createdAt": "2026-12-03T11:00:05Z",
+                                        "attore": "github-actions[bot]"}]}
         falliti = run_falliti(tentativi, 9, runs)
         self.assertEqual(falliti, {"radio-giornata.yml"})
         passo = scegli_passo(dati_giornata(), giornate, tentativi, set(), False, True, ORA, falliti)
@@ -92,6 +93,16 @@ class ProveCustode(unittest.TestCase):
             {"conclusion": "failure", "event": "schedule", "createdAt": "2026-12-03T11:20:00Z"},
         ]}
         self.assertEqual(run_falliti(tentativi, 9, runs), set())
+
+    def test_run_manuale_fallito_non_e_del_custode(self):
+        giornate = {"9": {"fatta": True}}
+        tentativi = {"9:radio": ["2026-12-03T11:00:00+00:00"]}
+        runs = {"radio-giornata.yml": [{"status": "completed", "conclusion": "failure", "event": "workflow_dispatch",
+                                        "createdAt": "2026-12-03T11:10:00Z", "attore": "giandjcosta"}]}
+        falliti = run_falliti(tentativi, 9, runs)
+        self.assertEqual(falliti, set())
+        self.assertIsNone(scegli_passo(dati_giornata(), giornate, tentativi, set(), False, True, ORA, falliti))
+        self.assertEqual(allarmi(dati_giornata(), giornate, tentativi, falliti, False, True, ORA), [])
 
     def test_tentativi_esauriti_solo_allarme(self):
         giornate = {"9": {"fatta": True}}
@@ -124,7 +135,7 @@ class ScenarioFallimentoDownstream(unittest.TestCase):
         def dispatch(comando):
             invii.append(comando[2])
             runs.setdefault(comando[2], []).append({"status": "completed", "conclusion": "failure",
-                                                    "event": "workflow_dispatch",
+                                                    "event": "workflow_dispatch", "attore": "github-actions[bot]",
                                                     "createdAt": dt.datetime.now(dt.timezone.utc).isoformat()})
 
         def salva(code_, tentativi, passo):
@@ -155,6 +166,25 @@ class ScenarioFallimentoDownstream(unittest.TestCase):
             self.assertEqual(self.giro(code, site, runs, invii), 1)  # di nuovo fallito: solo allarme
             self.assertEqual(self.giro(code, site, runs, invii), 1)  # niente terzo invio, allarme resta
             self.assertEqual(invii, ["radio-giornata.yml", "radio-giornata.yml"])
+
+    def test_run_manuale_fallito_non_fa_riprovare(self):
+        """Dopo l'invio del Custode qualcuno lancia a mano la Radio e fallisce: niente secondo invio, niente allarme."""
+        with tempfile.TemporaryDirectory() as tmp:
+            code, site = pathlib.Path(tmp, "code"), pathlib.Path(tmp, "site")
+            (code / "calcoli").mkdir(parents=True)
+            (site / "girrr" / "video").mkdir(parents=True)
+            dati = dati_giornata()
+            dati["calcTs"]["serie"] = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=200)).isoformat()
+            (site / "data.json").write_text(json.dumps(dati), encoding="utf-8")
+            (code / "calcoli" / "giornate.json").write_text('{"9": {"fatta": true}}', encoding="utf-8")
+            (site / "girrr" / "video" / "g09.mp4").write_text("", encoding="utf-8")
+            runs, invii = {}, []
+            self.assertEqual(self.giro(code, site, runs, invii), 0)
+            runs["radio-giornata.yml"] = [{"status": "completed", "conclusion": "failure", "event": "workflow_dispatch",
+                                           "attore": "giandjcosta",
+                                           "createdAt": (dt.datetime.now(dt.timezone.utc) + dt.timedelta(seconds=5)).isoformat()}]
+            self.assertEqual(self.giro(code, site, runs, invii), 0)
+            self.assertEqual(invii, ["radio-giornata.yml"])
 
 
 if __name__ == "__main__":

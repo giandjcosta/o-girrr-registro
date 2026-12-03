@@ -9,6 +9,7 @@ La fase è «fatta» solo dall'esito positivo vero: calcoli in giornate.json, Ra
 import argparse
 import datetime as dt
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -19,6 +20,7 @@ FASI = {"calcoli": "dopo-giornata.yml", "radio": "radio-giornata.yml", "video": 
 FALLITI = {"failure", "cancelled", "timed_out", "startup_failure"}
 SCADENZA = dt.timedelta(hours=6)  # più del run più lungo (Radio con Gemini)
 MAX_TENTATIVI = 2
+BOT = "github-actions[bot]"  # chi risulta autore dei run lanciati dal Custode con GITHUB_TOKEN
 
 
 def leggi_json(percorso, predefinito=None):
@@ -103,7 +105,11 @@ def puo_rilanciare(tentativi, chiave, flusso, falliti, ora):
 
 
 def run_falliti(tentativi, giornata, runs):
-    """Flussi il cui run manuale partito dopo l'ultimo invio è finito male."""
+    """Flussi il cui run lanciato dal Custode (dopo l'ultimo invio) è finito male.
+
+    Conta solo i run workflow_dispatch lanciati con il token del workflow (github-actions[bot]): un run lanciato a mano
+    da una persona nello stesso periodo, anche se fallisce, non è un tentativo del Custode.
+    """
     falliti = set()
     for fase, flusso in FASI.items():
         lista = invii(tentativi, f"{giornata}:{fase}")
@@ -111,7 +117,8 @@ def run_falliti(tentativi, giornata, runs):
             continue
         dopo = istante(lista[-1]) - dt.timedelta(minutes=2)
         if any(
-            run.get("event") == "workflow_dispatch" and run.get("conclusion") in FALLITI
+            run.get("event") == "workflow_dispatch" and run.get("attore") == BOT
+            and run.get("conclusion") in FALLITI
             and istante(run["createdAt"]) >= dopo
             for run in runs.get(flusso, [])
         ):
@@ -199,18 +206,23 @@ def controlla_dispatch(argomenti):
 
 
 def leggi_runs():
-    """Ultimi run di ogni flusso, con stato, esito, evento e data."""
+    """Ultimi run di ogni flusso, con stato, esito, evento, data e chi li ha lanciati."""
     runs = {}
     for flusso in FLUSSI:
-        testo = gh(
-            "run", "list", "--workflow", flusso, "--limit", "20",
-            "--json", "status,conclusion,event,createdAt",
-        )
+        # L'API REST dice chi ha lanciato il run (gh run list no): serve per riconoscere i run del Custode.
+        repo = os.environ.get("GH_REPO") or os.environ["REPO"]  # il job parte fuori da una copia git
+        testo = gh("api", f"repos/{repo}/actions/workflows/{flusso}/runs?per_page=20")
         try:
-            runs_flusso = json.loads(testo or "[]")
+            lista = json.loads(testo or "{}").get("workflow_runs", [])
         except json.JSONDecodeError as errore:
             raise RuntimeError(f"Risposta JSON non valida per {flusso}: {errore}") from errore
-        runs[flusso] = runs_flusso
+        runs[flusso] = [
+            {
+                "status": run.get("status"), "conclusion": run.get("conclusion"), "event": run.get("event"),
+                "createdAt": run.get("created_at"), "attore": (run.get("triggering_actor") or {}).get("login"),
+            }
+            for run in lista
+        ]
     return runs
 
 
