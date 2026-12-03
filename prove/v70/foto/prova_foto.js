@@ -169,7 +169,9 @@ async function attendiQuiete(pagina) {
 async function fotoBase(browser, baseInfo, schermata, data, grafica, percorso) {
   const { base, localeRoot } = baseInfo;
   const id = [base, schermata.nome, data, grafica.nome].join('|');
-  let stato = contesti.get(id);
+  // Claude, 3 dicembre: un contesto nuovo per ogni foto. Riusandolo fra le pagine dello stesso schermo, i dati lasciati dalle
+  // pagine precedenti (archivi del browser che localStorage.clear() non tocca) cambiavano i contatori della Curva da un giro all'altro.
+  let stato = null;
   if (!stato) {
     const contesto = await browser.newContext({
       viewport: { width: schermata.width, height: schermata.height }, deviceScaleFactor: schermata.scale,
@@ -177,14 +179,28 @@ async function fotoBase(browser, baseInfo, schermata, data, grafica, percorso) {
       serviceWorkers: 'block',
     });
     await contesto.clock.install({ time: new Date(data).toISOString() });
+    // Claude, 3 dicembre: orologio fermo. Con il solo install il tempo della pagina scorreva col tempo vero, e i numeri che
+    // crescono con Date.now() (contatori dei post della Curva) cambiavano da un giro all'altro. Ora avanza solo con fastForward,
+    // sempre degli stessi passi e nello stesso ordine di pagine per «prima» e «dopo».
+    await contesto.clock.pauseAt(new Date(data).getTime() + 1000);
     await contesto.addInitScript(({ stadio }) => {
       try {
         localStorage.clear(); sessionStorage.clear();
         localStorage.setItem('orr_gv', stadio ? 'n' : 'a');
       } catch (_) {}
       // Sponsor e altri elementi decorativi usano Math.random: stessa sequenza a ogni apertura.
-      let seme = 7012026;
-      Math.random = () => { seme = (seme * 1664525 + 1013904223) >>> 0; return seme / 4294967296; };
+      // Claude, 3 dicembre: una sequenza per ogni file che chiama Math.random. Con una sequenza sola la neve dell'Inverno, che
+      // pesca numeri a ogni fotogramma, spostava i numeri presi dopo dalla Curva (contatori dei post diversi da un giro all'altro).
+      const semi = new Map();
+      Math.random = () => {
+        const pila = (new Error().stack || '').split('\n').slice(2);
+        const riga = pila.find(r => /https?:|file:/.test(r)) || '';
+        const file = (riga.match(/(https?:\/\/[^\s)]+?|file:[^\s)]+?):\d+:\d+/) || [, ''])[1];
+        let seme = semi.has(file) ? semi.get(file) : 7012026;
+        seme = (seme * 1664525 + 1013904223) >>> 0;
+        semi.set(file, seme);
+        return seme / 4294967296;
+      };
       // Claude, 3 dicembre 2026 (revisione della PR #168): niente scorrimento morbido. Le file di schede (per esempio i cerchi
       // delle giornate del Tabellone) scorrevano ancora da sole quando partiva la foto: falsi allarmi fino allo 0,7%.
       const senzaMorbido = o => (o && typeof o === 'object' && o.behavior === 'smooth') ? Object.assign({}, o, { behavior: 'auto' }) : o;
@@ -234,7 +250,7 @@ async function fotoBase(browser, baseInfo, schermata, data, grafica, percorso) {
       } else await route.continue();
     });
     stato = { contesto, richiesteBloccate };
-    contesti.set(id, stato);
+    contesti.set(id + '|' + percorso.nome, stato);
   }
   const { contesto, richiesteBloccate } = stato;
   const pagina = await contesto.newPage();
@@ -259,7 +275,17 @@ async function fotoBase(browser, baseInfo, schermata, data, grafica, percorso) {
       await Promise.all([...document.images].map(img => img.decode().catch(() => null)));
       if (document.fonts) await document.fonts.ready;
     });
+    // Claude, 3 dicembre: prima la rete ferma, poi l'orologio. L'anteprima della Curva (Home, Spogliatoio) sceglie i post con
+    // Date.now() quando arrivano i dati: se arrivavano prima o dopo il salto di 3,5 secondi, la foto cambiava (7-8%).
+    await pagina.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => null);
     await contesto.clock.fastForward(3500);
+    // Claude, 3 dicembre: dati caricati dopo (per esempio l'anteprima della Curva nello Spogliatoio) arrivavano in un giro sì e
+    // in uno no (7,97% di differenza). Si aspetta che la rete sia ferma, si fa scattare un altro po' l'orologio e si riaspetta.
+    for (let i = 0; i < 2; i++) {
+      await pagina.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => null);
+      await contesto.clock.fastForward(1000);
+    }
+    await pagina.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => null);
     await attendiQuiete(pagina);
     statoPagina = await pagina.evaluate(() => ({
       titolo: document.title, altezza: document.documentElement.scrollHeight,
@@ -270,6 +296,8 @@ async function fotoBase(browser, baseInfo, schermata, data, grafica, percorso) {
   // L'etichetta fissa del Lab («Versione di prova …», lab62.js) cambia posto nelle foto a pagina intera: non si fotografa.
   const immagine = await pagina.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide', type: 'png', style: STILE_FOTO });
   await pagina.close();
+  await contesto.close().catch(() => {});
+  contesti.delete(id + '|' + percorso.nome);
   return {
     immagine, errori, apertura, richiesteBloccate: [...richiesteBloccate].sort(),
     statoHttp, urlFinale: urlRapporto(urlFinale), statoPagina,
