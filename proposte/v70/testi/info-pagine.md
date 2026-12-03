@@ -5,10 +5,10 @@ Testi identici in Lega e Stadio. Solo ciò che esiste davvero oggi sul sito. Liv
 ## Home
 
 **Cosa c’è**
-La Home è il punto di partenza. Mostra la sezione «Oggi al Girrr» con la squadra selezionata, il prossimo turno e le novità disponibili. Sotto ci sono i collegamenti alle altre sezioni (Spogliatoio, Giornale, Tabellone, Totogirrr, Albo d’oro, Carriera, Curva e altre voci presenti nella pagina). C’è anche il link alla lega su Leghe Fantacalcio.
+La Home è il punto di partenza. Mostra i riquadri e le sezioni presenti oggi sulla pagina (squadra selezionata, prossimo turno, novità, collegamenti alle altre sezioni). C’è anche il link alla lega su Leghe Fantacalcio. Le voci esatte visibili dipendono dalla versione online; non si descrivono sezioni non presenti.
 
 **Come si usa**
-Scegli la squadra dal selettore in alto, se presente. Usa i riquadri per entrare nelle sezioni. I collegamenti rapidi visibili sulla pagina portano a risultati, Curva e Notifiche. L’avviso di nuova versione, se presente, resta in cima.
+Scegli la squadra dal selettore in alto, se presente. Usa i riquadri e i collegamenti visibili per entrare nelle sezioni. L’avviso di nuova versione, se presente, resta in cima.
 
 ## Tabellone
 
