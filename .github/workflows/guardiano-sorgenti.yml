@@ -1,0 +1,47 @@
+name: Claude - Guardiano delle sorgenti
+# 7.0, passo 1 (Claude, 1° dicembre 2026; piano approvato da Gianluca il 1° dicembre).
+# Confronta il registro con il sito pubblicato (gh-pages di o-fant-a-girrr): sorgenti ufficiali, skin e CSS compatti
+# rigenerati da compatta.py. Rosso se qualcosa è diverso. Non scrive niente, né qui né sul sito.
+# - Nelle PR e nei rami degli assistenti che toccano sorgenti, skin o rilasci. Una PR che cambia una pagina prima del
+#   rilascio resta rossa finché la modifica non è su gh-pages: è voluto (ordine fisso: prima gh-pages, poi main).
+# - Ogni giorno alle 6:47 UTC (minuto «strano», STANDARD/passo 2): trova le modifiche fatte solo sul sito.
+on:
+  pull_request:
+    paths:
+      - 'ufficiale/src/sito/**'
+      - 'temi/**'
+      - 'rilascio/**'
+      - 'prove/v70/guardiano.py'
+      - '.github/workflows/guardiano-sorgenti.yml'
+  push:
+    branches: ['claude/**', 'chatgpt/**', 'codex/**', 'grok/**', 'vscode/**', 'perplexity/**', 'gianluca/**']
+    paths:
+      - 'ufficiale/src/sito/**'
+      - 'temi/**'
+      - 'prove/v70/guardiano.py'
+      - '.github/workflows/guardiano-sorgenti.yml'
+  schedule:
+    - cron: '47 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: guardiano-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  guardiano:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sito pubblicato (gh-pages, sola lettura)
+        uses: actions/checkout@v4
+        with:
+          repository: giandjcosta/o-fant-a-girrr
+          ref: gh-pages
+          path: sito-gh-pages
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Registro e sito dicono la stessa cosa?
+        run: python3 prove/v70/guardiano.py --sito sito-gh-pages --md "$GITHUB_STEP_SUMMARY"
