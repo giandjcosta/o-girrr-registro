@@ -76,10 +76,9 @@ class ProveCustode(unittest.TestCase):
 
     def test_run_avviato_fallito_riprova_e_segnala(self):
         giornate = {"9": {"fatta": True}}
-        tentativi = {"9:radio": ["2026-12-03T11:00:00+00:00"]}
-        runs = {"radio-giornata.yml": [{"status": "completed", "conclusion": "failure",
-                                        "event": "workflow_dispatch", "createdAt": "2026-12-03T11:00:05Z",
-                                        "attore": "github-actions[bot]"}]}
+        tentativi = {"9:radio": ["2026-12-03T11:00:00+00:00"], "9:radio:run": 501}
+        runs = {"radio-giornata.yml": [{"id": 501, "status": "completed", "conclusion": "failure",
+                                        "event": "workflow_dispatch", "createdAt": "2026-12-03T11:00:05Z"}]}
         falliti = run_falliti(tentativi, 9, runs)
         self.assertEqual(falliti, {"radio-giornata.yml"})
         passo = scegli_passo(dati_giornata(), giornate, tentativi, set(), False, True, ORA, falliti)
@@ -87,18 +86,43 @@ class ProveCustode(unittest.TestCase):
         self.assertTrue(allarmi(dati_giornata(), giornate, tentativi, falliti, False, True, ORA))
 
     def test_run_vecchio_o_di_orario_non_conta(self):
-        tentativi = {"9:radio": ["2026-12-03T11:00:00+00:00"]}
+        tentativi = {"9:radio": ["2026-12-03T11:00:00+00:00"], "9:radio:run": 501}
         runs = {"radio-giornata.yml": [
-            {"conclusion": "failure", "event": "workflow_dispatch", "createdAt": "2026-12-03T09:00:00Z"},
-            {"conclusion": "failure", "event": "schedule", "createdAt": "2026-12-03T11:20:00Z"},
+            {"id": 400, "conclusion": "failure", "event": "workflow_dispatch", "createdAt": "2026-12-03T09:00:00Z"},
+            {"id": 502, "conclusion": "failure", "event": "schedule", "createdAt": "2026-12-03T11:20:00Z"},
+            {"id": 501, "status": "in_progress", "conclusion": None, "event": "workflow_dispatch"},
         ]}
         self.assertEqual(run_falliti(tentativi, 9, runs), set())
+
+    def test_altro_dispatch_bot_non_correlato_non_conta(self):
+        """Un altro workflow lancia la Radio con lo stesso token (github-actions[bot]) e fallisce: non è il run del Custode."""
+        tentativi = {"9:radio": ["2026-12-03T11:00:00+00:00"], "9:radio:run": 501}
+        runs = {"radio-giornata.yml": [
+            {"id": 503, "conclusion": "failure", "event": "workflow_dispatch", "createdAt": "2026-12-03T11:00:30Z"},
+            {"id": 501, "conclusion": "success", "event": "workflow_dispatch", "createdAt": "2026-12-03T11:00:05Z"},
+        ]}
+        self.assertEqual(run_falliti(tentativi, 9, runs), set())
+
+    def test_senza_identificativo_decide_la_scadenza(self):
+        tentativi = {"9:radio": ["2026-12-03T11:00:00+00:00"]}
+        runs = {"radio-giornata.yml": [{"id": 501, "conclusion": "failure", "event": "workflow_dispatch"}]}
+        self.assertEqual(run_falliti(tentativi, 9, runs), set())
+
+    def test_invio_rest_con_input_e_identificativo(self):
+        risultato = SimpleNamespace(returncode=0, stdout='{"workflow_run_id": 777}', stderr="")
+        with patch.dict("os.environ", {"GH_REPO": "o/r"}), patch("custode.subprocess.run", return_value=risultato) as run:
+            self.assertEqual(custode.invia({"flusso": "radio-giornata.yml", "input": ["-f", "subito=1"]}), 777)
+        comando = run.call_args[0][0]
+        self.assertIn("repos/o/r/actions/workflows/radio-giornata.yml/dispatches", comando)
+        self.assertIn("inputs[subito]=1", comando)
+        self.assertIn("return_run_details=true", comando)
 
     def test_run_manuale_fallito_non_e_del_custode(self):
         giornate = {"9": {"fatta": True}}
         tentativi = {"9:radio": ["2026-12-03T11:00:00+00:00"]}
-        runs = {"radio-giornata.yml": [{"status": "completed", "conclusion": "failure", "event": "workflow_dispatch",
-                                        "createdAt": "2026-12-03T11:10:00Z", "attore": "giandjcosta"}]}
+        tentativi["9:radio:run"] = 501
+        runs = {"radio-giornata.yml": [{"id": 900, "status": "completed", "conclusion": "failure", "event": "workflow_dispatch",
+                                        "createdAt": "2026-12-03T11:10:00Z"}]}
         falliti = run_falliti(tentativi, 9, runs)
         self.assertEqual(falliti, set())
         self.assertIsNone(scegli_passo(dati_giornata(), giornate, tentativi, set(), False, True, ORA, falliti))
@@ -132,20 +156,26 @@ class ScenarioFallimentoDownstream(unittest.TestCase):
     """Dispatch accettato, run del destinatario fallito, giri successivi del Custode (gh e git finti)."""
 
     def giro(self, code, site, runs, invii):
-        def dispatch(comando):
-            invii.append(comando[2])
-            runs.setdefault(comando[2], []).append({"status": "completed", "conclusion": "failure",
-                                                    "event": "workflow_dispatch", "attore": "github-actions[bot]",
-                                                    "createdAt": dt.datetime.now(dt.timezone.utc).isoformat()})
+        def dispatch(passo):
+            invii.append(passo["flusso"])
+            run_id = 600 + len(invii)
+            runs.setdefault(passo["flusso"], []).append({"id": run_id, "status": "completed", "conclusion": "failure",
+                                                         "event": "workflow_dispatch",
+                                                         "createdAt": dt.datetime.now(dt.timezone.utc).isoformat()})
+            return run_id
 
-        def salva(code_, tentativi, passo):
+        def salva(code_, tentativi, passo, run_id=None):
             chiave = f"{passo['giornata']}:{passo['fase']}"
-            tentativi[chiave] = custode.invii(tentativi, chiave) + [dt.datetime.now(dt.timezone.utc).isoformat()]
+            if run_id is None:
+                tentativi[chiave] = custode.invii(tentativi, chiave) + [dt.datetime.now(dt.timezone.utc).isoformat()]
+                tentativi.pop(f"{chiave}:run", None)
+            else:
+                tentativi[f"{chiave}:run"] = run_id
             (code_ / "calcoli" / "custode-tentativi.json").write_text(json.dumps(tentativi), encoding="utf-8")
 
         argv = ["custode.py", "--code", str(code), "--site", str(site)]
         with patch.object(sys, "argv", argv), patch("custode.leggi_runs", return_value=runs), \
-                patch("custode.controlla_dispatch", side_effect=dispatch), \
+                patch("custode.invia", side_effect=dispatch), \
                 patch("custode.salva_tentativo", side_effect=salva):
             return custode.main()
 
@@ -180,8 +210,7 @@ class ScenarioFallimentoDownstream(unittest.TestCase):
             (site / "girrr" / "video" / "g09.mp4").write_text("", encoding="utf-8")
             runs, invii = {}, []
             self.assertEqual(self.giro(code, site, runs, invii), 0)
-            runs["radio-giornata.yml"] = [{"status": "completed", "conclusion": "failure", "event": "workflow_dispatch",
-                                           "attore": "giandjcosta",
+            runs["radio-giornata.yml"] = [{"id": 999, "status": "completed", "conclusion": "failure", "event": "workflow_dispatch",
                                            "createdAt": (dt.datetime.now(dt.timezone.utc) + dt.timedelta(seconds=5)).isoformat()}]
             self.assertEqual(self.giro(code, site, runs, invii), 0)
             self.assertEqual(invii, ["radio-giornata.yml"])

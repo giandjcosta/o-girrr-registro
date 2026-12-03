@@ -20,7 +20,6 @@ FASI = {"calcoli": "dopo-giornata.yml", "radio": "radio-giornata.yml", "video": 
 FALLITI = {"failure", "cancelled", "timed_out", "startup_failure"}
 SCADENZA = dt.timedelta(hours=6)  # più del run più lungo (Radio con Gemini)
 MAX_TENTATIVI = 2
-BOT = "github-actions[bot]"  # chi risulta autore dei run lanciati dal Custode con GITHUB_TOKEN
 
 
 def leggi_json(percorso, predefinito=None):
@@ -105,23 +104,19 @@ def puo_rilanciare(tentativi, chiave, flusso, falliti, ora):
 
 
 def run_falliti(tentativi, giornata, runs):
-    """Flussi il cui run lanciato dal Custode (dopo l'ultimo invio) è finito male.
+    """Flussi il cui run lanciato dal Custode con l'ultimo invio è finito male.
 
-    Conta solo i run workflow_dispatch lanciati con il token del workflow (github-actions[bot]): un run lanciato a mano
-    da una persona nello stesso periodo, anche se fallisce, non è un tentativo del Custode.
+    Conta solo il run con l'identificativo che GitHub ha restituito all'invio (salvato in "<giornata>:<fase>:run"):
+    un altro run dello stesso flusso, lanciato a mano o da un altro workflow, anche se fallisce, non è un tentativo
+    del Custode. Senza identificativo (invio non accettato) non c'è nessun run da controllare: decide la scadenza.
     """
     falliti = set()
     for fase, flusso in FASI.items():
-        lista = invii(tentativi, f"{giornata}:{fase}")
-        if not lista:
+        chiave = f"{giornata}:{fase}"
+        if not invii(tentativi, chiave) or not tentativi.get(f"{chiave}:run"):
             continue
-        dopo = istante(lista[-1]) - dt.timedelta(minutes=2)
-        if any(
-            run.get("event") == "workflow_dispatch" and run.get("attore") == BOT
-            and run.get("conclusion") in FALLITI
-            and istante(run["createdAt"]) >= dopo
-            for run in runs.get(flusso, [])
-        ):
+        if any(run.get("id") == tentativi[f"{chiave}:run"] and run.get("conclusion") in FALLITI
+               for run in runs.get(flusso, [])):
             falliti.add(flusso)
     return falliti
 
@@ -200,16 +195,27 @@ def controlla_dispatch(argomenti):
     if risultato.returncode:
         raise RuntimeError(
             risultato.stderr.strip()
-            or f"gh workflow run è uscito con {risultato.returncode}"
+            or f"gh {argomenti[0]} è uscito con {risultato.returncode}"
         )
     return risultato.stdout
 
 
+def invia(passo):
+    """Lancia il flusso con l'API REST e restituisce l'identificativo del run creato (return_run_details)."""
+    repo = os.environ.get("GH_REPO") or os.environ["REPO"]
+    campi = [c if c == "-f" else f"inputs[{c.replace('=', ']=', 1)}" for c in passo["input"]]  # subito=1 → inputs[subito]=1
+    testo = controlla_dispatch(["api", "-X", "POST", f"repos/{repo}/actions/workflows/{passo['flusso']}/dispatches",
+                                "-f", "ref=main", "-F", "return_run_details=true", *campi])
+    try:
+        return json.loads(testo or "{}").get("workflow_run_id")
+    except json.JSONDecodeError:
+        return None
+
+
 def leggi_runs():
-    """Ultimi run di ogni flusso, con stato, esito, evento, data e chi li ha lanciati."""
+    """Ultimi run di ogni flusso, con identificativo, stato, esito, evento e data."""
     runs = {}
     for flusso in FLUSSI:
-        # L'API REST dice chi ha lanciato il run (gh run list no): serve per riconoscere i run del Custode.
         repo = os.environ.get("GH_REPO") or os.environ["REPO"]  # il job parte fuori da una copia git
         testo = gh("api", f"repos/{repo}/actions/workflows/{flusso}/runs?per_page=20")
         try:
@@ -218,17 +224,22 @@ def leggi_runs():
             raise RuntimeError(f"Risposta JSON non valida per {flusso}: {errore}") from errore
         runs[flusso] = [
             {
-                "status": run.get("status"), "conclusion": run.get("conclusion"), "event": run.get("event"),
-                "createdAt": run.get("created_at"), "attore": (run.get("triggering_actor") or {}).get("login"),
+                "id": run.get("id"), "status": run.get("status"), "conclusion": run.get("conclusion"), "event": run.get("event"),
+                "createdAt": run.get("created_at"),
             }
             for run in lista
         ]
     return runs
 
 
-def salva_tentativo(code, tentativi, passo):
+def salva_tentativo(code, tentativi, passo, run_id=None):
+    """Prima dell'invio aggiunge l'ora al marker (e toglie l'identificativo del run precedente); dopo, con run_id, salva il nuovo."""
     chiave = f"{passo['giornata']}:{passo['fase']}"
-    tentativi[chiave] = invii(tentativi, chiave) + [dt.datetime.now(dt.timezone.utc).isoformat()]
+    if run_id is None:
+        tentativi[chiave] = invii(tentativi, chiave) + [dt.datetime.now(dt.timezone.utc).isoformat()]
+        tentativi.pop(f"{chiave}:run", None)
+    else:
+        tentativi[f"{chiave}:run"] = run_id
     percorso = code / "calcoli" / "custode-tentativi.json"
     percorso.parent.mkdir(parents=True, exist_ok=True)
     temporaneo = percorso.with_suffix(".json.tmp")
@@ -247,7 +258,7 @@ def salva_tentativo(code, tentativi, passo):
     esegui("config", "user.name", "github-actions[bot]")
     esegui("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
     esegui("add", "calcoli/custode-tentativi.json")
-    esegui("commit", "-m", f"Custode: registra un tentativo {passo['fase']} della {passo['giornata']}")
+    esegui("commit", "-m", f"Custode: registra {'il run' if run_id else 'un tentativo'} {passo['fase']} della {passo['giornata']}")
     esegui("pull", "--rebase", "origin", "main")
     esegui("push", "origin", "main")
     return True
@@ -280,9 +291,10 @@ def main():
         print("Custode: nessun passo da rilanciare")
     else:
         salva_tentativo(code, tentativi, passo)
-        comando = ["workflow", "run", passo["flusso"], "--ref", "main", *passo["input"]]
         try:
-            controlla_dispatch(comando)
+            run_id = invia(passo)
+            if run_id:
+                salva_tentativo(code, tentativi, passo, run_id)
             print(f"Custode: rilancio inviato per {passo['fase']} della giornata {passo['giornata']}")
         except RuntimeError as errore:
             messaggi.append(f"invio di {passo['flusso']} non riuscito ({errore}); il marker scade da solo")
