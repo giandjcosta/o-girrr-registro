@@ -13,7 +13,10 @@ Una pagina unificata ha UNA sola sorgente: la pagina della Lega (girrr/NOME.html
   3. Fondo della prima apertura · html{background-color:#1d2a52} (Lega) diventa #141d3d (Stadio): sta nel <head>, prima che la
      pagina sappia che grafica ha. Gli stessi due colori in tutte le pagine che lo hanno (misura del 3 dicembre).
   4. Subito dopo <!doctype html>, nella copia dello Stadio, una riga dice che è generata e da dove.
-  5. Differenze vere · se una pagina dello Stadio deve dire o fare altro, lo fa con body[data-skin=stadio] nello stile o con
+  5. Blocchi solo dello Stadio · nella Lega un segnaposto di una riga, <!--stadio:NOME-->, nel punto dove lo Stadio ha il
+     blocco; il generatore lo sostituisce con rilascio/r70/lega-stadio/stadio-NOME.css (uno per tutte le pagine).
+     Oggi: skin-nuova (stile delle schede nuove dello Stadio, uguale in 10 pagine).
+  6. Differenze vere · se una pagina dello Stadio deve dire o fare altro, lo fa con body[data-skin=stadio] nello stile o con
      document.body.dataset.skin nel codice, dentro l'unica sorgente.
 
 Le pagine unificate sono in UNIFICATE. Per ognuna:
@@ -28,12 +31,14 @@ Tornare indietro: si toglie la pagina da UNIFICATE; la copia dello Stadio resta 
 import difflib, pathlib, re, sys
 
 # Pagine con una sola sorgente (la Lega). Si aggiungono una alla volta, dopo la prova delle foto e il sì di Gianluca.
-UNIFICATE = ['campo.html']
+UNIFICATE = ['campo.html', 'notifiche.html', 'versioni.html']
 
 ATTR = re.compile(r'\b(src|href)="([^"]*)"')
 BODY = re.compile(r'<body\b[^>]*>')
 SKIN = re.compile(r'\b(data-skin|data-v53-skin|data-v53-skinname)="lega"')
 AVVISO = '<!-- Pagina generata da girrr/{nome} con rilascio/r70/lega-stadio/genera.py (7.0): non cambiarla a mano. -->\n'
+QUI = pathlib.Path(__file__).resolve().parent
+SEGNAPOSTO = re.compile(r'<!--stadio:([a-z0-9-]+)-->')
 FONDO = ('html{background-color:#1d2a52}', 'html{background-color:#141d3d}')
 
 
@@ -58,6 +63,7 @@ def genera(testo, lega, stadio, obbligo=True, nome=''):
         raise SystemExit('Il <body> non dice che grafica ha (data-skin="lega" o data-v53-skin="lega")')
     testo = testo[:m.start()] + corpo + testo[m.end():]
     testo = testo.replace(FONDO[0], FONDO[1], 1)
+    testo = SEGNAPOSTO.sub(lambda x: (QUI / f'stadio-{x.group(1)}.css').read_text(encoding='utf-8').rstrip('\n'), testo)
     if obbligo:
         riga, _, resto = testo.partition('\n')
         if not riga.lower().startswith('<!doctype'):

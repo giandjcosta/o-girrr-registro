@@ -11,8 +11,8 @@ Misura con `python3 rilascio/r70/lega-stadio/genera.py lab/integrata-62 --misura
 | Pagina | Righe diverse oggi | Dopo le regole | Cosa resta |
 |---|---:|---:|---|
 | `campo.html` | 7 | **0** | Niente: fatta nel Lab (vedi sotto) |
-| `notifiche.html` | 14 | 7 | Blocco di stile solo dello Stadio (`<style id="skin-nuova">`) |
-| `versioni.html` | 12 | 7 | Lo stesso blocco |
+| `notifiche.html` | 14 | **0** | Fatta nel Lab (blocco `skin-nuova` dal segnaposto) |
+| `versioni.html` | 12 | **0** | Fatta nel Lab, come Notifiche |
 | `derby.html` | 19 | 8 | Lo stesso blocco più il carattere dello Stadio (`font/originali.css`) |
 | `rivalita.html` | 17 | 8 | Come il Derby |
 | `albo.html` | 22 | 9 | Come il Derby, più un percorso dentro il JavaScript (`fetch('../data.json')`) |
@@ -34,22 +34,23 @@ Nota: `rivalita.html`, `squadre.html`, `statistiche.html` e `totogirrr.html` non
 1. **Percorsi.** Da `stadio/girrr/` si sta una cartella più in basso. Quindi `../X` diventa `../../X`, un file che esiste solo nella Lega (`v55/`, `v60/`, `dati/`…) diventa `../../girrr/X`, e un file che c'è in tutte e due resta com'è. Per ora la regola tocca solo gli attributi `src` e `href`.
 2. **Grafica.** Nel `<body>`, `data-skin`, `data-v53-skin` e `data-v53-skinname` passano da `lega` a `stadio`.
 3. **Fondo della prima apertura.** `html{background-color:#1d2a52}` (Lega) diventa `#141d3d` (Stadio): sono gli stessi due colori in tutte le 6 pagine che lo hanno.
-4. **Avviso.** Subito dopo `<!doctype html>` la copia dello Stadio dice che è generata e da dove: «non cambiarla a mano».
+4. **Blocchi solo dello Stadio.** Nella Lega un segnaposto di una riga, `<!--stadio:NOME-->`, nel punto dove lo Stadio ha il blocco; il generatore lo sostituisce con `rilascio/r70/lega-stadio/stadio-NOME.css`, un solo file per tutte le pagine. Il primo è `skin-nuova` (2603 byte, uguale in 10 pagine). Il blocco resta in linea com'è oggi: niente file nuovo da caricare sul sito e niente `?v=`.
+5. **Avviso.** Subito dopo `<!doctype html>` la copia dello Stadio dice che è generata e da dove: «non cambiarla a mano».
 
 **Ogni grafica tiene la sua faccia.** Le differenze vere dello Stadio stanno nell'unica sorgente:
 - lo stile in regole `body[data-skin=stadio] …`, come già fa il Campo;
-- quello che si ripete in più pagine (il blocco `skin-nuova`, il carattere Lobster) va nel file comune **`assets/stadio.css`**. Lo caricano solo le pagine dello Stadio: lo aggiunge il generatore, con una regola nuova;
+- quello che si ripete in più pagine (il blocco `skin-nuova`, il carattere Lobster) sta in un solo file del generatore (`stadio-NOME.css`) e finisce in linea nelle pagine dello Stadio. Un file `assets/stadio.css` caricato dal sito serve solo se un giorno conviene alla cache del telefono: per ora no;
 - i percorsi dentro il JavaScript (`fetch('../data.json')`) diventano una regola in più del generatore, solo per le stringhe che cominciano con `../`, provata pagina per pagina. In alternativa si possono scrivere a partire da una costante della pagina.
 
 **Indirizzi invariati.** `girrr/NOME.html` e `stadio/girrr/NOME.html` restano dove sono, per segnalibri, link e app installate.
 
-**Da decidere con Gianluca guardando il Campo nel Lab:** restare con la pagina dello Stadio *generata* (questa proposta), oppure passare più avanti a *una sola pagina che sceglie la grafica* mentre si apre. Consiglio la prima strada: il sito resta fatto di file normali, non c'è JavaScript in più all'apertura, e la si prova byte per byte. La seconda strada si può fare dopo, quando tutte le pagine saranno generate.
+**Deciso da Gianluca il 3 dicembre: «Vai con la pagina generata».** L'alternativa era con la pagina dello Stadio *generata* (questa proposta), oppure passare più avanti a *una sola pagina che sceglie la grafica* mentre si apre. Consiglio la prima strada: il sito resta fatto di file normali, non c'è JavaScript in più all'apertura, e la si prova byte per byte. La seconda strada si può fare dopo, quando tutte le pagine saranno generate.
 
 ## In che ordine
 Una pagina per volta, dalla più vicina. Ogni pagina è un passo con le sue prove:
 1. **Campo** (0 righe dopo le regole): **fatto nel Lab**, vedi sotto.
-2. **Notifiche e Versioni**: nasce `assets/stadio.css` con il blocco `skin-nuova`.
-3. **Derby e Albo**: carattere dello Stadio in `assets/stadio.css` e percorsi dentro il JavaScript.
+2. **Notifiche e Versioni**: **fatte nel Lab** (3 dicembre, scelta di Gianluca: pagina generata).
+3. **Derby e Albo**: stesso blocco `skin-nuova`, la riga del carattere dello Stadio e i percorsi dentro il JavaScript.
 4. **Curva**: come il passo 3, più le immagini dei riepiloghi.
 5. **Giornale, Squadre, Statistiche, Rivalità**, dopo averle portate tra le sorgenti ufficiali.
 6. **Home (`index.html`), Tabellone**: si guarda una riga per volta che cosa è stile e che cosa è codice.
@@ -74,3 +75,10 @@ Una pagina per volta, dalla più vicina. Ogni pagina è un passo con le sue prov
 - **Prova delle foto**, `main` contro questo ramo, pagina Campo, due giri: 16 confronti per giro (Lega e Stadio × normale e Inverno × 4 schermi), **0 pixel diversi, 0 errori, nessun errore JavaScript nuovo**.
 - **Prova dello standard** su `girrr/campo.html` e `stadio/girrr/campo.html` a 320, 390 e 1280 px: «Tutto nello standard».
 - Da qui in poi una modifica al Campo si fa solo in `girrr/campo.html` e si rilancia `genera.py`.
+
+## Seconda tappa nel Lab: Notifiche e Versioni (3 dicembre)
+- `UNIFICATE = ['campo.html', 'notifiche.html', 'versioni.html']`; regola nuova dei blocchi solo dello Stadio, primo blocco `stadio-skin-nuova.css`.
+- Lega: una riga in più per pagina (il segnaposto, un commento HTML). Stadio: identico byte per byte a prima, tranne la riga dell'avviso.
+- `genera.py`: secondo giro «File cambiati: 0»; `--controlla`: 3 pagine, «Diverse: 0».
+- Prova delle foto, `main` contro il ramo, Notifiche, Versioni e Campo, due giri da 48 confronti: 0 errori. Pixel diversi 0 nel primo giro, 3 nel secondo (Notifiche, Inverno, Lega, 390 px), cioè lo stesso rumore di arrotondamento che la stessa cartella dà contro sé stessa. Nessuna foto rifatta, nessun errore JavaScript nuovo.
+- Prova dello standard sulle quattro pagine a 320, 390 e 1280 px: «Tutto nello standard».
