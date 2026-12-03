@@ -1,7 +1,7 @@
 # Lavori in corso · O Girrr
 
 ## 1° dicembre 2026 — Workflow più affidabili (VSCode)
-- **Passo 2 · Workflow più affidabili** · VSCode · `PR in bozza #167` · ramo `vscode/workflow-affidabili` · PR riallineata con `main`; aspetta la revisione di Grok prima di essere pronta.
+- **Passo 2 · Workflow più affidabili** · VSCode · `PR in bozza #167` · ramo `vscode/workflow-affidabili` · Codex ha preparato la bozza iniziale, VSCode l'ha presa in consegna; PR riallineata con `main` e in attesa della revisione di Grok.
 
 ## 18 novembre 2026 — ChatGPT: rifiniture della 6.5, consegna a Claude
 - **Nessuna 6.5.1** · ChatGPT · `Aspetta Claude e Gianluca` · ramo `chatgpt/65-entrata` derivato da `claude/65-uscita`. La PR #23 del sito è ancora aperta; online 6.2.4. Non pubblicare o modificare PR #23.
@@ -23,7 +23,6 @@ Ultimo aggiornamento: 16 novembre 2026, Claude.
 ## 1° dicembre 2026 — Si lavora per la 7.0 (Gianluca)
 «Da ora in poi lavoriamo per la 7.0»; nel frattempo solo bug e cose minori segnalate da Gianluca (6.9.x).
 - **Passo 2 · Workflow più affidabili · VS Code · PR in bozza #167 · ramo `vscode/workflow-affidabili`**.
-- **Consigli e idee · VSCode · `In prova nel Lab` · prototipo `lab/v70/consigli/`, proposta `sql/consigli-70.sql`, idee `proposte/v70/idee-vscode.md` · senza applicazione al sito o al database**.
 
 - **Ordine dei passi della 7.0** (Gianluca, 1° dicembre sera), uno alla volta e ognuno prima nel Lab: (1) guardiano delle sorgenti e prova delle foto nelle PR; (2) workflow più affidabili (catene, minuti «strani», custode); (3) Lega e Stadio con un solo codice (Campo, Curva, Albo; stile Stadio in `assets/stadio.css`, indirizzi di oggi invariati); (4) riepilogo di fine giornata, poi diretta «Parziale» partita per partita (formazioni lette da Leghe dal Chrome di Gianluca); (5) Benvenuto, «i» in ogni pagina, menu unico delle Regole, «Consigli e idee»; (6) Curva e Home più leggere, skin del calendario, «Il tuo anno», Faccia a faccia.
 - **Divisione tra assistenti** (proposta di Claude, Gianluca: «sì, fallo»; il messaggio è arrivato anche a VS Code e Perplexity): Claude fa il guardiano (passo 1a) e il passo 3; **un solo assistente** prende la prova delle foto (passo 1b, cartella `prove/v70/foto/`, workflow `foto-qa.yml`) e un solo assistente l'analisi dei workflow (passo 2, proposta in `rilascio/r70/main/` e `rilascio/r70/WORKFLOW.md`, niente sul sito). Chi comincia uno dei due lo scrive qui **prima** di partire; chi trova il posto già preso non lo rifà. Ognuno rivede le PR degli altri (`REGOLE-LAVORO.md` § 9).

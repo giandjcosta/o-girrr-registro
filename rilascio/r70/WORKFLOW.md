@@ -3,19 +3,21 @@
 **Stato:** proposta nel registro, nessuna applicazione sul sito vero.
 **Ramo:** `vscode/workflow-affidabili`
 **Proposta di Gianluca:** 1° dicembre 2026.
+**Autori del ramo:** Codex ha preparato la bozza iniziale; VSCode ha preso in consegna la proposta e firma i commit successivi.
+**Perimetro:** la tabella fotografa i workflow esistenti, non li modifica. La proposta applicabile qui è solo `custode.yml`.
 
 ## Tabella dei workflow del sito (`main`)
 
 | Workflow | Quando parte | Cosa scrive | Dipende da | Se salta un giro |
 |---|---|---|---|---|
-| `aggiorna-dati.yml` | 04:30 UTC e 07:20–22:20 UTC ogni 3 ore; push del workflow; manuale | `data.json` su `gh-pages` | sorgenti pubbliche di Fantacalcio | il giro successivo aggiorna solo ciò che cambia |
+| `aggiorna-dati.yml` | schedule quotidiana e più giri nella fascia diurna; push del workflow; manuale (inventario del cron esistente) | `data.json` su `gh-pages` | sorgenti pubbliche di Fantacalcio | il giro successivo aggiorna solo ciò che cambia |
 | `avvisa-ramificazioni.yml` | manuale | nessun file; avvisa il Registro | segreto `REGISTRO_AVVISO` | resta manuale; il Registro tiene il controllo giornaliero |
 | `controllo-fallimenti.yml` | 05:50 UTC al giorno; manuale | Issue su GitHub | API GitHub e workflow scritti | un fallimento può restare senza notifica finché non riparte |
 | `curva-coda.yml` | manuale | approva/scarta la coda su `main` | database e coda della Curva | niente doppioni: la coda resta |
-| `curva-subito.yml` | ogni 5 minuti; manuale | post della Curva e marker su `main` | database e dati della Curva | il giro successivo ripete solo ciò che non è uscita |
+| `curva-subito.yml` | schedule frequente; manuale (inventario del cron esistente) | post della Curva e marker su `main` | database e dati della Curva | il giro successivo ripete solo ciò che non è uscita |
 | `dopo-giornata.yml` | ogni 2 ore al minuto 40; manuale; push solo su `moviola-manuale.json` | dati su `gh-pages`; coda, post, Moviola e `giornate.json` su `main` | giornata chiusa e voti | schedule saltato: il custode rileva la giornata chiusa e rilancia una volta |
-| `premi-giornata.yml` | 22:30 UTC al giorno; manuale | database dei premi, nessun file con il normale controllo | dati su `gh-pages` e chiave server | la procedura è rieseguibile e riconosce i duplicati |
-| `radio-giornata.yml` | ogni 20 minuti; manuale | MP3 e riferimenti su `gh-pages`; usa il segreto Gemini | Giornale, calcoli e dati | il giro successivo riprova se Gemini fallisce; il custode rilancia una volta se manca |
+| `premi-giornata.yml` | una volta al giorno; manuale (inventario del cron esistente) | database dei premi, nessun file con il normale controllo | dati su `gh-pages` e chiave server | la procedura è rieseguibile e riconosce i duplicati |
+| `radio-giornata.yml` | schedule periodica; manuale (inventario del cron esistente) | MP3 e riferimenti su `gh-pages`; usa il segreto Gemini | Giornale, calcoli e dati | il giro successivo riprova se Gemini fallisce; il custode rilancia una volta se manca |
 | `release-automatiche.yml` | ogni 3 ore al minuto 23; manuale | tag e release su GitHub | cima di `versioni.json` su `gh-pages` | rieseguibile: una release già esistente non viene rifatta |
 | `scambi-giornata.yml` | 06:41 UTC al giorno; manuale | rose, classifica e dati su `gh-pages`; notizie su `main`; segna gli scambi nel database | importazione delle rose e segreti della Curva | il prossimo giro ripete solo gli scambi ancora aperti |
 | `tifosi-giornata.yml` | ogni 15 minuti ai minuti 4,19,34,49; manuale | dati del voto su `main` e `gh-pages` | database e orari di apertura/chiusura | il giro successivo continua o chiude il voto |
@@ -65,15 +67,18 @@
    - I destinatari sono Giornale/Tabellone, Radio e Video; la coda della Curva resta separata perché ha tempi e approvazione propri.
    - Ogni destinatario controlla prima se il passo è già fatto per quell'ultima giornata.
 
-2. **Orari residui ai minuti strani.**
-   - Evitare `:00` e `:30`: usare valori come `:13`, `:27`, `:41`, `:52`.
+2. **Orari residui ai minuti non tondi.**
+   - Quando un workflow esistente verrà aggiornato con il «Vai», si sposterà il suo orario a un minuto non tondo.
+   - Le schedulazioni esistenti elencate sopra sono solo inventario: in questa PR non si toccano i workflow del sito.
    - Le schedulazioni non sono una garanzia di esecuzione; restano una riserva.
 
 3. **Custode.**
    - `custode.yml` gira ogni ora al minuto 13.
-   - Non scrive dati, legge `gh-pages` e `main`, controlla i run recenti e rilancia al massimo una volta.
+   - Legge `gh-pages` e `main`; prima del dispatch registra su `main` un marker persistente per giornata e fase.
+   - Per la stessa giornata e fase non fa un secondo tentativo, anche se il primo run fallisce.
+   - Controlla i run attivi per non duplicare un lavoro già in corso.
    - Gli impegni attesi sono identici: calcoli, Giornale/Tabellone, Radio e Video della stessa ultima giornata.
-   - Prima di rilanciare cerca run `queued`/`in_progress` e run riusciti nella finestra prevista.
+   - Se `gh run list` o `gh workflow run` escono con errore, il job fallisce in modo esplicito; il marker evita di ripetere una chiamata fallita.
    - Non usa servizi a pagamento nelle prove: è una proposta e non viene lanciata.
 
 4. **Concurrency e push sicuri.**
@@ -92,15 +97,17 @@
 
 ## Come tornare indietro
 
-Questa proposta non è applicata al sito. Nel registro basta chiudere la PR o annullare il merge:
+Questa proposta non è applicata al sito. Se la PR del Registro viene unita con «Squash and merge», annullarla con:
 
 ```text
-git revert -m 1 <merge-commit>
+git revert <sha-del-commit-squash>
 ```
 
 ## Risultato di actionlint
 
-- Prova del 2 dicembre 2026: `actionlint v1.7.7` sui tre file in `rilascio/r70/main/.github/workflows/`.
-- `custode.yml`: sintassi verde.
-- `aggiorna-dati.yml` e `radio-giornata.yml`: passano in sintassi; restano stub di proposta e non vengono eseguiti.
+- Prova del 3 dicembre 2026: `actionlint v1.7.7` su `custode.yml`.
+- Prova automatica: `python3 rilascio/r70/main/calcoli/test_custode.py`.
+- I file `aggiorna-dati.yml` e `radio-giornata.yml` non fanno parte della proposta: si documentano i workflow esistenti senza copiarli o modificarli.
 - Non provati su GitHub Actions reale, perché la PR resta in bozza e il passo sul sito richiede il «Vai» di Gianluca.
+
+La prova del Custode copre: nessuna giornata chiusa; calcoli già fatti con Radio e Video presenti; calcoli mancanti oltre soglia; Radio già uscita; Radio mancante; run attivo. Verifica inoltre che un run fallito con marker presente e una seconda esecuzione identica non producano un nuovo dispatch, e che un codice di uscita non zero di `gh workflow run` sia un errore.

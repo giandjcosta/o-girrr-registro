@@ -1,16 +1,16 @@
 name: Custode dei passi attesi
-# Proposta 7.0 (Codex, 1° dicembre 2026) — solo in rilascio/r70 del registro finché non c’è il «Vai».
+# Proposta 7.0 (Codex, presa in consegna da VSCode il 3 dicembre 2026) — solo nel registro finché non c’è il «Vai».
 # Ogni ora al minuto 13 controlla se un passo atteso è saltato (calcoli fatti ma Radio o Video non usciti,
 # oppure giornata chiusa da troppo senza calcoli) e lo rilancia una volta sola.
 # Ogni passo resta rieseguibile (STANDARD.md § 6): il custode non inventa dati, chiama solo i workflow
 # esistenti che già sanno fermarsi se non c’è nulla da fare. Niente doppioni grazie al controllo
-# dei run recenti e/o di un marker leggero su main.
+# dei run attivi e di un marker persistente per giornata e fase su main.
 on:
   schedule:
     - cron: "13 * * * *"
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   actions: write
 concurrency:
   group: custode
@@ -32,109 +32,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Controlla passi attesi e rilancia una volta se serve
+      - name: Prova le decisioni del Custode
+        run: python3 code/calcoli/test_custode.py
+      - name: Controlla i passi e rilancia al massimo una volta
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
-          python3 - <<'PY'
-          import datetime, json, os, subprocess, urllib.request
-
-          def gh(*args):
-              r = subprocess.run(["gh", *args], capture_output=True, text=True)
-              return r.returncode, r.stdout, r.stderr
-
-          def run_recente_o_attivo(nome, minuti):
-              rc, out, err = gh("run", "list", "--workflow", nome, "--limit", "20",
-                                "--json", "status,conclusion,createdAt")
-              if rc:
-                  print(f"Custode: non posso leggere i run di {nome}: {err.strip()}")
-                  return True
-              ora = datetime.datetime.now(datetime.timezone.utc)
-              for run in json.loads(out or "[]"):
-                  stato = run.get("status")
-                  if stato in ("queued", "in_progress", "pending", "waiting", "requested"):
-                      return True
-                  if run.get("conclusion") == "success":
-                      creato = datetime.datetime.fromisoformat(
-                          run["createdAt"].replace("Z", "+00:00")
-                      )
-                      if (ora - creato).total_seconds() < minuti * 60:
-                          return True
-              return False
-
-          # Ultima giornata chiusa
-          d = json.load(open("site/data.json"))
-          lega = d.get("cal", {}).get("lega", [])
-          chiuse = [r for r in lega if r.get("m") and all(m[4] and m[4] != "-" for m in r["m"])]
-          if not chiuse:
-              print("Custode: nessuna giornata chiusa"); raise SystemExit(0)
-          ultima = max(chiuse, key=lambda r: r["n"])
-          n = ultima["n"]
-          sa = str(ultima.get("sa", ""))
-
-          giornate = {}
-          try:
-              giornate = json.load(open("code/calcoli/giornate.json"))
-          except Exception:
-              pass
-          fatta = bool(giornate.get(str(n), {}).get("fatta"))
-
-          # Orari di uscita
-          ts = [x for x in (d.get("calcTs", {}).get(sa), d.get("votiTs", {}).get(sa)) if x]
-          ora = datetime.datetime.now(datetime.timezone.utc)
-          minuti_da_calcolo = None
-          if ts:
-              t = max(datetime.datetime.fromisoformat(x.replace("Z", "+00:00")) for x in ts)
-              minuti_da_calcolo = (ora - t).total_seconds() / 60
-
-          print(f"Custode: giornata {n} · fatta={fatta} · minuti_da_calcolo={minuti_da_calcolo}")
-
-          # 1) Calcoli mancanti da > 180 min dalla chiusura (approssimata con votiTs/calcTs)
-          if not fatta and minuti_da_calcolo is not None and minuti_da_calcolo > 180:
-              if run_recente_o_attivo("dopo-giornata.yml", 180):
-                  print("Custode: calcoli già in corso o riusciti di recente"); raise SystemExit(0)
-              print("Custode: calcoli assenti da troppo → rilancio «Calcoli dopo la giornata» una volta")
-              gh("workflow", "run", "dopo-giornata.yml", "--ref", "main")
-              print("Rilancio richiesto")
-              raise SystemExit(0)
-
-          if not fatta:
-              print("Custode: calcoli non ancora fatti, aspetto"); raise SystemExit(0)
-
-          # 2) Radio: se calcolata da > 30 min e non c’è la puntata
-          voci = os.path.isdir("site/girrr/voci")
-          ha_radio = False
-          if voci:
-              for nome in os.listdir("site/girrr/voci"):
-                  if f"g{n:02d}" in nome.lower() or f"giornata-{n}" in nome.lower() or f"puntata-g{n:02d}" in nome.lower():
-                      ha_radio = True
-                      break
-          if giornate.get(str(n), {}).get("radio"):
-              ha_radio = True
-
-          if not ha_radio and minuti_da_calcolo is not None and minuti_da_calcolo > 30:
-              if run_recente_o_attivo("radio-giornata.yml", 30):
-                  print("Custode: Radio già in corso o riuscita di recente"); raise SystemExit(0)
-              print(f"Custode: Radio della {n} mancante → rilancio una volta (subito=1)")
-              gh("workflow", "run", "radio-giornata.yml", "--ref", "main", "-f", "subito=1")
-              print("Rilancio Radio richiesto")
-              raise SystemExit(0)
-
-          # 3) Video: stessa logica
-          ha_video = False
-          if os.path.isdir("site/girrr/video"):
-              for nome in os.listdir("site/girrr/video"):
-                  if f"g{n:02d}" in nome.lower() or f"-{n}." in nome or f"giornata{n}" in nome.lower():
-                      ha_video = True
-                      break
-          if not ha_video and minuti_da_calcolo is not None and minuti_da_calcolo > 40:
-              if run_recente_o_attivo("video-giornata.yml", 40):
-                  print("Custode: Video già in corso o riuscito di recente"); raise SystemExit(0)
-              print(f"Custode: Video della {n} mancante → rilancio una volta")
-              gh("workflow", "run", "video-giornata.yml", "--ref", "main", "-f", f"giornata={n}")
-              print("Rilancio Video richiesto")
-              raise SystemExit(0)
-
-          print("Custode: tutto a posto")
-          PY
+          python3 code/calcoli/custode.py --code code --site site
