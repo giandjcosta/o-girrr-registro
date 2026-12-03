@@ -20,6 +20,7 @@ import argparse, pathlib, shutil, subprocess, sys, tempfile
 # Note e copie che vivono solo nel registro (uguale a SOLO_QUI di ufficiale/allinea.py).
 SOLO_REGISTRO = {'girrr/curva-infinite.patch', 'girrr/curva-scroll-README.md', 'spogliatoio-index.html'}
 # Cartelle online che non hanno sorgente per scelta: dati e pagine dei workflow, prove, Lab, script dei calcoli.
+# temi/ è qui perché le skin si controllano già file per file al punto 2 (nota di Grok, revisione della PR #166).
 SENZA_SORGENTE = ('riepiloghi/', 'prova/', 'lab/', 'scripts/', 'calcoli/', 'sql/', '.github/', 'temi/')
 CODICE = ('.html', '.js', '.css')
 

@@ -114,6 +114,7 @@ Regole fisse, per la grafica normale e per tutte le skin (presenti, future e arc
 - **Ramo**: `autore/argomento-breve` (regola già esistente), uno per argomento. Un ramo vive al massimo **14 giorni**: dopo si unisce o si chiude, scrivendolo in `LAVORI-IN-CORSO.md`.
 - **PR piccola**: al massimo circa **400 righe scritte a mano** (non contano i file generati, la copia del Lab e le foto). Se è più grande, si divide.
 - **Modello di PR** (in `.github/pull_request_template.md` dei due repository): Cosa cambia · Perché (decisione di Gianluca e data) · Come l'ho provato · Cosa non ho potuto provare · Come tornare indietro · Serve un «Vai»? (sito, database).
+- **Milestone** (Gianluca, 3 dicembre 2026): ogni versione ha una milestone con il suo numero nei due repository («6.9.5», «7.0»…). Chi apre una PR la collega alla milestone della versione in cui uscirà; dopo il rilascio la milestone si chiude.
 - **PR in bozza** finché non è provata nel Lab; «pronta» solo con le prove fatte.
 - **Come si unisce**:
   - PR normali: **«Squash and merge»**, cioè un commit solo su `main` per ogni novità, con il titolo della PR;
