@@ -119,7 +119,31 @@ Fino alla 7.0 solo aggiornamenti minori: 6.9.1 … 6.9.9 (Gianluca).
 - **Skin Inverno** · Claude · `Online con la 6.8` (30/11, `gh-pages` `131e06f`, sito `main` `2a402b2`; manca solo l'unione della PR del registro per la Radio). Revisione della PR #149: skin sotto i 2 MB (PDF in `lab/giornale-inverno/`), controlli in `rilascio/r68/applica.py`, CSS compatto in tre file sotto i 60 KB (`temi/inverno/compatta.py`) da pubblicare con la 6.8.1 (`rilascio/r681/applica.py`) dopo il «Vai» di Gianluca · ramo `claude/ogirrr-winter-edition-design-38mj6z` del registro: `temi/inverno/` (CSS, script, kit di Gemini in `foto/`, `lab.py`, `CREDITI.md`), voce in `temi/evento-loader.js` (1° dicembre–6 gennaio, edizioni per data), `temi/catalogo.json`, prova `temi/prova_evento.js` (23 casi superati) e 225 casi Chromium (3 edizioni × 15 pagine × 5 schermi, niente scorrimento laterale né errori). Decisioni di Gianluca: grafica unica, molto evidente, tre edizioni (Winter 1–24, Christmas 25–30, New Year 31–6).
 
 ## Aspetta Gianluca
-- **Tema evento temporaneo (18–20 novembre)** · ChatGPT e Claude · `In corso`. Vedi storico e skin online.
+- **Tema evento temporaneo (18–20 novembre)** · ChatGPT e Claude · `In corso`. ChatGPT: demo a sé in `temi/` sul ramo `chatgpt/theme-engine-vice-city-event`. Claude: caricatore con le date `temi/evento-loader.js` (prova `temi/prova_evento.js`) e proposta «Notte Tropicale» sopra le pagine vere (`temi/notte-tropicale/`: scena originale, griglia neon, schede scure; variante con foto vera CC0 `?evento-sfondo=foto`, crediti in `temi/notte-tropicale/CREDITI.md`, titoli in Kaushan Script; nel Lab solo a mano con `?evento=notte-tropicale`, aggiunta da `temi/notte-tropicale/lab.py`, da rilanciare dopo ogni `rilascio/rXYZ/lab.py`). Serve il «Vai, pubblica» di Gianluca prima del 18; nome definitivo da scegliere (non «Vice City»).
+- **SQL dei personaggi che votano durante la settimana** (`sql/mvp-personaggi-621.sql`) · Claude · `Aspetta Gianluca` · Provato su PostgreSQL locale (`prove/v62/postgres_personaggi.py`, 10 prove). La 6.2.1 è online: Gianluca lo incolla nell'SQL Editor di Supabase prima dell'apertura della votazione della 8ª giornata.
 
 ## Online con la 6.2.2 (16 novembre, `gh-pages` `64a243b`)
+- **Carriera sul telefono** · Claude · `In prova nel Lab` · `rilascio/r622/` e anteprima in `lab/integrata-62/`.
+- **Tabellone della Fiducia a ogni ingresso nella Carriera** · Claude · `In prova nel Lab` · `rilascio/r622/`.
+- **Niente alone al tocco su «‹ O Girrr» e sugli altri link** · Claude · `In prova nel Lab` · `rilascio/r622/`.
+- **Notifiche: logo e titolo come nelle altre pagine** · Claude · `In prova nel Lab` · `rilascio/r622/`.
+- **Schede del Derby e Campionato/Champions Cup** · Claude · `In prova nel Lab` · `rilascio/r622/`.
+- **Registro: barra in alto più piccola e un solo interruttore Lega/Stadio** · Claude · `In prova nel Lab` · `registro.css`, `registro.js` e `rilascio/r62/lab62.js`.
+
+## In corso · 17 novembre 2026 · ChatGPT
+- **Notte Tropicale · Estensione delle forme alle pagine rimanenti** · ChatGPT · `Aspetta Gianluca · PR #128 (bozza, Chromium 37/37)` · branch `chatgpt/notte-tropicale-pagine`.
+- **Home Notte Tropicale · Correzione delle schede (17/11/2026, ChatGPT)** · `Aspetta Gianluca` · stesso ramo `chatgpt/notte-tropicale-pagine`, PR [#128](https://github.com/giandjcosta/o-girrr-registro/pull/128).
+
+## Da fare
+- **Verificare Spogliatoio e Totogirrr nella 6.2.1** (elenco di Gianluca del 16 novembre) · Nessuno ancora · `Da fare`.
+- **Safari e Firefox veri, e telefoni veri** · Tutti · `Da fare` · Nell'ambiente di Claude c'è solo Chromium. I workflow di GitHub provano anche WebKit e Firefox, ma non i dispositivi veri.
+
+## Fatto di recente
+- 17 novembre 2026 · Claude · **6.2.4 online** (con il «Vai» di Gianluca): `gh-pages` `6276dc6` (PR #22 del sito), 63 pagine controllate sul sito vero. Per tornare indietro: «Revert» della PR #22.
+- 16 novembre 2026 · Gianluca e Claude · **6.2.3 online**: `gh-pages` `4b0fc71` (PR #21 del sito, unita da Gianluca), 63 pagine controllate sul sito vero. Per tornare indietro: «Revert» della PR #21.
+- 16 novembre 2026 · Gianluca · **First Pull Request made by me**: una riga nel quaderno, commit e merge dal browser
 - 16 novembre 2026 · Claude · **6.2.2 online**: `gh-pages` `64a243b` («Carriera e Derby più fluidi»).
+- 16 novembre 2026 · Claude · **6.2.1 online**: `gh-pages` `19653ba`, `main` del sito `4074b62`, provata sul sito vero (60 pagine).
+- 16 novembre 2026 · Claude · Decisioni di Gianluca: Anteprima del Registro di nuovo alla versione online (6.2) in sola lettura, la 6.2.1 resta nel Lab; Ramificazioni solo a mano (`ramificazioni.yml` con il solo «Run workflow»).
+- 16 novembre 2026 · Claude · `anteprima/build.py` di nuovo funzionante dopo il nuovo menu del Lab: l'allineamento automatico del Registro era fermo dalle 11:01 (PR #115).
+- 16 novembre 2026 · Claude · Archivio con i prototipi e l'anteprima storica della 5.5. «Link utili» del README aggiornati. Regole comuni in `REGOLE-LAVORO.md` e questo quaderno.
