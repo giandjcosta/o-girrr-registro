@@ -16,6 +16,9 @@ Aggiornato il 1° dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce
 
 ## 3 dicembre 2026 — PR #167 · Workflow più affidabili (VSCode, poi Claude)
 - Ramo `vscode/workflow-affidabili`, in revisione. Correzioni dopo ChatGPT fatte da Claude (VSCode non è usabile al lavoro): il marker del Custode scade (6 ore, o subito se il run avviato fallisce), al massimo 2 invii per fase, fallimento segnalato col job rosso; scenario in `test_custode.py`, recupero a mano in `rilascio/r70/WORKFLOW.md`. Niente sul sito vero.
+## 3 dicembre 2026 — Sorgenti mancanti nel registro (Claude)
+- I 28 file di codice che erano online senza sorgente (avviso del Guardiano: `404.html`, `assets/app.js`, Squadre, Statistiche, Totogirrr, Rivalità, Derby, Storia, novità, transizioni e altri, Lega e Stadio) copiati da `gh-pages` (`5d8a99c`) in `ufficiale/src/sito/`. Da ora li confronta il Guardiano e li riallinea `ufficiale/allinea.py` dopo ogni versione. Il sito non cambia. Resta un solo avviso: `temi/inverno/CREDITI.md`, documento più nuovo nel registro, che va online col prossimo rilascio.
+- **Correzione (Claude, 3 dicembre):** dei 28 file, `riepilogo.html` e `moviola-video.html` li riscrivono i workflow del sito (`aggiorna-dati.yml`, `dopo-giornata.yml`): tolti da `ufficiale/src/sito/` e aggiunti ai file senza sorgente del Guardiano, che dopo ogni aggiornamento automatico diventava rosso. Restano 26 file; Guardiano verde sul `gh-pages` di oggi.
 
 ## 3 dicembre 2026 — 6.9.5 online «La Home d'inverno in ordine» (Claude, «Vai» di Gianluca)
 - **Sito:** PR giandjcosta/o-fant-a-girrr#42 unita su `gh-pages`, merge commit **`5d8a99c`**. Tornare indietro: `git revert -m 1 5d8a99c5bfd315b2e6c093f5772470f128c1bb3d` su `gh-pages`. Scheda: `rilascio/r695/RILASCIO.md`.
