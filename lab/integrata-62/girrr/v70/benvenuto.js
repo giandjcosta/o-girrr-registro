@@ -1,16 +1,16 @@
 /* O Girrr · Benvenuto (7.0, Claude, 3 dicembre 2026). Solo nella Home, solo la prima volta in questo browser:
    quattro ingressi per orientarsi e un pulsante per entrare. Lega rossa e dritta, Stadio oro e arrotondato.
-   Testi provvisori: li rivede Grok (proposte/v70/testi/). ?benvenuto=1 lo riapre per le prove. */
+   Testi di Grok (proposte/v70/testi/testi-finali.md, PR #179). ?benvenuto=1 lo riapre per le prove. */
 (function(){
  var CHIAVE='girrr-benvenuto';
  var forza=/[?&]benvenuto=1\b/.test(location.search);
  try{if(!forza&&localStorage.getItem(CHIAVE))return}catch(e){if(!forza)return}
  if(!window.HTMLDialogElement)return;
  var stadio=/\/stadio\//.test(location.pathname);
- var VOCI=[['tabellone.html','Tabellone','Classifica, risultati e numeri della stagione'],
-  ['campo.html','Campo','Le partite della giornata, una per una'],
-  ['curva.html','Curva','I tifosi commentano ogni giornata'],
-  ['giornale.html','Giornale','Il numero della settimana, da sfogliare']];
+ var VOCI=[['tabellone.html','Tabellone','Risultati e classifiche di Campionato e Champions Cup'],
+  ['campo.html','Campo','La giornata: partite, formazioni e andamento della Lega'],
+  ['curva.html','Curva','Il social della lega: post, personaggi e discussioni'],
+  ['giornale.html','Giornale','I numeri della stagione da aprire o scaricare']];
  var acc=stadio?'var(--girrr-oro,#ffd166)':'var(--girrr-rosso,#d62839)';
  var ang=stadio?'var(--girrr-angolo-stadio,12px)':'var(--girrr-angolo-lega,4px 14px 14px 4px)';
  var css='.gb{border:0;padding:0;margin:auto;width:min(420px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:var(--girrr-navy,#1d2a52);color:var(--girrr-testo,#fbf6ec);border-radius:'+(stadio?'20px':'4px 18px 18px 4px')+';box-shadow:0 12px 40px rgba(0,0,0,.45);font-family:var(--girrr-font-testo,Inter,system-ui,sans-serif)}'
@@ -32,7 +32,7 @@
   if(document.querySelector('.gb'))return;
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   var d=document.createElement('dialog');d.className='gb';d.setAttribute('aria-labelledby','gb-titolo');
-  d.innerHTML='<div class="gb-in"><h2 id="gb-titolo">Benvenuto in O Girrr</h2><p>La nostra lega di fantacalcio, raccontata come un campionato vero. Da dove vuoi cominciare?</p><ul>'
+  d.innerHTML='<div class="gb-in"><h2 id="gb-titolo">Benvenuto su O Girrr</h2><p>L\'app della lega: risultati, classifica, Curva e Giornale in un solo posto.</p><ul>'
    +VOCI.map(function(v){return '<li><a href="'+v[0]+'"><b>'+v[1]+'</b><span>'+v[2]+'</span></a></li>'}).join('')
    +'</ul><button type="button" autofocus>Entra nella Home</button></div>';
   document.body.appendChild(d);
