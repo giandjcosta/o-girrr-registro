@@ -130,9 +130,13 @@ Chi aggiunge una prova aggiunge la sua riga. Prima stesura generata dai commenti
 | `v70/guardiano.py` | Guardiano delle sorgenti: ogni file di `ufficiale/src/sito/` e di `temi/` uguale a `gh-pages`; i CSS compatti delle skin uguali a quelli che rigenera `compatta.py` (rilanciato su una copia). Avviso per il codice online senza sorgente. Nelle PR e ogni giorno (`guardiano-sorgenti.yml`). Ultima volta verde: 1° dicembre 2026. | 7.0 | In uso |
 | `v70/prova_consigli.js` | Claude al posto di VSCode, 3 dicembre 2026: prototipo «Consigli e idee» con dati salvati rotti o di forma diversa e con lo storage che non scrive (messaggio accessibile, testo non perso). | 7.0 | In uso |
 | `v70/prova_consigli_sql.py` | Claude al posto di VSCode, 3 dicembre 2026: prove di sql/consigli-70.sql su PostgreSQL locale (codice, campi, privilegi, SECURITY DEFINER, RLS). Mai su Supabase. | 7.0 | In uso |
+| `v70/prova_benvenuto.js` | Benvenuto della Home (Lab): Lega e Stadio, senza skin e con la skin del giorno, 320/390/1280. Si apre la prima volta (dopo la copertina della skin), non scorre di lato, dopo «Entra nella Home» non si riapre. Ultima volta: 3 dicembre 2026, 12 su 12. | 7.0 | In prova |
+| `v70/prova_info.js` | La «i» di ogni pagina (Lab), Lega e Stadio a 320 e 1280: cerchio non coperto, la scheda si apre col titolo della pagina, Esc la chiude e il fuoco torna al cerchio, niente scorrimento laterale. Ultima volta: 3 dicembre 2026, 0 problemi. | 7.0 | In prova |
+| `v70/prova_regole.js` | Menu unico delle Regole nella scheda della «i» (Lab): da Home, Tabellone, Campo e Statistiche, Lega e Stadio, 320 e 1280; ogni voce apre la sua parte (Tabellone: sezione aperta e titolo in vista; Totogirrr: dopo «Entra» scheda Regole attiva). Ultima volta: 3 dicembre 2026, 0 problemi. | 7.0 | In prova |
 | `v70/foto/prova_foto.js` | Confronta pixel per pixel 13 pagine di Lega e Stadio, grafica normale e Inverno, su quattro schermi; produce rapporto e immagini. | 7.0 | Da verificare |
 | `v70/foto/prova_copertura.py` | Sette casi in un repository git temporaneo: `copertura.py` ferma la prova delle foto quando una PR cambia una skin o una sorgente ufficiale ma non la copia del Lab (falso verde segnalato da ChatGPT). Anche nelle PR (`foto-qa.yml`). | 7.0 | In uso |
 | `v70/foto/candidato.py` | Claude, 3 dicembre 2026: copie «prima» e «dopo» di gh-pages con sorgenti ufficiali e skin del main e della PR, e pagine toccate da fotografare. | 7.0 | In uso |
 | `v70/foto/prova_candidato.py` | Claude, 3 dicembre 2026: prova di candidato.py con foto vere (5 casi). | 7.0 | In uso |
 
-Totale: 128 prove (24 in uso, 104 da verificare). Gli altri file di `prove/` sono dati di prova, risultati e registri.
+Totale: 131 prove (24 in uso, 107 da verificare). Gli altri file di `prove/` sono dati di prova, risultati e registri.
+Totale: 131 prove (24 in uso, 107 da verificare). Gli altri file di `prove/` sono dati di prova, risultati e registri.
