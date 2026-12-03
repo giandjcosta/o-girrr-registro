@@ -8,9 +8,10 @@ Questo repository è il **laboratorio** dell'app: qui si provano le novità prim
 
 | Voglio… | Vai qui |
 |---|---|
+| **Provare la prossima versione, uguale al sito** | [Lega](https://giandjcosta.github.io/o-girrr-registro/lab/integrata-62/girrr/) · [Stadio](https://giandjcosta.github.io/o-girrr-registro/lab/integrata-62/stadio/girrr/): copia completa del sito con tutte le novità unite nel registro. Se va bene, Gianluca dà il «Vai» e si porta sul sito vero |
 | **Usare l'app** | [Lega](https://giandjcosta.github.io/o-fant-a-girrr/girrr/) · [Stadio](https://giandjcosta.github.io/o-fant-a-girrr/stadio/girrr/) · [Modalità ospite](https://giandjcosta.github.io/o-fant-a-girrr/girrr/?ospite=1) (sola lettura, da condividere) |
 | **Vedere cosa è cambiato** | [Registro](https://giandjcosta.github.io/o-girrr-registro/registro.html): Changelog, Aggiornamenti, Archivio delle versioni, Ramificazioni |
-| **Provare le novità in arrivo** | [Laboratorio](https://giandjcosta.github.io/o-girrr-registro/lab/) e [Anteprima](https://giandjcosta.github.io/o-girrr-registro/registro.html#anteprima) |
+| **Provare le novità in arrivo** | [Laboratorio](https://giandjcosta.github.io/o-girrr-registro/lab/) (prove singole) e [Anteprima](https://giandjcosta.github.io/o-girrr-registro/registro.html#anteprima) (vecchia pagina del Lab, ferma alla 5.5) |
 | **Capire le versioni uscite** | [Release su GitHub](https://github.com/giandjcosta/o-fant-a-girrr/releases) e pagina Versioni dell'app |
 | **Lavorare sul progetto** | [`INDICE.md`](INDICE.md): da dove cominciare, in che ordine leggere, dove sta ogni regola |
 | **Sapere a che punto siamo** | [`STATO.md`](STATO.md) (ultimi giorni) e [`LAVORI-IN-CORSO.md`](LAVORI-IN-CORSO.md) (chi fa cosa adesso) |
