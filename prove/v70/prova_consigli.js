@@ -43,6 +43,14 @@ const CASI = [
     return { ctx, pagina, errori };
   }
 
+  {
+    // Il pulsante dice la verità: salva solo nel browser (revisione di ChatGPT, 3 dicembre). Non deve tornare «Invia al Lab».
+    const { ctx, pagina } = await apri(null, false);
+    const etichetta = (await pagina.locator('button[type=submit]').innerText()).trim();
+    controlla(etichetta === 'Salva in questo browser', `Etichetta del pulsante: «${etichetta}»`);
+    await ctx.close();
+  }
+
   for (const [nome, valore, voci] of CASI) {
     const { ctx, pagina, errori } = await apri(valore, false);
     const n = await pagina.locator('#consigli-lista li').count();
@@ -67,6 +75,6 @@ const CASI = [
   }
 
   await browser.close();
-  console.log(`Casi: ${CASI.length + 1} · Sbagliati: ${sbagliati}`);
+  console.log(`Casi: ${CASI.length + 2} · Sbagliati: ${sbagliati}`);
   process.exit(sbagliati ? 1 : 0);
 })();
