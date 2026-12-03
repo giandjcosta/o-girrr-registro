@@ -48,3 +48,22 @@
 .girrr-tendina>*{overflow:hidden}
 .girrr-avviso{padding:var(--girrr-s3) var(--girrr-s4);border-radius:var(--girrr-s3);background:rgba(255,209,102,.12);color:var(--girrr-testo);border-left:4px solid var(--girrr-oro)}
 @media (prefers-reduced-motion:reduce){.girrr-scheda,.girrr-pulsante,.girrr-tendina{transition:none}}
+
+/* Claude, 3 dicembre 2026 · 7.0 · Effetti tra le pagine (prototipo nel Lab). Cambio di pagina con le transizioni del browser:
+   il titolo e il pulsante «‹» passano da una pagina all'altra al loro posto (li nomina evento-loader.js, uno per pagina), il
+   resto scorre di poco nella direzione giusta: avanti da destra, indietro (verso la Home o col tasto Indietro) da sinistra.
+   Una sola durata, --girrr-pagina. Con «riduci movimento» niente; nei browser senza transizioni tra pagine, il cambio di oggi. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-group(*){animation-duration:var(--girrr-pagina);animation-timing-function:var(--girrr-curva)}
+  ::view-transition-old(root){animation:girrr-esce var(--girrr-pagina) var(--girrr-curva) both}
+  ::view-transition-new(root){animation:girrr-entra var(--girrr-pagina) var(--girrr-curva) both}
+  html:active-view-transition-type(indietro)::view-transition-old(root){animation-name:girrr-esce-indietro}
+  html:active-view-transition-type(indietro)::view-transition-new(root){animation-name:girrr-entra-indietro}
+  /* Titoli di grandezza diversa: niente testo stirato, si spostano e si dissolvono l'uno nell'altro. */
+  ::view-transition-old(girrr-titolo),::view-transition-new(girrr-titolo){height:100%;width:auto;object-fit:none;object-position:left center}
+  @keyframes girrr-esce{to{opacity:0;transform:translateX(-4%)}}
+  @keyframes girrr-entra{from{opacity:0;transform:translateX(6%)}}
+  @keyframes girrr-esce-indietro{to{opacity:0;transform:translateX(4%)}}
+  @keyframes girrr-entra-indietro{from{opacity:0;transform:translateX(-6%)}}
+}
