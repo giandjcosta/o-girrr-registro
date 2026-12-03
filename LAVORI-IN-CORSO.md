@@ -24,6 +24,8 @@ Valutazione comparativa delle sei idee già proposte e delle tre di ChatGPT. Le 
 
 ## 1° dicembre 2026 — Workflow più affidabili (VSCode)
 - **Passo 2 · Workflow più affidabili** · VSCode · `In corso` · ramo `vscode/workflow-affidabili` · seguito il prompt «Workflow più affidabili», senza rifare il guardiano delle sorgenti già fatto da Claude; Codex farà la prova delle foto. Prossimo passo: verificare i workflow esistenti, individuare i controlli da rendere affidabili e mantenere le modifiche nel ramo richiesto.
+- **Prova delle foto (passo 1b)** · Codex · `Passato a Claude` · ramo `codex/foto-nelle-pr`, PR #168 aperta. Codex è fermo fino al 31 dicembre (Gianluca, 3 dicembre): il lavoro continua nella riga sotto.
+- **Prova delle foto · correzioni dopo la revisione** · Claude (al posto di Antigravity e di Codex) · `Fatto, da rivedere` · ramo `codex/foto-nelle-pr`, PR #168: niente falsi allarmi (orologio fermo, un contesto per foto, attese, caratteri del sito caricati prima degli script); se la PR cambia sorgenti ufficiali o skin si fotografano anche le pagine vere toccate (`candidato.py`, caso di prova `prova_candidato.py`). Prossimo passo: revisione di ChatGPT.
 
 ## 18 novembre 2026 — ChatGPT: rifiniture della 6.5, consegna a Claude
 - **Nessuna 6.5.1** · ChatGPT · `Aspetta Claude e Gianluca` · ramo `chatgpt/65-entrata` derivato da `claude/65-uscita`. La PR #23 del sito è ancora aperta; online 6.2.4. Non pubblicare o modificare PR #23.
