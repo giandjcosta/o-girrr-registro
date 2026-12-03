@@ -1,6 +1,6 @@
 # Stato del progetto O Girrr
 
-Aggiornato il 1° dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce più recente in alto. Per cominciare da zero leggi [`INDICE.md`](INDICE.md); per le tappe del progetto [`STATO-storico.md`](STATO-storico.md); per le voci complete fino al 24 novembre [`storico/STATO-fino-al-24-novembre-2026.md`](storico/STATO-fino-al-24-novembre-2026.md).
+Aggiornato il 3 dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce più recente in alto. Per cominciare da zero leggi [`INDICE.md`](INDICE.md); per le tappe del progetto [`STATO-storico.md`](STATO-storico.md); per le voci complete fino al 24 novembre [`storico/STATO-fino-al-24-novembre-2026.md`](storico/STATO-fino-al-24-novembre-2026.md).
 
 ## In breve
 
@@ -8,11 +8,16 @@ Aggiornato il 1° dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce
 |---|---|
 | **Versione online** | 6.9.5, si legge sempre in [`registro-stato.json`](registro-stato.json) e nelle [release del sito](https://github.com/giandjcosta/o-fant-a-girrr/releases) |
 | **Ultima giornata chiusa** | 9ª di campionato e 5º turno di Champions Cup (1° dicembre 2026) |
-| **Prossima versione** | 6.9.3: scheda «Dopo la partita» che si chiude da sola e passaggio della Redazione nella chiusura giornata |
-| **Dopo** | 7.0: skin, da preparare |
+| **Prossima versione** | 7.0: effetti tra le pagine, Benvenuto, «i» con il menu unico delle Regole, Classifica viva e loghi più leggeri, in prova nel Lab (link nel README); poi menu e diretta «Parziale». Il tipo di aggiornamento lo conferma Gianluca prima del rilascio |
 | **Aperto** | Il database ammette 48 ore dalla prima apertura di un voto, la regola del 24 novembre vuole la chiusura al primo calcio d'inizio: in conflitto se il voto si apre in ritardo. Funzione `push-invia` di Supabase ancora a 1 ora (serve un «Vai» a parte). Safari e Firefox su telefono vero non provati |
 
 ## Voci recenti
+
+## 3 dicembre 2026 (pomeriggio) — Unite nel registro le PR #167, #171 e #176 (Claude, con l'«unisci» di Gianluca)
+- **#176 · Cose visibili della 7.0** (`6042a04`): nel Lab `lab/integrata-62/` (passaggio morbido tra le pagine, Benvenuto alla prima visita della Home, «i» in ogni pagina con il menu unico delle Regole, Classifica viva nel Tabellone, loghi rimpiccioliti da 1,9 MB a 552 KB). Sul sito si porta con `rilascio/r70/effetti/applica.py`. La prova «Foto prima e dopo» era rossa per le differenze volute (spiegato sulla PR).
+- **#167 · Workflow più affidabili** (`15877b8`): il Custode lancia con l'API REST e controlla solo il run con l'identificativo restituito da GitHub; 20 prove in `test_custode.py`. Non ancora sul `main` del sito: serve il «Vai».
+- **#171 · Consigli e idee** (`b45f5c1`): prototipo in `lab/v70/consigli/`, proposta `sql/consigli-70.sql` non applicata a Supabase.
+- **Aperta:** #170 (testi di Grok), in conflitto con `main`; aspetta il merge di Grok e `testi-finali.md`.
 
 ## 3 dicembre 2026 — PR #171 · Consigli e idee (VSCode, poi Claude)
 - Prototipo Lega/Stadio in `lab/v70/consigli/` (salva solo nel browser; l'invio a Gianluca è da progettare e approvare); SQL proposto in `sql/consigli-70.sql`, provato solo su PostgreSQL locale (`prove/v70/prova_consigli_sql.py`), non applicato a Supabase. Due idee in `proposte/v70/idee-vscode.md`. Correzioni dopo ChatGPT fatte da Claude (VSCode non è usabile al lavoro). In revisione.
