@@ -145,9 +145,25 @@ async function attendiQuiete(pagina) {
   for (let i = 0; i < 15; i++) {
     await pagina.waitForTimeout(200);
     const dopo = await posizioni();
-    if (dopo === prima) return;
+    if (dopo === prima) break;
     prima = dopo;
   }
+  // Le file di schede centrano la voce scelta una volta sola, quando vengono disegnate (per esempio i cerchi delle giornate del
+  // Tabellone): se poi arriva il CSS della skin e le pillole cambiano larghezza, la fila resta dove capita e la foto cambia da
+  // un giro all'altro. Qui ogni fila orizzontale torna sulla voce scelta, centrata, allo stesso modo per «prima» e «dopo».
+  await pagina.evaluate(() => {
+    const SCELTA = '.sel,.on,.active,.attiva,[aria-selected="true"],[aria-pressed="true"],[aria-current]:not([aria-current="false"])';
+    for (const fila of document.querySelectorAll('*')) {
+      if (fila.scrollWidth <= fila.clientWidth + 1) continue;
+      const ox = getComputedStyle(fila).overflowX;
+      if (ox !== 'auto' && ox !== 'scroll') continue;
+      const voce = [...fila.querySelectorAll(SCELTA)].find(v => v.parentElement === fila || v.parentElement.parentElement === fila);
+      const max = fila.scrollWidth - fila.clientWidth;
+      if (!voce) { fila.scrollLeft = 0; continue; }
+      const r = voce.getBoundingClientRect(), q = fila.getBoundingClientRect();
+      fila.scrollLeft = Math.max(0, Math.min(max, Math.round(fila.scrollLeft + (r.left - q.left) - (q.width - r.width) / 2)));
+    }
+  });
 }
 
 async function fotoBase(browser, baseInfo, schermata, data, grafica, percorso) {
