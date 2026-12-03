@@ -4,7 +4,7 @@
 -- drop function if exists public.consiglio_crea(text,text,text,text,text);
 -- drop table if exists consigli_private.messaggi;
 -- drop schema if exists consigli_private cascade;
--- Non applicato. Proposto solo per PostgreSQL locale.
+-- Non applicato a Supabase. Provato solo su PostgreSQL 16 locale: prove/v70/prova_consigli_sql.py (3 dicembre 2026).
 
 create schema if not exists consigli_private;
 revoke all on schema consigli_private from public, anon, authenticated;

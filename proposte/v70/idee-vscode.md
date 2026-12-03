@@ -14,4 +14,10 @@
 
 **Perché serve alla lega:** rende trasparente perché un'informazione non è ancora visibile e aiuta a distinguere un ritardo d'importazione da un dato storico assente.
 
-**Quanto lavoro:** medio. Riutilizza i timestamp già presenti nei dati pubblici; richiede una pagina compatta, controlli sui campi assenti e verifica che gli orari siano mostrati con il fuso italiano corretto.
+**Quali orari ci sono davvero** (verificato da Claude su `data.json` del sito il 3 dicembre 2026):
+- Voti: `votiTs`, data e ora per giornata.
+- Risultati e calcoli della giornata: `calcTs`, data e ora per giornata.
+- Dati generali e quotazioni: `updated` e `psDate`, solo la data, senza ora.
+- Rose: nessun orario proprio → «Dato non conservato».
+
+**Quanto lavoro:** medio. Riutilizza gli orari elencati sopra; richiede una pagina compatta, controlli sui campi assenti e verifica che gli orari siano mostrati con il fuso italiano corretto.

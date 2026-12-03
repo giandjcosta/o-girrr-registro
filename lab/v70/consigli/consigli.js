@@ -8,12 +8,26 @@
   var lista = document.getElementById('consigli-lista');
   var chiave = 'girrr-consigli-prototipo-v70';
 
+  var TIPI = ['consiglio', 'reclamo', 'parere', 'idea'];
+
+  function valido(voce) {
+    return !!voce && typeof voce === 'object' && TIPI.indexOf(voce.tipo) >= 0 &&
+      typeof voce.testo === 'string' && voce.testo.trim() !== '' && typeof voce.stato === 'string' && voce.stato !== '';
+  }
+
+  // Storage non disponibile, JSON rotto o di forma diversa: si riparte da un elenco vuoto, senza errori.
   function leggi() {
     try {
-      return JSON.parse(localStorage.getItem(chiave) || '[]');
+      var dati = JSON.parse(localStorage.getItem(chiave) || '[]');
+      return Array.isArray(dati) ? dati.filter(valido) : [];
     } catch (errore) {
       return [];
     }
+  }
+
+  function avvisa(messaggio) {
+    esito.hidden = false;
+    esito.textContent = messaggio;
   }
 
   function disegna() {
@@ -57,8 +71,7 @@
     var tipo = new FormData(form).get('tipo');
     var messaggio = testo.value.trim();
     if (!messaggio) {
-      esito.hidden = false;
-      esito.textContent = 'Scrivi un messaggio prima di inviarlo.';
+      avvisa('Scrivi un messaggio prima di inviarlo.');
       return;
     }
     var dati = leggi();
@@ -68,11 +81,16 @@
       contatto: document.getElementById('consiglio-contatto').value.trim(),
       stato: 'preso in considerazione'
     });
-    localStorage.setItem(chiave, JSON.stringify(dati.slice(0, 20)));
+    try {
+      localStorage.setItem(chiave, JSON.stringify(dati.slice(0, 20)));
+    } catch (errore) {
+      // Storage disattivato o pieno: il modulo resta compilato, così il testo non si perde.
+      avvisa('Non è stato possibile salvare in questo browser (memoria disattivata o piena). Il testo resta nel modulo.');
+      return;
+    }
     form.reset();
     caratteri.textContent = '0';
-    esito.hidden = false;
-    esito.textContent = 'Salvato solo in questo browser. Nel prototipo il messaggio non viene inviato a Gianluca.';
+    avvisa('Salvato solo in questo browser. Nel prototipo il messaggio non viene inviato a Gianluca.');
     disegna();
   });
 

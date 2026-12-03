@@ -128,5 +128,7 @@ Chi aggiunge una prova aggiunge la sua riga. Prima stesura generata dai commenti
 | `v69/prova_standard.js` | Tutte le pagine di Lega e Stadio a 320, 390 e 1280 px, senza server: nessuno scorrimento laterale, nessun errore JavaScript, durate solo coi valori unici, file che non scorrono in verticale, variabili del movimento giuste. Anche nelle PR (`standard-qa.yml`). | 6.9 | In uso |
 | `v69/prova_pesi.py` | Pesi dei file nuovi o cambiati secondo STANDARD.md § 3 (`--tutto CARTELLA` elenca come avviso i file vecchi sopra i limiti). Anche nelle PR (`standard-qa.yml`). | 6.9 | In uso |
 | `v70/guardiano.py` | Guardiano delle sorgenti: ogni file di `ufficiale/src/sito/` e di `temi/` uguale a `gh-pages`; i CSS compatti delle skin uguali a quelli che rigenera `compatta.py` (rilanciato su una copia). Avviso per il codice online senza sorgente. Nelle PR e ogni giorno (`guardiano-sorgenti.yml`). Ultima volta verde: 1° dicembre 2026. | 7.0 | In uso |
+| `v70/prova_consigli.js` | Claude al posto di VSCode, 3 dicembre 2026: prototipo «Consigli e idee» con dati salvati rotti o di forma diversa e con lo storage che non scrive (messaggio accessibile, testo non perso). | 7.0 | In uso |
+| `v70/prova_consigli_sql.py` | Claude al posto di VSCode, 3 dicembre 2026: prove di sql/consigli-70.sql su PostgreSQL locale (codice, campi, privilegi, SECURITY DEFINER, RLS). Mai su Supabase. | 7.0 | In uso |
 
 Totale: 119 prove (16 in uso, 103 da verificare). Gli altri file di `prove/` sono dati di prova, risultati e registri.
