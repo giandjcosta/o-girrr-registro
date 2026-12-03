@@ -14,7 +14,7 @@ const CASI = [
   ['Oggetto al posto dell\'elenco', JSON.stringify({ tipo: 'idea' }), 0],
   ['Stringa', JSON.stringify('ciao'), 0],
   ['JSON rotto', '{', 0],
-  ['Elenco con voci sbagliate', JSON.stringify([null, 3, { tipo: 'x', testo: 'a', stato: 'b' }, { tipo: 'idea', testo: 'Buona', stato: 'preso in considerazione' }]), 1],
+  ['Elenco con voci sbagliate', JSON.stringify([null, 3, { tipo: 'x', testo: 'a', stato: 'b' }, { tipo: 'idea', testo: 'Buona', stato: 'salvato in questo browser' }]), 1],
 ];
 
 (async () => {

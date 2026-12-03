@@ -71,7 +71,7 @@
     var tipo = new FormData(form).get('tipo');
     var messaggio = testo.value.trim();
     if (!messaggio) {
-      avvisa('Scrivi un messaggio prima di inviarlo.');
+      avvisa('Scrivi un messaggio prima di salvarlo.');
       return;
     }
     var dati = leggi();
@@ -79,7 +79,7 @@
       tipo: tipo,
       testo: messaggio,
       contatto: document.getElementById('consiglio-contatto').value.trim(),
-      stato: 'preso in considerazione'
+      stato: 'salvato in questo browser'
     });
     try {
       localStorage.setItem(chiave, JSON.stringify(dati.slice(0, 20)));
