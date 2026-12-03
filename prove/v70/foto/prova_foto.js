@@ -95,6 +95,30 @@ async function preparaBase(valore, server) {
   return { ...avviato, origin: new URL(avviato.base).origin };
 }
 
+const cacheCaratteri = new Map();
+// Le @font-face di font/originali.css della base, con i file già letti (base64), per registrarli prima degli script.
+async function caratteriPronti(baseInfo) {
+  if (cacheCaratteri.has(baseInfo.base)) return cacheCaratteri.get(baseInfo.base);
+  const leggi = async rel => {
+    if (baseInfo.localeRoot) {
+      const file = path.join(baseInfo.localeRoot, rel);
+      return fs.existsSync(file) ? fs.readFileSync(file) : null;
+    }
+    const r = await fetch(new URL(rel, baseInfo.base)).catch(() => null);
+    return r && r.ok ? Buffer.from(await r.arrayBuffer()) : null;
+  };
+  const caratteri = [];
+  const css = await leggi('font/originali.css');
+  for (const blocco of css ? css.toString('utf8').split('@font-face').slice(1) : []) {
+    const campo = re => (blocco.match(re) || [])[1];
+    const famiglia = campo(/font-family:\s*['"]?([^'";]+)['"]?\s*;/), src = campo(/url\(\s*['"]?([^'")]+)['"]?\s*\)/);
+    const dati = famiglia && src ? await leggi('font/' + src) : null;
+    if (dati) caratteri.push({ famiglia, peso: campo(/font-weight:\s*([^;]+);/) || 'normal', stile: campo(/font-style:\s*([^;]+);/) || 'normal', dati: dati.toString('base64') });
+  }
+  cacheCaratteri.set(baseInfo.base, caratteri);
+  return caratteri;
+}
+
 function nomeFile(s) { return s.toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-|-$/g, ''); }
 function bufferDaDataUrl(url) { return Buffer.from(url.slice(url.indexOf(',') + 1), 'base64'); }
 function urlRapporto(valore) {
@@ -183,6 +207,17 @@ async function fotoBase(browser, baseInfo, schermata, data, grafica, percorso) {
     // crescono con Date.now() (contatori dei post della Curva) cambiavano da un giro all'altro. Ora avanza solo con fastForward,
     // sempre degli stessi passi e nello stesso ordine di pagine per «prima» e «dopo».
     await contesto.clock.pauseAt(new Date(data).getTime() + 1000);
+    // Claude, 3 dicembre: i caratteri di font/originali.css della base sono già caricati quando partono gli script della
+    // pagina. Il sito li carica in ritardo (media="print"), e il canvas della Curva li usava o no a seconda della velocità
+    // della macchina: in CI 0,12% di pixel diversi fra due copie uguali. Ricaricare la pagina non basta (provato).
+    await contesto.addInitScript(caratteri => {
+      for (const c of caratteri) {
+        try {
+          const byte = Uint8Array.from(atob(c.dati), x => x.charCodeAt(0));
+          document.fonts.add(new FontFace(c.famiglia, byte, { weight: c.peso, style: c.stile }));
+        } catch (_) {}
+      }
+    }, await caratteriPronti(baseInfo));
     await contesto.addInitScript(({ stadio }) => {
       try {
         localStorage.clear(); sessionStorage.clear();
@@ -201,6 +236,28 @@ async function fotoBase(browser, baseInfo, schermata, data, grafica, percorso) {
         semi.set(file, seme);
         return seme / 4294967296;
       };
+      // Claude, 3 dicembre: le immagini della Curva sono disegnate su canvas con Inter, che la pagina carica in ritardo
+      // (font/originali.css). Se il disegno arriva prima del carattere resta col carattere di riserva (rosso in CI, 0,12%).
+      // Per questo i caratteri del sito sono registrati prima degli script (caratteriPronti); qui resta solo il controllo:
+      // statoPagina.canvasPresto elenca i caratteri usati dal canvas quando non erano pronti (deve restare vuoto).
+      // check() da solo non basta: prima che entri il CSS dei caratteri Inter non è dichiarata e check() dice «pronto».
+      const famiglie = f => ((String(f).match(/\d[\d.]*(?:px|pt|em|rem)(?:\/\S+)?\s+(.+)$/) || [])[1] || '')
+        .split(',').map(x => x.trim().replace(/^["']|["']$/g, '').toLowerCase());
+      const pronto = f => {
+        try {
+          const fam = famiglie(f);
+          return document.fonts.check(f) && [...document.fonts].some(ff => ff.status === 'loaded' && fam.includes(ff.family.replace(/^["']|["']$/g, '').toLowerCase()));
+        } catch (_) { return true; }
+      };
+      const presto = new Set();
+      window.__fotoCanvasPresto = () => [...presto];
+      for (const n of ['fillText', 'strokeText']) {
+        const orig = CanvasRenderingContext2D.prototype[n];
+        CanvasRenderingContext2D.prototype[n] = function (...a) {
+          if (!pronto(this.font)) presto.add(this.font);
+          return orig.apply(this, a);
+        };
+      }
       // Claude, 3 dicembre 2026 (revisione della PR #168): niente scorrimento morbido. Le file di schede (per esempio i cerchi
       // delle giornate del Tabellone) scorrevano ancora da sole quando partiva la foto: falsi allarmi fino allo 0,7%.
       const senzaMorbido = o => (o && typeof o === 'object' && o.behavior === 'smooth') ? Object.assign({}, o, { behavior: 'auto' }) : o;
@@ -301,6 +358,7 @@ async function fotoBase(browser, baseInfo, schermata, data, grafica, percorso) {
     await attendiQuiete(pagina);
     statoPagina = await pagina.evaluate(() => ({
       titolo: document.title, altezza: document.documentElement.scrollHeight,
+      canvasPresto: window.__fotoCanvasPresto ? window.__fotoCanvasPresto() : [],
       indirizzo: location.pathname, anteprimaCurva: (document.getElementById('cvp') || {}).innerHTML ? document.getElementById('cvp').innerHTML.length : -1,
       body: document.body ? document.body.scrollHeight : 0,
       testo: document.body ? document.body.innerText.slice(0, 180).replace(/\s+/g, ' ').trim() : '',

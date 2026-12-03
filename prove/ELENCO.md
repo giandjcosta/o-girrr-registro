@@ -130,5 +130,7 @@ Chi aggiunge una prova aggiunge la sua riga. Prima stesura generata dai commenti
 | `v70/guardiano.py` | Guardiano delle sorgenti: ogni file di `ufficiale/src/sito/` e di `temi/` uguale a `gh-pages`; i CSS compatti delle skin uguali a quelli che rigenera `compatta.py` (rilanciato su una copia). Avviso per il codice online senza sorgente. Nelle PR e ogni giorno (`guardiano-sorgenti.yml`). Ultima volta verde: 1° dicembre 2026. | 7.0 | In uso |
 | `v70/foto/prova_foto.js` | Confronta pixel per pixel 13 pagine di Lega e Stadio, grafica normale e Inverno, su quattro schermi; produce rapporto e immagini. | 7.0 | Da verificare |
 | `v70/foto/prova_copertura.py` | Sette casi in un repository git temporaneo: `copertura.py` ferma la prova delle foto quando una PR cambia una skin o una sorgente ufficiale ma non la copia del Lab (falso verde segnalato da ChatGPT). Anche nelle PR (`foto-qa.yml`). | 7.0 | In uso |
+| `v70/foto/candidato.py` | Claude, 3 dicembre 2026: copie «prima» e «dopo» di gh-pages con sorgenti ufficiali e skin del main e della PR, e pagine toccate da fotografare. | 7.0 | In uso |
+| `v70/foto/prova_candidato.py` | Claude, 3 dicembre 2026: prova di candidato.py con foto vere (5 casi). | 7.0 | In uso |
 
 Totale: 124 prove (20 in uso, 104 da verificare). Gli altri file di `prove/` sono dati di prova, risultati e registri.
