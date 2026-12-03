@@ -53,10 +53,10 @@ Scegli il numero dall’elenco. Apri o scarica. I numeri seguono le giornate e, 
 ## Totogirrr
 
 **Cosa c’è**
-Le quote della lega con fantacrediti: 500 a testa, quote su ogni partita e classifica degli scommettitori.
+Il gioco di pronostici della lega: si sceglie l’esito delle partite e si confrontano i risultati. Presente come pagina e come riquadro nella Home.
 
 **Come si usa**
-Scegli le partite, inserisci le previsioni e conferma. La classifica degli scommettitori si aggiorna con i risultati. Funzione già presente nella Home.
+Apri la pagina Totogirrr o il riquadro dalla Home. Inserisci i pronostici sulle partite disponibili. I risultati si aggiornano con la giornata. Solo ciò che è visibile oggi nella pagina.
 
 ## Derby
 
@@ -69,26 +69,26 @@ Scorri i Derby. Tocca una coppia per i dettagli. «Derby» si scrive sempre con 
 ## Squadre
 
 **Cosa c’è**
-Rosa, risultati e forma di ogni squadra. Collegata dal Tabellone.
+Pagina online «Le squadre» collegata dal Tabellone. Rosa, risultati e forma di ogni squadra. La sorgente non è ancora sincronizzata nel registro («Dato non conservato» sul dettaglio interno).
 
 **Come si usa**
-Scegli la squadra o arriva dal link del Tabellone. Consulta rosa e andamento. I dati arrivano dallo Spogliatoio.
+Arriva dal link del Tabellone o aprila direttamente. Consulta quanto è mostrato oggi sul sito. I dati pubblici arrivano dallo Spogliatoio.
 
 ## Statistiche
 
 **Cosa c’è**
-Pagine di statistiche tecniche (voti, fantapunti, record). Visibile in modo completo solo a chi ha i permessi previsti (oggi Oranje VC con il codice giusto anche nella Home).
+Pagina di statistiche tecniche online. Visibile in modo completo solo a chi ha i permessi previsti (oggi Oranje VC con il codice giusto anche nella Home). La sorgente non è ancora sincronizzata nel registro («Dato non conservato» sul dettaglio interno).
 
 **Come si usa**
-Apri le sezioni disponibili. Livello tecnico: unità chiare (fantapunti, voti, bonus e malus). Dove manca un dato storico si scrive «Dato non conservato».
+Apri le sezioni disponibili sul sito. Livello tecnico: unità chiare dove presenti. Dove manca un dato storico si scrive «Dato non conservato».
 
 ## Notifiche
 
 **Cosa c’è**
-Il centro notifiche della Lega: novità di partite, classifica, Curva e Annuario. Solo gli aggiornamenti che interessano.
+Il centro notifiche della Lega: novità di partite, classifica, Curva e Annuario. Solo gli aggiornamenti che interessano. Gli avvisi restano qui e nella Home.
 
 **Come si usa**
-Leggi l’elenco e segna come lette. Gli avvisi sul telefono arriveranno con una prossima versione; intanto le novità restano qui e nella Home.
+Leggi l’elenco e segna come lette. Funzione già presente oggi.
 
 ## Versioni
 

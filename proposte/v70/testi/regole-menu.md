@@ -16,13 +16,12 @@ Un solo ingresso dal menu. All’interno i sottomenu sotto elencati.
 - Dove si legge oggi: Tabellone (risultati e classifiche), Home (prossimo turno), documenti della lega su Leghe Fantacalcio
 
 ### 2. Formazioni e rosa
-- Composizione della rosa (3·8·8·6)
 - Formazioni della giornata
 - Svincolati e infortunati
 - Dove si legge oggi: Spogliatoio, pagina Squadre, importazione da Leghe
 
 ### 3. Mercato e scambi
-- Regole degli scambi nell’app (richiesta, conferma manuale o automatica, testimoni)
+- Regole degli scambi nell’app (richiesta e conferma)
 - Mercato Scambi
 - Dove si legge oggi: Spogliatoio › Mercato Scambi; notifiche di scambio
 
@@ -32,7 +31,7 @@ Un solo ingresso dal menu. All’interno i sottomenu sotto elencati.
 - Dove si legge oggi: Tabellone, Campo, Home
 
 ### 5. Totogirrr
-- Quote, fantacrediti (500 a testa), classifica degli scommettitori
+- Gioco di pronostici della lega sulle partite
 - Dove si legge oggi: pagina Totogirrr e riquadro nella Home
 
 ### 6. Derby e rivalità
