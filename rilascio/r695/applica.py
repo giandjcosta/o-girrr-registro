@@ -10,6 +10,11 @@
 3. Stesso ordine nella skin Notte Tropicale (Gianluca, 2 dicembre: «giusto per avere uno standard», anche se non si usa più).
    Da qui anche la Notte Tropicale ha il sorgente (temi/notte-tropicale/sorgente/notte-tropicale.css) e compatta.py, come
    l'Inverno: sul sito vanno notte-tropicale.css (solo gli import) e notte-tropicale-a.css e -b.css, sotto i 60 KB ciascuno.
+4. Tabellone, Classifica (Gianluca, 3 dicembre): dalla 6.9.4 i nomi sono link a «Le squadre» e il sottolineato al passaggio
+   del mouse si era perso. Ora su PC e TV una linea si disegna da sinistra a destra sotto il nome, in modo fluido (velocità
+   --girrr-cambio, ferma con «riduci movimento»); con la tastiera o il telecomando la stessa linea al focus.
+5. Campo, skin Inverno e Notte Tropicale (Gianluca, 3 dicembre): la tua partita ha di nuovo il bordo oro anche quando non è
+   aperta (la skin lo copriva). Modifica nei sorgenti temi/*/sorgente/*.css, qui si copiano i CSS compatti rigenerati.
 Su una copia di gh-pages, su lab/integrata-62 o su ufficiale/src/sito. Rieseguibile: la seconda volta «File cambiati: 0».
 Uso: python3 rilascio/r695/applica.py CARTELLA
 Tornare indietro: git revert del commit su gh-pages.
@@ -23,6 +28,13 @@ UI_B = ('dashboard.append(summary,body);panel.append(dashboard,live);'
 PAGINE = [g + '/' + p for g in ('girrr', 'stadio/girrr')
           for p in ('index.html', 'app.html', 'campo.html', 'curva.html', 'notifiche.html', 'tabellone.html', 'versioni.html')]
 CSS = ('inverno.css', 'inverno-a.css', 'inverno-b.css')
+TAB_A = '.clubgraph:hover,.clubgraph:focus-visible{color:var(--hi);text-decoration:underline;text-decoration-color:var(--hi)}'
+TAB_B = TAB_A + ('/* 6.9.5 (Gianluca, 3 dicembre): nome della squadra in classifica, linea che si disegna da sinistra a destra */'
+                 '.sqlink{background:linear-gradient(var(--hi),var(--hi)) 0 100%/0 2px no-repeat;padding-bottom:1px;'
+                 'transition:background-size var(--girrr-cambio,.32s) var(--girrr-curva,ease),color var(--girrr-cambio,.32s) ease}'
+                 '@media (hover:hover) and (pointer:fine){.sqlink:hover{background-size:100% 2px;color:var(--hi)!important}}'
+                 '.sqlink:focus-visible{background-size:100% 2px;color:var(--hi)!important}'
+                 '@media (prefers-reduced-motion:reduce){.sqlink{transition:none}}')
 
 
 def scrivi(p, t):
@@ -52,6 +64,17 @@ def main(argv):
             if t.count('v55/ui.js?v=69"') != 1:
                 raise SystemExit(rel + ': v55/ui.js?v=69 non trovato una volta sola')
             t = t.replace('v55/ui.js?v=69"', 'v55/ui.js?v=695"')
+        c += scrivi(p, t)
+    # 4. Tabellone: linea fluida sotto il nome della squadra
+    for rel in ('girrr/tabellone.html', 'stadio/girrr/tabellone.html'):
+        p = s / rel
+        if not p.exists():
+            continue
+        t = p.read_text(encoding='utf-8')
+        if TAB_B not in t:
+            if t.count(TAB_A) != 1:
+                raise SystemExit(rel + ': regola .clubgraph:hover non trovata una volta sola (file cambiato?)')
+            t = t.replace(TAB_A, TAB_B)
         c += scrivi(p, t)
     # 2. CSS compatti della skin Inverno, rigenerati dal sorgente
     subprocess.run([sys.executable, str(R / 'temi/inverno/compatta.py')], check=True, capture_output=True)
