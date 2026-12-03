@@ -409,8 +409,6 @@
 :root[data-event-theme="notte-tropicale"] .nt-tab.nt-tab.nt-tab::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:9px;transform:skewX(-12deg);
   background:var(--nt-tab-bg,linear-gradient(180deg,#3c1668,#180834));box-shadow:inset 0 0 0 1px var(--nt-bordo);transition:background .2s ease,box-shadow .2s ease}
 :root[data-event-theme="notte-tropicale"] .nt-tab.nt-tab.nt-on::before{box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 0 14px rgba(255,79,163,.45)}
-/* 6.9.5 (Gianluca, 3 dicembre): nel Campo la tua partita si riconosce anche quando non è aperta, con il bordo oro della grafica normale */
-:root[data-event-theme="notte-tropicale"] .matches .gamebtn.nt-tab.mia::before{box-shadow:inset 0 0 0 2px #ffd166,0 0 12px rgba(255,209,102,.35)}
 :root[data-event-theme="notte-tropicale"] .nt-tab.nt-tab.nt-forte{color:#22052e!important}
 :root[data-event-theme="notte-tropicale"] .nt-tab.nt-tab.nt-forte::before{background:linear-gradient(100deg,#ffb86b,#ff5ca8 70%)}
 :root[data-event-theme="notte-tropicale"] .v53-select{border-radius:10px!important;background-color:#22093f!important;border-color:var(--nt-bordo)!important;color:#fff!important}

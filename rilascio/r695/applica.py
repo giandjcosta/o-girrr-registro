@@ -13,8 +13,6 @@
 4. Tabellone, Classifica (Gianluca, 3 dicembre): dalla 6.9.4 i nomi sono link a «Le squadre» e il sottolineato al passaggio
    del mouse si era perso. Ora su PC e TV una linea si disegna da sinistra a destra sotto il nome, in modo fluido (velocità
    --girrr-cambio, ferma con «riduci movimento»); con la tastiera o il telecomando la stessa linea al focus.
-5. Campo, skin Inverno e Notte Tropicale (Gianluca, 3 dicembre): la tua partita ha di nuovo il bordo oro anche quando non è
-   aperta (la skin lo copriva). Modifica nei sorgenti temi/*/sorgente/*.css, qui si copiano i CSS compatti rigenerati.
 Su una copia di gh-pages, su lab/integrata-62 o su ufficiale/src/sito. Rieseguibile: la seconda volta «File cambiati: 0».
 Uso: python3 rilascio/r695/applica.py CARTELLA
 Tornare indietro: git revert del commit su gh-pages.

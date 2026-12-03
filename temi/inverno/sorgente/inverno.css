@@ -1260,5 +1260,3 @@
 :root[data-event-theme="inverno"] body [data-chip="squadre"].chips.chips.chips button.sel.sel.sel.nt-tab.nt-tab.nt-tab::before{border-radius:16px!important;inset:-2px!important;background:linear-gradient(180deg,#f3d98f,#c9a24a)!important;box-shadow:inset 0 0 0 1.5px #fff3c4,0 0 14px rgba(214,182,111,.55)!important}
 :root[data-event-theme="inverno"] [data-chip="squadre"] button.sel.nt-tab{color:#7a1220!important}
 :root[data-event-theme="inverno"] [data-chip="squadre"] button.nt-tab{padding:7px 14px!important;font-size:13px!important;min-height:0!important;height:auto!important;width:auto!important}
-/* 6.9.5 (Gianluca, 3 dicembre): nel Campo la tua partita si riconosce anche quando non è aperta, con il bordo oro della grafica normale; in fondo perché la cornice di ghiaccio delle schede non scelte è più forte */
-:root[data-event-theme="inverno"] .matches .gamebtn.nt-tab.nt-tab.nt-tab.mia:not(.nt-on)::before{box-shadow:inset 0 0 0 2px #ffd166,0 0 12px rgba(255,209,102,.45),0 6px 14px rgba(0,0,0,.45)!important}
