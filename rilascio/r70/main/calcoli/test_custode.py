@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Prove automatiche delle decisioni e dell'idempotenza del Custode."""
 import datetime as dt
+import json
+import pathlib
+import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 from types import SimpleNamespace
 
-from custode import controlla_dispatch, run_attivo, scegli_passo
+import custode
+from custode import allarmi, controlla_dispatch, run_attivo, run_falliti, scegli_passo
 
 
 ORA = dt.datetime(2026, 12, 3, 12, 0, tzinfo=dt.timezone.utc)
@@ -55,7 +60,7 @@ class ProveCustode(unittest.TestCase):
         )
         self.assertIsNone(passo)
 
-    def test_run_fallito_non_cancella_il_marker(self):
+    def test_marker_recente_senza_esito_blocca(self):
         run = {"status": "completed", "conclusion": "failure"}
         self.assertFalse(run_attivo(run))
         tentativi = {"9:radio": "2026-12-03T11:00:00+00:00"}
@@ -63,6 +68,37 @@ class ProveCustode(unittest.TestCase):
             dati_giornata(), {"9": {"fatta": True}}, tentativi, set(),
             False, True, ORA,
         ))
+
+    def test_marker_scade(self):
+        tentativi = {"9:radio": ["2026-12-03T05:00:00+00:00"]}
+        passo = scegli_passo(dati_giornata(500), {"9": {"fatta": True}}, tentativi, set(), False, True, ORA)
+        self.assertEqual(passo["fase"], "radio")
+
+    def test_run_avviato_fallito_riprova_e_segnala(self):
+        giornate = {"9": {"fatta": True}}
+        tentativi = {"9:radio": ["2026-12-03T11:00:00+00:00"]}
+        runs = {"radio-giornata.yml": [{"status": "completed", "conclusion": "failure",
+                                        "event": "workflow_dispatch", "createdAt": "2026-12-03T11:00:05Z"}]}
+        falliti = run_falliti(tentativi, 9, runs)
+        self.assertEqual(falliti, {"radio-giornata.yml"})
+        passo = scegli_passo(dati_giornata(), giornate, tentativi, set(), False, True, ORA, falliti)
+        self.assertEqual(passo["fase"], "radio")
+        self.assertTrue(allarmi(dati_giornata(), giornate, tentativi, falliti, False, True, ORA))
+
+    def test_run_vecchio_o_di_orario_non_conta(self):
+        tentativi = {"9:radio": ["2026-12-03T11:00:00+00:00"]}
+        runs = {"radio-giornata.yml": [
+            {"conclusion": "failure", "event": "workflow_dispatch", "createdAt": "2026-12-03T09:00:00Z"},
+            {"conclusion": "failure", "event": "schedule", "createdAt": "2026-12-03T11:20:00Z"},
+        ]}
+        self.assertEqual(run_falliti(tentativi, 9, runs), set())
+
+    def test_tentativi_esauriti_solo_allarme(self):
+        giornate = {"9": {"fatta": True}}
+        tentativi = {"9:radio": ["2026-12-03T03:00:00+00:00", "2026-12-03T04:00:00+00:00"]}
+        self.assertIsNone(scegli_passo(dati_giornata(600), giornate, tentativi, set(), False, True, ORA))
+        self.assertTrue(allarmi(dati_giornata(600), giornate, tentativi, set(), False, True, ORA))
+        self.assertEqual(allarmi(dati_giornata(600), giornate, tentativi, set(), True, True, ORA), [])
 
     def test_seconda_esecuzione_identica_non_rilancia(self):
         giornate = {"9": {"fatta": True}}
@@ -78,6 +114,47 @@ class ProveCustode(unittest.TestCase):
         with patch("custode.subprocess.run", return_value=risultato):
             with self.assertRaisesRegex(RuntimeError, "API error"):
                 controlla_dispatch(["workflow", "run", "radio-giornata.yml"])
+
+
+
+class ScenarioFallimentoDownstream(unittest.TestCase):
+    """Dispatch accettato, run del destinatario fallito, giri successivi del Custode (gh e git finti)."""
+
+    def giro(self, code, site, runs, invii):
+        def dispatch(comando):
+            invii.append(comando[2])
+            runs.setdefault(comando[2], []).append({"status": "completed", "conclusion": "failure",
+                                                    "event": "workflow_dispatch",
+                                                    "createdAt": dt.datetime.now(dt.timezone.utc).isoformat()})
+
+        def salva(code_, tentativi, passo):
+            chiave = f"{passo['giornata']}:{passo['fase']}"
+            tentativi[chiave] = custode.invii(tentativi, chiave) + [dt.datetime.now(dt.timezone.utc).isoformat()]
+            (code_ / "calcoli" / "custode-tentativi.json").write_text(json.dumps(tentativi), encoding="utf-8")
+
+        argv = ["custode.py", "--code", str(code), "--site", str(site)]
+        with patch.object(sys, "argv", argv), patch("custode.leggi_runs", return_value=runs), \
+                patch("custode.controlla_dispatch", side_effect=dispatch), \
+                patch("custode.salva_tentativo", side_effect=salva):
+            return custode.main()
+
+    def test_recupero_e_allarme(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            code, site = pathlib.Path(tmp, "code"), pathlib.Path(tmp, "site")
+            (code / "calcoli").mkdir(parents=True)
+            site.mkdir()
+            dati = dati_giornata()
+            dati["calcTs"]["serie"] = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=200)).isoformat()
+            (site / "data.json").write_text(json.dumps(dati), encoding="utf-8")
+            (code / "calcoli" / "giornate.json").write_text('{"9": {"fatta": true}}', encoding="utf-8")
+            (site / "girrr" / "video").mkdir(parents=True)
+            (site / "girrr" / "video" / "g09.mp4").write_text("", encoding="utf-8")
+            runs, invii = {}, []
+            self.assertEqual(self.giro(code, site, runs, invii), 0)  # primo invio, nessun esito ancora
+            self.assertEqual(self.giro(code, site, runs, invii), 1)  # run fallito: riprova e segnala
+            self.assertEqual(self.giro(code, site, runs, invii), 1)  # di nuovo fallito: solo allarme
+            self.assertEqual(self.giro(code, site, runs, invii), 1)  # niente terzo invio, allarme resta
+            self.assertEqual(invii, ["radio-giornata.yml", "radio-giornata.yml"])
 
 
 if __name__ == "__main__":

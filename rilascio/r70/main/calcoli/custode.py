@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Controlla i passi della giornata e registra un solo rilancio per fase."""
+"""Controlla i passi della giornata e li rilancia, con un marker per fase che scade.
+
+Il marker (giornata:fase -> elenco degli invii) evita i doppioni mentre il workflow lavora, ma non blocca
+per sempre: scade dopo SCADENZA, o subito se il run avviato è fallito. Al massimo MAX_TENTATIVI invii per
+fase; un run fallito o i tentativi esauriti con la fase ancora da fare fanno fallire il job (allarme).
+La fase è «fatta» solo dall'esito positivo vero: calcoli in giornate.json, Radio e Video su gh-pages.
+"""
 import argparse
 import datetime as dt
 import json
@@ -9,6 +15,10 @@ import sys
 
 ATTIVI = {"queued", "in_progress", "pending", "waiting", "requested"}
 FLUSSI = ("dopo-giornata.yml", "radio-giornata.yml", "video-giornata.yml")
+FASI = {"calcoli": "dopo-giornata.yml", "radio": "radio-giornata.yml", "video": "video-giornata.yml"}
+FALLITI = {"failure", "cancelled", "timed_out", "startup_failure"}
+SCADENZA = dt.timedelta(hours=6)  # più del run più lungo (Radio con Gemini)
+MAX_TENTATIVI = 2
 
 
 def leggi_json(percorso, predefinito=None):
@@ -74,7 +84,62 @@ def video_presente(site, giornata):
     )
 
 
-def scegli_passo(dati, giornate, tentativi, attivi, radio_ok, video_ok, ora=None):
+def invii(tentativi, chiave):
+    valore = tentativi.get(chiave) or []
+    return [valore] if isinstance(valore, str) else list(valore)  # marker vecchio: una data sola
+
+
+def istante(testo):
+    return dt.datetime.fromisoformat(testo.replace("Z", "+00:00"))
+
+
+def puo_rilanciare(tentativi, chiave, flusso, falliti, ora):
+    lista = invii(tentativi, chiave)
+    if not lista:
+        return True
+    if len(lista) >= MAX_TENTATIVI:
+        return False
+    return flusso in falliti or ora - istante(lista[-1]) > SCADENZA
+
+
+def run_falliti(tentativi, giornata, runs):
+    """Flussi il cui run manuale partito dopo l'ultimo invio è finito male."""
+    falliti = set()
+    for fase, flusso in FASI.items():
+        lista = invii(tentativi, f"{giornata}:{fase}")
+        if not lista:
+            continue
+        dopo = istante(lista[-1]) - dt.timedelta(minutes=2)
+        if any(
+            run.get("event") == "workflow_dispatch" and run.get("conclusion") in FALLITI
+            and istante(run["createdAt"]) >= dopo
+            for run in runs.get(flusso, [])
+        ):
+            falliti.add(flusso)
+    return falliti
+
+
+def allarmi(dati, giornate, tentativi, falliti, radio_ok, video_ok, ora=None):
+    """Messaggi da segnalare: run avviato fallito, o tentativi finiti con la fase ancora da fare."""
+    ora = ora or dt.datetime.now(dt.timezone.utc)
+    ultima = ultima_giornata_chiusa(dati)
+    if ultima is None:
+        return []
+    n = ultima["n"]
+    fatte = {"calcoli": bool(giornate.get(str(n), {}).get("fatta")), "radio": radio_ok, "video": video_ok}
+    messaggi = []
+    for fase, flusso in FASI.items():
+        lista = invii(tentativi, f"{n}:{fase}")
+        if fatte[fase] or not lista:
+            continue
+        if flusso in falliti:
+            messaggi.append(f"{fase} della giornata {n}: il run di {flusso} avviato dal Custode è fallito")
+        if len(lista) >= MAX_TENTATIVI and (flusso in falliti or ora - istante(lista[-1]) > SCADENZA):
+            messaggi.append(f"{fase} della giornata {n}: {len(lista)} tentativi esauriti, serve un controllo a mano")
+    return messaggi
+
+
+def scegli_passo(dati, giornate, tentativi, attivi, radio_ok, video_ok, ora=None, falliti=frozenset()):
     ora = ora or dt.datetime.now(dt.timezone.utc)
     ultima = ultima_giornata_chiusa(dati)
     if ultima is None:
@@ -89,20 +154,20 @@ def scegli_passo(dati, giornate, tentativi, attivi, radio_ok, video_ok, ora=None
     if not fatta:
         fase = "calcoli"
         flusso = "dopo-giornata.yml"
-        if eta is not None and eta > 180 and f"{n}:{fase}" not in tentativi and flusso not in attivi:
+        if eta is not None and eta > 180 and flusso not in attivi and puo_rilanciare(tentativi, f"{n}:{fase}", flusso, falliti, ora):
             return {"giornata": n, "fase": fase, "flusso": flusso, "input": []}
         return None
 
     if not radio_ok and eta is not None and eta > 30:
         fase = "radio"
         flusso = "radio-giornata.yml"
-        if f"{n}:{fase}" not in tentativi and flusso not in attivi:
+        if flusso not in attivi and puo_rilanciare(tentativi, f"{n}:{fase}", flusso, falliti, ora):
             return {"giornata": n, "fase": fase, "flusso": flusso, "input": ["-f", "subito=1"]}
 
     if not video_ok and eta is not None and eta > 40:
         fase = "video"
         flusso = "video-giornata.yml"
-        if f"{n}:{fase}" not in tentativi and flusso not in attivi:
+        if flusso not in attivi and puo_rilanciare(tentativi, f"{n}:{fase}", flusso, falliti, ora):
             return {
                 "giornata": n,
                 "fase": fase,
@@ -133,27 +198,25 @@ def controlla_dispatch(argomenti):
     return risultato.stdout
 
 
-def flussi_attivi():
-    attivi = set()
+def leggi_runs():
+    """Ultimi run di ogni flusso, con stato, esito, evento e data."""
+    runs = {}
     for flusso in FLUSSI:
         testo = gh(
             "run", "list", "--workflow", flusso, "--limit", "20",
-            "--json", "status",
+            "--json", "status,conclusion,event,createdAt",
         )
         try:
-            runs = json.loads(testo or "[]")
+            runs_flusso = json.loads(testo or "[]")
         except json.JSONDecodeError as errore:
             raise RuntimeError(f"Risposta JSON non valida per {flusso}: {errore}") from errore
-        if any(run_attivo(run) for run in runs):
-            attivi.add(flusso)
-    return attivi
+        runs[flusso] = runs_flusso
+    return runs
 
 
 def salva_tentativo(code, tentativi, passo):
     chiave = f"{passo['giornata']}:{passo['fase']}"
-    if chiave in tentativi:
-        return False
-    tentativi[chiave] = dt.datetime.now(dt.timezone.utc).isoformat()
+    tentativi[chiave] = invii(tentativi, chiave) + [dt.datetime.now(dt.timezone.utc).isoformat()]
     percorso = code / "calcoli" / "custode-tentativi.json"
     percorso.parent.mkdir(parents=True, exist_ok=True)
     temporaneo = percorso.with_suffix(".json.tmp")
@@ -196,24 +259,24 @@ def main():
 
     radio_ok = radio_presente(site, ultima["n"], giornate)
     video_ok = video_presente(site, ultima["n"])
-    attivi = flussi_attivi()
-    passo = scegli_passo(dati, giornate, tentativi, attivi, radio_ok, video_ok)
+    runs = leggi_runs()
+    attivi = {flusso for flusso, lista in runs.items() if any(run_attivo(run) for run in lista)}
+    falliti = run_falliti(tentativi, ultima["n"], runs)
+    messaggi = allarmi(dati, giornate, tentativi, falliti, radio_ok, video_ok)
+    passo = scegli_passo(dati, giornate, tentativi, attivi, radio_ok, video_ok, falliti=falliti)
     if passo is None:
         print("Custode: nessun passo da rilanciare")
-        return 0
-
-    if not salva_tentativo(code, tentativi, passo):
-        print(f"Custode: tentativo {passo['fase']} della giornata {passo['giornata']} già registrato")
-        return 0
-
-    comando = ["workflow", "run", passo["flusso"], "--ref", "main", *passo["input"]]
-    try:
-        controlla_dispatch(comando)
-    except RuntimeError as errore:
-        print(f"Custode: il marker è stato salvato ma il rilancio è fallito: {errore}", file=sys.stderr)
-        return 1
-    print(f"Custode: rilancio inviato per {passo['fase']} della giornata {passo['giornata']}")
-    return 0
+    else:
+        salva_tentativo(code, tentativi, passo)
+        comando = ["workflow", "run", passo["flusso"], "--ref", "main", *passo["input"]]
+        try:
+            controlla_dispatch(comando)
+            print(f"Custode: rilancio inviato per {passo['fase']} della giornata {passo['giornata']}")
+        except RuntimeError as errore:
+            messaggi.append(f"invio di {passo['flusso']} non riuscito ({errore}); il marker scade da solo")
+    for messaggio in messaggi:
+        print(f"::error title=Custode::{messaggio}", file=sys.stderr)
+    return 1 if messaggi else 0
 
 
 if __name__ == "__main__":

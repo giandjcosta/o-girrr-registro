@@ -15,9 +15,9 @@
 | `controllo-fallimenti.yml` | 05:50 UTC al giorno; manuale | Issue su GitHub | API GitHub e workflow scritti | un fallimento può restare senza notifica finché non riparte |
 | `curva-coda.yml` | manuale | approva/scarta la coda su `main` | database e coda della Curva | niente doppioni: la coda resta |
 | `curva-subito.yml` | schedule frequente; manuale (inventario del cron esistente) | post della Curva e marker su `main` | database e dati della Curva | il giro successivo ripete solo ciò che non è uscita |
-| `dopo-giornata.yml` | ogni 2 ore al minuto 40; manuale; push solo su `moviola-manuale.json` | dati su `gh-pages`; coda, post, Moviola e `giornate.json` su `main` | giornata chiusa e voti | schedule saltato: il custode rileva la giornata chiusa e rilancia una volta |
+| `dopo-giornata.yml` | ogni 2 ore al minuto 40; manuale; push solo su `moviola-manuale.json` | dati su `gh-pages`; coda, post, Moviola e `giornate.json` su `main` | giornata chiusa e voti | schedule saltato: il custode rileva la giornata chiusa e rilancia (al massimo 2 volte, poi allarme) |
 | `premi-giornata.yml` | una volta al giorno; manuale (inventario del cron esistente) | database dei premi, nessun file con il normale controllo | dati su `gh-pages` e chiave server | la procedura è rieseguibile e riconosce i duplicati |
-| `radio-giornata.yml` | schedule periodica; manuale (inventario del cron esistente) | MP3 e riferimenti su `gh-pages`; usa il segreto Gemini | Giornale, calcoli e dati | il giro successivo riprova se Gemini fallisce; il custode rilancia una volta se manca |
+| `radio-giornata.yml` | schedule periodica; manuale (inventario del cron esistente) | MP3 e riferimenti su `gh-pages`; usa il segreto Gemini | Giornale, calcoli e dati | il giro successivo riprova se Gemini fallisce; il custode rilancia se manca (al massimo 2 volte, poi allarme) |
 | `release-automatiche.yml` | ogni 3 ore al minuto 23; manuale | tag e release su GitHub | cima di `versioni.json` su `gh-pages` | rieseguibile: una release già esistente non viene rifatta |
 | `scambi-giornata.yml` | 06:41 UTC al giorno; manuale | rose, classifica e dati su `gh-pages`; notizie su `main`; segna gli scambi nel database | importazione delle rose e segreti della Curva | il prossimo giro ripete solo gli scambi ancora aperti |
 | `tifosi-giornata.yml` | ogni 15 minuti ai minuti 4,19,34,49; manuale | dati del voto su `main` e `gh-pages` | database e orari di apertura/chiusura | il giro successivo continua o chiude il voto |
@@ -74,11 +74,15 @@
 
 3. **Custode.**
    - `custode.yml` gira ogni ora al minuto 13.
-   - Legge `gh-pages` e `main`; prima del dispatch registra su `main` un marker persistente per giornata e fase.
-   - Per la stessa giornata e fase non fa un secondo tentativo, anche se il primo run fallisce.
+   - Legge `gh-pages` e `main`; prima del dispatch aggiunge l'ora dell'invio al marker di giornata e fase in `calcoli/custode-tentativi.json` su `main` (elenco degli invii).
+   - **Il marker non vuol dire «fatto».** La fase è fatta solo con l'esito positivo vero: `fatta` in `giornate.json` per i calcoli, MP3 della Radio e video su `gh-pages`. Il marker serve solo a non mandare doppioni mentre il workflow lavora.
+   - **Il marker scade.** Un nuovo invio è possibile quando l'ultimo è più vecchio di 6 ore (più del run più lungo) o, subito, quando il run manuale del destinatario partito dopo l'invio è finito `failure`, `cancelled`, `timed_out` o `startup_failure`. Al massimo 2 invii per giornata e fase, per non consumare Gemini all'infinito.
+   - **Il fallimento si segnala.** Run avviato fallito, invio non accettato da `gh`, o 2 invii fatti con la fase ancora da fare: il job del Custode finisce rosso con un `::error` che dice fase, giornata e motivo (GitHub manda l'avviso dei run falliti; `controllo-fallimenti.yml` apre la Issue). L'allarme resta a ogni giro finché la fase non è fatta o il marker non viene azzerato.
    - Controlla i run attivi per non duplicare un lavoro già in corso.
    - Gli impegni attesi sono identici: calcoli, Giornale/Tabellone, Radio e Video della stessa ultima giornata.
-   - Se `gh run list` o `gh workflow run` escono con errore, il job fallisce in modo esplicito; il marker evita di ripetere una chiamata fallita.
+   - Se `gh run list` esce con errore, il job fallisce prima di decidere.
+
+   **Recupero a mano** (tentativi esauriti): guardare il run fallito in Actions e correggere la causa; poi, con il «Vai» di Gianluca, togliere la riga `"<giornata>:<fase>"` da `calcoli/custode-tentativi.json` su `main` (commit «Claude: azzera il marker …» o con il nome di chi lo fa) oppure lanciare a mano il workflow destinatario. Al giro dopo il Custode vede la fase fatta, o riparte da zero invii.
    - Non usa servizi a pagamento nelle prove: è una proposta e non viene lanciata.
 
 4. **Concurrency e push sicuri.**
@@ -110,4 +114,4 @@ git revert <sha-del-commit-squash>
 - I file `aggiorna-dati.yml` e `radio-giornata.yml` non fanno parte della proposta: si documentano i workflow esistenti senza copiarli o modificarli.
 - Non provati su GitHub Actions reale, perché la PR resta in bozza e il passo sul sito richiede il «Vai» di Gianluca.
 
-La prova del Custode copre: nessuna giornata chiusa; calcoli già fatti con Radio e Video presenti; calcoli mancanti oltre soglia; Radio già uscita; Radio mancante; run attivo. Verifica inoltre che un run fallito con marker presente e una seconda esecuzione identica non producano un nuovo dispatch, e che un codice di uscita non zero di `gh workflow run` sia un errore.
+La prova del Custode copre: nessuna giornata chiusa; calcoli già fatti con Radio e Video presenti; calcoli mancanti oltre soglia; Radio già uscita; Radio mancante; run attivo. Verifica inoltre: marker recente senza esito e seconda esecuzione identica non producono un nuovo dispatch; marker scaduto sì; un run manuale fallito dopo l'invio fa riprovare e segnala, mentre un run vecchio o di orario non conta; con 2 invii fatti resta solo l'allarme, che sparisce a fase fatta; un codice di uscita non zero di `gh workflow run` è un errore. Lo scenario `ScenarioFallimentoDownstream` fa girare `main()` quattro volte con `gh` e `git` finti: invio, run fallito → secondo invio e job rosso, di nuovo fallito → solo allarme, nessun terzo invio.
