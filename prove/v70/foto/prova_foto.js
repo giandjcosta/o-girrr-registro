@@ -125,6 +125,31 @@ async function rispostaFissaDaPrima(percorso) {
 }
 
 const contesti = new Map();
+const STILE_FOTO = 'small[aria-label^="Versione di prova"]{visibility:hidden!important}';
+
+// Prima della foto: animazioni a durata finita concluse e scorrimenti fermi (stesse posizioni in due letture di fila).
+// Si aspetta con il tempo vero di Node: in pagina l'orologio è finto (clock.install). Al massimo circa 3 secondi.
+async function attendiQuiete(pagina) {
+  await Promise.race([
+    pagina.evaluate(() => Promise.all(document.getAnimations()
+      .filter(a => { const t = a.effect && a.effect.getComputedTiming(); return t && Number.isFinite(t.endTime) && a.playState === 'running'; })
+      .map(a => a.finished.catch(() => null)))).catch(() => null),
+    pagina.waitForTimeout(3000),
+  ]);
+  const posizioni = () => pagina.evaluate(() => {
+    const v = [window.scrollX, window.scrollY];
+    for (const el of document.querySelectorAll('*')) if (el.scrollLeft || el.scrollTop) v.push(el.scrollLeft, el.scrollTop);
+    return v.join(',');
+  });
+  let prima = await posizioni();
+  for (let i = 0; i < 15; i++) {
+    await pagina.waitForTimeout(200);
+    const dopo = await posizioni();
+    if (dopo === prima) return;
+    prima = dopo;
+  }
+}
+
 async function fotoBase(browser, baseInfo, schermata, data, grafica, percorso) {
   const { base, localeRoot } = baseInfo;
   const id = [base, schermata.nome, data, grafica.nome].join('|');
@@ -144,6 +169,21 @@ async function fotoBase(browser, baseInfo, schermata, data, grafica, percorso) {
       // Sponsor e altri elementi decorativi usano Math.random: stessa sequenza a ogni apertura.
       let seme = 7012026;
       Math.random = () => { seme = (seme * 1664525 + 1013904223) >>> 0; return seme / 4294967296; };
+      // Claude, 3 dicembre 2026 (revisione della PR #168): niente scorrimento morbido. Le file di schede (per esempio i cerchi
+      // delle giornate del Tabellone) scorrevano ancora da sole quando partiva la foto: falsi allarmi fino allo 0,7%.
+      const senzaMorbido = o => (o && typeof o === 'object' && o.behavior === 'smooth') ? Object.assign({}, o, { behavior: 'auto' }) : o;
+      for (const [obj, nomi] of [[Element.prototype, ['scrollTo', 'scroll', 'scrollBy', 'scrollIntoView']], [window, ['scrollTo', 'scroll', 'scrollBy']]]) {
+        for (const n of nomi) {
+          const orig = obj[n];
+          if (typeof orig === 'function') obj[n] = function (a, ...resto) { return orig.call(this, senzaMorbido(a), ...resto); };
+        }
+      }
+      const stile = () => {
+        const s = document.createElement('style');
+        s.textContent = 'html,*,*::before,*::after{scroll-behavior:auto!important}';
+        (document.head || document.documentElement).appendChild(s);
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', stile); else stile();
     }, { stadio: grafica.nome === 'stadio' });
     const richiesteBloccate = new Set();
     await contesto.route('**/*', async route => {
@@ -204,13 +244,15 @@ async function fotoBase(browser, baseInfo, schermata, data, grafica, percorso) {
       if (document.fonts) await document.fonts.ready;
     });
     await contesto.clock.fastForward(3500);
+    await attendiQuiete(pagina);
     statoPagina = await pagina.evaluate(() => ({
       titolo: document.title, altezza: document.documentElement.scrollHeight,
       body: document.body ? document.body.scrollHeight : 0,
       testo: document.body ? document.body.innerText.slice(0, 180).replace(/\s+/g, ' ').trim() : '',
     }));
   } catch (e) { apertura = String(e.message || e).slice(0, 240); }
-  const immagine = await pagina.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide', type: 'png' });
+  // L'etichetta fissa del Lab («Versione di prova …», lab62.js) cambia posto nelle foto a pagina intera: non si fotografa.
+  const immagine = await pagina.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide', type: 'png', style: STILE_FOTO });
   await pagina.close();
   return {
     immagine, errori, apertura, richiesteBloccate: [...richiesteBloccate].sort(),
