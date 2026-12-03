@@ -1,18 +1,41 @@
 # Stato del progetto O Girrr
 
-Aggiornato il 1° dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce più recente in alto. Per cominciare da zero leggi [`INDICE.md`](INDICE.md); per le tappe del progetto [`STATO-storico.md`](STATO-storico.md); per le voci complete fino al 24 novembre [`storico/STATO-fino-al-24-novembre-2026.md`](storico/STATO-fino-al-24-novembre-2026.md).
+Aggiornato il 3 dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce più recente in alto. Per cominciare da zero leggi [`INDICE.md`](INDICE.md); per le tappe del progetto [`STATO-storico.md`](STATO-storico.md); per le voci complete fino al 24 novembre [`storico/STATO-fino-al-24-novembre-2026.md`](storico/STATO-fino-al-24-novembre-2026.md).
 
 ## In breve
 
 | | |
 |---|---|
-| **Versione online** | 6.9.2, si legge sempre in [`registro-stato.json`](registro-stato.json) e nelle [release del sito](https://github.com/giandjcosta/o-fant-a-girrr/releases) |
+| **Versione online** | 6.9.5, si legge sempre in [`registro-stato.json`](registro-stato.json) e nelle [release del sito](https://github.com/giandjcosta/o-fant-a-girrr/releases) |
 | **Ultima giornata chiusa** | 9ª di campionato e 5º turno di Champions Cup (1° dicembre 2026) |
-| **Prossima versione** | 6.9.3: scheda «Dopo la partita» che si chiude da sola e passaggio della Redazione nella chiusura giornata |
-| **Dopo** | 7.0: skin, da preparare |
+| **Prossima versione** | 7.0: effetti tra le pagine, Benvenuto, «i» con il menu unico delle Regole, Classifica viva e loghi più leggeri, in prova nel Lab (link nel README); poi menu e diretta «Parziale». Il tipo di aggiornamento lo conferma Gianluca prima del rilascio |
 | **Aperto** | Il database ammette 48 ore dalla prima apertura di un voto, la regola del 24 novembre vuole la chiusura al primo calcio d'inizio: in conflitto se il voto si apre in ritardo. Funzione `push-invia` di Supabase ancora a 1 ora (serve un «Vai» a parte). Safari e Firefox su telefono vero non provati |
 
 ## Voci recenti
+
+## 3 dicembre 2026 (pomeriggio) — Unite nel registro le PR #167, #171 e #176 (Claude, con l'«unisci» di Gianluca)
+- **#176 · Cose visibili della 7.0** (`6042a04`): nel Lab `lab/integrata-62/` (passaggio morbido tra le pagine, Benvenuto alla prima visita della Home, «i» in ogni pagina con il menu unico delle Regole, Classifica viva nel Tabellone, loghi rimpiccioliti da 1,9 MB a 552 KB). Sul sito si porta con `rilascio/r70/effetti/applica.py`. La prova «Foto prima e dopo» era rossa per le differenze volute (spiegato sulla PR).
+- **#167 · Workflow più affidabili** (`15877b8`): il Custode lancia con l'API REST e controlla solo il run con l'identificativo restituito da GitHub; 20 prove in `test_custode.py`. Non ancora sul `main` del sito: serve il «Vai».
+- **#171 · Consigli e idee** (`b45f5c1`): prototipo in `lab/v70/consigli/`, proposta `sql/consigli-70.sql` non applicata a Supabase.
+- **Aperta:** #170 (testi di Grok), in conflitto con `main`; aspetta il merge di Grok e `testi-finali.md`.
+
+## 3 dicembre 2026 — PR #171 · Consigli e idee (VSCode, poi Claude)
+- Prototipo Lega/Stadio in `lab/v70/consigli/` (salva solo nel browser; l'invio a Gianluca è da progettare e approvare); SQL proposto in `sql/consigli-70.sql`, provato solo su PostgreSQL locale (`prove/v70/prova_consigli_sql.py`), non applicato a Supabase. Due idee in `proposte/v70/idee-vscode.md`. Correzioni dopo ChatGPT fatte da Claude (VSCode non è usabile al lavoro). In revisione.
+## 3 dicembre 2026 — PR #167 · Workflow più affidabili (VSCode, poi Claude)
+- Ramo `vscode/workflow-affidabili`, in revisione. Correzioni dopo ChatGPT fatte da Claude (VSCode non è usabile al lavoro): il marker del Custode scade (6 ore, o subito se il run avviato fallisce), al massimo 2 invii per fase, fallimento segnalato col job rosso; scenario in `test_custode.py`, recupero a mano in `rilascio/r70/WORKFLOW.md`. Niente sul sito vero.
+## 3 dicembre 2026 — Sorgenti mancanti nel registro (Claude)
+- I 28 file di codice che erano online senza sorgente (avviso del Guardiano: `404.html`, `assets/app.js`, Squadre, Statistiche, Totogirrr, Rivalità, Derby, Storia, novità, transizioni e altri, Lega e Stadio) copiati da `gh-pages` (`5d8a99c`) in `ufficiale/src/sito/`. Da ora li confronta il Guardiano e li riallinea `ufficiale/allinea.py` dopo ogni versione. Il sito non cambia. Resta un solo avviso: `temi/inverno/CREDITI.md`, documento più nuovo nel registro, che va online col prossimo rilascio.
+- **Correzione (Claude, 3 dicembre):** dei 28 file, `riepilogo.html` e `moviola-video.html` li riscrivono i workflow del sito (`aggiorna-dati.yml`, `dopo-giornata.yml`): tolti da `ufficiale/src/sito/` e aggiunti ai file senza sorgente del Guardiano, che dopo ogni aggiornamento automatico diventava rosso. Restano 26 file; Guardiano verde sul `gh-pages` di oggi.
+
+## 3 dicembre 2026 — 6.9.5 online «La Home d'inverno in ordine» (Claude, «Vai» di Gianluca)
+- **Sito:** PR giandjcosta/o-fant-a-girrr#42 unita su `gh-pages`, merge commit **`5d8a99c`**. Tornare indietro: `git revert -m 1 5d8a99c5bfd315b2e6c093f5772470f128c1bb3d` su `gh-pages`. Scheda: `rilascio/r695/RILASCIO.md`.
+- **Cosa:** Home con «La tua lega, oggi» col titolo sopra le notifiche; ordine della Home nelle skin Inverno e Notte Tropicale; linea fluida sotto i nomi della Classifica del Tabellone su PC e TV. Bordo oro della tua partita nel Campo provato e tolto (scelta di Gianluca).
+- **Registro:** sorgenti ufficiali e Lab nella PR #169; milestone «6.9.5» e «7.0» create nei due repository (regola in `REGOLE-LAVORO.md` § 11).
+
+## 2 dicembre 2026 — Passo 1 della 7.0: guardiano delle sorgenti unito; 6.9.5 nel Lab (Claude)
+- **Guardiano delle sorgenti** unito nel registro con l'«Unisci» di Gianluca (PR #166, `dffb828`): `prove/v70/guardiano.py` e workflow `guardiano-sorgenti.yml` controllano che `ufficiale/src/sito/` e `temi/` siano uguali a `gh-pages` e che i CSS compatti delle skin siano quelli di `compatta.py`. Nelle PR e ogni giorno alle 6:47 UTC. Revisione di VS Code (ha trovato il problema dei ritorni a capo di Windows, corretto anche in `compatta.py`) e approvazione di Grok. Avviso aperto: 28 file di codice online senza sorgente nel registro.
+- **6.9.5 · Home invernale** in prova (ramo `claude/695-home-inverno`, `rilascio/r695/applica.py`), sito vero non toccato.
+- **Squadra della 7.0**: chi fa cosa e chi rivede chi in `LAVORI-IN-CORSO.md`.
 
 ## 1° dicembre 2026 (pomeriggio) — Riordino unito e soglia di peso (Claude, con l'«Unisci» di Gianluca)
 - Unite nel registro le PR #159 (STATO), #160 (pulizia, circa 120 MB di file tolti), #161 (INDICE, README, STATO spezzato, release automatiche) e #162 (soglia di allarme a **850 MB** per repository in `STANDARD.md` § 3). Sul sito unita la PR #40 (`AGENTS.md` ridotto) e allineata la copia di `AGENTS.md` su `gh-pages` (solo documento, il sito non cambia).
