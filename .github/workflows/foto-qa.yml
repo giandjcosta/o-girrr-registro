@@ -7,7 +7,6 @@ on:
     paths:
       - 'lab/integrata-62/**'
       - 'temi/**'
-      - 'rilascio/**'
       - 'ufficiale/src/sito/**'
       - 'prove/v70/foto/**'
       - '.github/workflows/foto-qa.yml'
@@ -41,6 +40,14 @@ jobs:
         run: |
           npm install --no-save playwright@1.62.0
           npx playwright install --with-deps chromium
+
+      # Claude, 3 dicembre (revisione di ChatGPT): la prova fotografa solo il Lab. Se la PR cambia una skin o una sorgente
+      # ufficiale ma non la copia del Lab, qui si ferma e dice perché, invece di dare un verde senza aver visto la modifica.
+      # rilascio/** non fa più partire la prova: uno script si vede solo quando è applicato al Lab (lab/integrata-62/**).
+      - name: La prova vede le modifiche della PR?
+        run: |
+          python3 prove/v70/foto/prova_copertura.py
+          python3 prove/v70/foto/copertura.py --base origin/main
 
       - name: Crea la base del main della PR
         run: git worktree add --detach "$RUNNER_TEMP/prima" origin/main
