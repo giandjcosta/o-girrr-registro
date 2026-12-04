@@ -13,6 +13,11 @@ Aggiornato il 3 dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce p
 
 ## Voci recenti
 
+## 4 dicembre 2026 — ONLINE la 6.9.6 «La tua grafica nello Spogliatoio» (Claude, «Vai» di Gianluca, correzione minore)
+- **Sito:** PR giandjcosta/o-fant-a-girrr#44 unita su `gh-pages`, merge commit **`dba95a1`** (`dba95a152d972992e37de1b3a6d8c58f8914d869`). Tornare indietro: `git revert -m 1 dba95a152d972992e37de1b3a6d8c58f8914d869` su `gh-pages`, poi `git revert` delle PR #184 e #186 su `main` del registro (altrimenti il Guardiano diventa rosso). Release: https://github.com/giandjcosta/o-fant-a-girrr/releases/tag/v6.9.6
+- **Cosa:** menu «Grafica» dello Spogliatoio sempre visibile con la regola della skin del momento (PR #184) e Quarti, Semi e Finale per intero nella skin Inverno (PR #186). 7 file del sito più `versioni.json`.
+- **Controllato sul sito vero:** Spogliatoio a 320 (menu visibile, «Skin Inverno» nell'etichetta, Serie A scelta resta senza skin), Tabellone in Champions Cup (Quarti 80, Semi 70, Finale 78 px), console senza errori, niente scorrimento laterale. Prima, sulla copia di `gh-pages`: `prova_spogliatoio_grafica.js` 10 su 10, `prova_standard.js` nello standard, `guardiano.py --sito` verde. **Non provati:** Safari, Firefox e telefoni veri.
+
 ## 4 dicembre 2026 — Skin Inverno: Quarti, Semi e Finale per intero nel Tabellone (Claude)
 - **Il guasto (segnalato da Gianluca con una foto):** nella Champions Cup del Tabellone la skin Inverno trasformava anche «Quarti», «Semi» e «Finale» in cerchi da 40 px, e le scritte venivano tagliate. Senza skin erano già pillole larghe (82, 66 e 74 px).
 - **Correzione** in `temi/inverno/sorgente/inverno.css`, ricompattata con `compatta.py` e copiata nel Lab e in `ufficiale/src/sito/`: quei tre bottoni restano pillole larghe quanto la scritta, con la cornice di ghiaccio; i numeri delle giornate restano cerchi.
