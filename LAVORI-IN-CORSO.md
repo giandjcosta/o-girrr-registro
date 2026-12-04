@@ -1,5 +1,8 @@
 # Lavori in corso · O Girrr
 
+## 4 dicembre 2026 — Girrr Riavvolto (Claude)
+- **Riavvolto, il Wrapped della lega** · Claude · `Nel Lab, aspetta i brani` · PR #187 unita (`f928c69`), pagina `lab/riavvolto/`. Prossimo passo: Gianluca manda i brani (uno per momento, elenco in `lab/riavvolto/brani/LEGGIMI.md`, file o link di Spotify); poi si decide se e quando portarlo sul sito (serve il «Vai»). Dopo ogni giornata nuova: `python3 lab/riavvolto/genera.py` e ricontrollo dei testi della Curva in `index.html`.
+
 ## 3 dicembre 2026 — Idee per la 7.0 da decidere
 
 Valutazione comparativa delle sei idee già proposte e delle tre di ChatGPT. Le raccomandazioni non sono decisioni: tutte le idee restano da far decidere a Gianluca. I passi indicati seguono l'ordine approvato il 1° dicembre.
@@ -21,6 +24,9 @@ Valutazione comparativa delle sei idee già proposte e delle tre di ChatGPT. Le 
 - «Cosa è cambiato da ieri» e il riepilogo di fine giornata del passo 4 dovrebbero diventare una sola funzione. «Ultimi tre confronti» va coordinato con «Faccia a faccia». La «Pagella» va confrontata con «Condividi come immagine» già esistente. Gli accessi rapidi personalizzati non sono identici alle scorciatoie attuali, ma il beneficio aggiuntivo è limitato.
 - Le idee di ChatGPT non replicano quelle degli altri: l'agenda è una vista interna (non un file Google Calendar); il contrasto elevato è distinto dall'ingrandimento del testo già disponibile sulle smart TV.
 - «Miglior serie positiva» sostituisce le statistiche «Imbattute» che rischiano di restare vuote: conserva il record della sequenza senza sconfitte anche dopo la prima sconfitta. «No*» indica che non si prevede un nuovo database o workflow, ma va verificata la disponibilità e l'ordinamento cronologico dei risultati.
+
+## 4 dicembre 2026 — Guida della 7.0 (Claude)
+- **Guida della 7.0, proposta C** · Claude · `Nel Lab, da vedere con Gianluca` · ramo `claude/70-guida`. Schede da sfogliare nella Home e visita guidata nelle pagine; stato per squadra su Supabase (`guida_70`, applicata con il permesso di Gianluca). PR #180 (testi di Grok) ferma. Prossimo passo: commenti di Gianluca, testi dettagliati della «i».
 
 ## 1° dicembre 2026 — Workflow più affidabili (VSCode)
 - **Passo 2 · Workflow più affidabili** · VSCode, poi Claude · `Unito nel registro` (3 dicembre, `15877b8`; sul sito serve il «Vai») · ramo `vscode/workflow-affidabili`, PR #167. Il Custode riconosce il suo run dall'identificativo che restituisce GitHub. VSCode non è usabile al lavoro (Gianluca, 3 dicembre): le correzioni dopo la revisione le ha fatte Claude (marker del Custode che scade, fallimento segnalato, scenario in `test_custode.py`). Prossimo passo: revisione di ChatGPT.
