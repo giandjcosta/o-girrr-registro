@@ -13,6 +13,11 @@ Aggiornato il 3 dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce p
 
 ## Voci recenti
 
+## 4 dicembre 2026 — Skin Inverno: Quarti, Semi e Finale per intero nel Tabellone (Claude)
+- **Il guasto (segnalato da Gianluca con una foto):** nella Champions Cup del Tabellone la skin Inverno trasformava anche «Quarti», «Semi» e «Finale» in cerchi da 40 px, e le scritte venivano tagliate. Senza skin erano già pillole larghe (82, 66 e 74 px).
+- **Correzione** in `temi/inverno/sorgente/inverno.css`, ricompattata con `compatta.py` e copiata nel Lab e in `ufficiale/src/sito/`: quei tre bottoni restano pillole larghe quanto la scritta, con la cornice di ghiaccio; i numeri delle giornate restano cerchi.
+- **Provato:** misure e foto a 390 px con Inverno (Quarti 87, Semi 70, Finale 78 px), senza skin invariato; `prova_standard.js` e `prova_pesi.py` nello standard. **Non provato:** Safari e telefoni veri. Sul sito serve il «Vai» (insieme alla 6.9.6 proposta).
+
 ## 3 dicembre 2026 (pomeriggio) — Unite nel registro le PR #167, #171 e #176 (Claude, con l'«unisci» di Gianluca)
 - **#176 · Cose visibili della 7.0** (`6042a04`): nel Lab `lab/integrata-62/` (passaggio morbido tra le pagine, Benvenuto alla prima visita della Home, «i» in ogni pagina con il menu unico delle Regole, Classifica viva nel Tabellone, loghi rimpiccioliti da 1,9 MB a 552 KB). Sul sito si porta con `rilascio/r70/effetti/applica.py`. La prova «Foto prima e dopo» era rossa per le differenze volute (spiegato sulla PR).
 - **#167 · Workflow più affidabili** (`15877b8`): il Custode lancia con l'API REST e controlla solo il run con l'identificativo restituito da GitHub; 20 prove in `test_custode.py`. Non ancora sul `main` del sito: serve il «Vai».
