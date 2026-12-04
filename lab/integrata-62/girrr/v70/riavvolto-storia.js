@@ -5,6 +5,7 @@
    «Nuovo» sulla prima copertina finché non lo apri. Lega dritta e rossa, Stadio arrotondato e oro. */
 (function () {
   if (window.__girrrRiavvolto) return; window.__girrrRiavvolto = 1;
+  if (Date.now() >= Date.parse('2027-01-07T00:00:00+01:00')) return;   // nella Home fino al 6 gennaio compreso, ora italiana (Gianluca, 4 dicembre 2026); poi va via
   var io = document.currentScript, base = io && io.src ? io.src : location.href;
   var DOVE = new URL('../../../riavvolto/', base).href;   // shortcut: percorso del Lab; al rilascio sul sito va cambiato
   var stadio = /\/stadio\//.test(location.pathname);
