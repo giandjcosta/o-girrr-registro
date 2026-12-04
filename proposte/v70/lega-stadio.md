@@ -50,7 +50,7 @@ Nota: `rivalita.html`, `squadre.html`, `statistiche.html` e `totogirrr.html` non
 Una pagina per volta, dalla più vicina. Ogni pagina è un passo con le sue prove:
 1. **Campo** (0 righe dopo le regole): **fatto nel Lab**, vedi sotto.
 2. **Notifiche e Versioni**: **fatte nel Lab** (3 dicembre, scelta di Gianluca: pagina generata).
-3. **Derby e Albo**: stesso blocco `skin-nuova`, la riga del carattere dello Stadio e i percorsi dentro il JavaScript.
+3. **Derby e Albo**: **fatti nel Lab** (4 dicembre). Nella Lega il segnaposto `<!--stadio:skin-nuova-->`; tolto dallo Stadio un secondo collegamento a `font/originali.css` (solo `@font-face`, era già caricato in testa); nell'Albo i dati si leggono con `(/\/stadio\//.test(location.pathname)?'../../':'../')+'data.json'`. Il generatore accetta un `<body>` senza grafica (Derby e Albo la scelgono dallo script comune).
 4. **Curva**: come il passo 3, più le immagini dei riepiloghi.
 5. **Giornale, Squadre, Statistiche, Rivalità**, dopo averle portate tra le sorgenti ufficiali.
 6. **Home (`index.html`), Tabellone**: si guarda una riga per volta che cosa è stile e che cosa è codice.

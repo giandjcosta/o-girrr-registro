@@ -150,6 +150,7 @@ td small{color:var(--sub);font-weight:600;display:block;font-size:11px}
 <script src="novita-badge.js?v=1792337985"></script>
 <script src="transizioni.js?v=69"></script>
 <style>@media(min-width:1500px){.wrap{max-width:1380px}}</style>
+<!--stadio:skin-nuova-->
 <script src="../pillole.js?v=69" defer></script><script src="../offline.js?v=69" defer></script>
 <link rel="stylesheet" href="v60/tifosi.css?v=69" data-girrr-tifosi><script src="../albo62.js?v=62-1" defer></script></head>
 <body>
@@ -424,7 +425,7 @@ function apri(n,ex){
 }
 function chiudi(){var m=document.getElementById('mo');if(m)m.classList.remove('on');document.body.style.overflow=''}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-co]');if(b)apri(b.getAttribute('data-co'),!!b.getAttribute('data-ex'))});
-fetch('../data.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){d=window.CVPUB?CVPUB(d):d;
+fetch((/\/stadio\//.test(location.pathname)?'../../':'../')+'data.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){d=window.CVPUB?CVPUB(d):d;
   D=d;document.getElementById('al').innerHTML=window.ALBOTABS?ALBOTABS(D,{stato:stato(),allenatori:allenatori(),storico:storico(),recs:recs()}):stato()+allenatori()+storico()+recs();
   document.getElementById('foot').textContent='Dati aggiornati al '+(D.cal.date||'');
 }).catch(function(){document.getElementById('al').innerHTML='<div class="err">Non riesco a leggere i dati.</div>'});
