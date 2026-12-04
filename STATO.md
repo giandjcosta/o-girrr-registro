@@ -32,6 +32,11 @@ Aggiornato il 4 dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce p
   - Su iPhone la musica si spegneva quando le storie andavano avanti da sole: ora c'è un solo lettore che cambia brano.
   - Ognuno vede la propria squadra solo se è entrato con il codice, controllato come nella Home (`lock` di `data.json`); tolta la scelta della squadra e il vecchio ricordo `riavvolto-squadra` (Gianluca vedeva WOA invece di Oranje VC). Senza codice: invito «E la tua squadra?» con «Vai alla Home».
   - Provato: regola di iPhone simulata, 3 brani di fila senza tocchi; codice giusto, ospite e codice sbagliato sulla copia; sul sito vero ospite (Lega) e codice sbagliato (Stadio). Safari vero non provato.
+- **Ritocchi nella stessa 6.10 (pomeriggio, «Vai» di Gianluca):** PR giandjcosta/o-fant-a-girrr#47, merge commit **`c5bd88b`** (`c5bd88b2a845535b597edff5a8932a9ec2817366`); indietro con `git revert -m 1 c5bd88b2a845535b597edff5a8932a9ec2817366`.
+  - Una canzone per storia (cambia solo tra una storia e l'altra, al massimo due storie per brano); tolta «Ô Neymar».
+  - Condividi e In breve: storia e musica ferme finché è aperta la finestra di condivisione, poi ripartono; un tocco per cambiare storia toglie la pausa.
+  - Chiusura scorrendo in su o in giù (cerchio che si stringe dal dito, ritorno alla Home di Lega o Stadio); la ✕ solo con il mouse, più Esc. Barre in alto nitide; soli delle squadre senza puntine.
+  - Provato in Chromium (Lab, copia del sito e sito vero su iPhone SE e Pixel 7). Safari e telefoni veri non provati.
 - **Da fare dopo ogni giornata nuova:** `python3 lab/riavvolto/genera.py`, ricontrollo dei testi della Curva in `index.html`, poi copia di `dati.json` (e di `index.html` se cambia) in `riavvolto/` su `gh-pages` (serve il «Vai»). Il 7 gennaio la sezione sparisce dalla Home da sola.
 
 ## 4 dicembre 2026 — Girrr Riavvolto: storia nella Home, condivisione e un brano per squadra (Claude, nel Lab)
