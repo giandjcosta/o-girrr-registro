@@ -33,6 +33,11 @@ Sul sito vero, su iPhone 13 e iPhone SE, Lega e Stadio:
 
 **Non provati:** Safari, Firefox e telefoni veri, e l'audio su un iPhone vero.
 
+## Correzione nella stessa 6.10 (PR #46, `0b313da`)
+- Musica: un solo lettore che cambia brano, così su iPhone continua quando le storie vanno avanti da sole.
+- Squadra: solo dal codice verificato con il `lock` di `data.json`; niente scelta della squadra, niente `riavvolto-squadra`.
+- Indietro: `git revert -m 1 0b313dab745f8643bde201263c9f3962d8b1bd54` su `gh-pages` (torna la 6.10 del mattino).
+
 ## Come tornare indietro
 - **Sito:** `git revert -m 1 a8445fc88e64eef379fbb1094cfe077aeac9e99b` su `gh-pages`. Torna la 6.9.6.
 - **Registro:** poi il `git revert` del commit della PR di questo rilascio su `main`, altrimenti il Guardiano diventa rosso.

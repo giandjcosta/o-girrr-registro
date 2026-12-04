@@ -28,6 +28,10 @@ Aggiornato il 4 dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce p
   - Sulla copia del ramo: Home 8 su 8, storie 206 su 206, 11 schermi, ✕, `guardiano.py --sito` verde.
   - Sul sito vero (iPhone 13 e SE, Lega e Stadio): Riavvolto sotto l'avviso «È uscita la 6.10», storia e ✕ funzionano, console pulita.
   - **Non provati:** Safari, Firefox e telefoni veri.
+- **Correzione nella stessa 6.10 (stesso giorno, senza nuovo numero, decisione di Gianluca):** PR giandjcosta/o-fant-a-girrr#46, merge commit **`0b313da`** (`0b313dab745f8643bde201263c9f3962d8b1bd54`); indietro con `git revert -m 1 0b313dab745f8643bde201263c9f3962d8b1bd54`.
+  - Su iPhone la musica si spegneva quando le storie andavano avanti da sole: ora c'è un solo lettore che cambia brano.
+  - Ognuno vede la propria squadra solo se è entrato con il codice, controllato come nella Home (`lock` di `data.json`); tolta la scelta della squadra e il vecchio ricordo `riavvolto-squadra` (Gianluca vedeva WOA invece di Oranje VC). Senza codice: invito «E la tua squadra?» con «Vai alla Home».
+  - Provato: regola di iPhone simulata, 3 brani di fila senza tocchi; codice giusto, ospite e codice sbagliato sulla copia; sul sito vero ospite (Lega) e codice sbagliato (Stadio). Safari vero non provato.
 - **Da fare dopo ogni giornata nuova:** `python3 lab/riavvolto/genera.py`, ricontrollo dei testi della Curva in `index.html`, poi copia di `dati.json` (e di `index.html` se cambia) in `riavvolto/` su `gh-pages` (serve il «Vai»). Il 7 gennaio la sezione sparisce dalla Home da sola.
 
 ## 4 dicembre 2026 — Girrr Riavvolto: storia nella Home, condivisione e un brano per squadra (Claude, nel Lab)
