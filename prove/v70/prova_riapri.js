@@ -1,6 +1,6 @@
 // Prova di «Riapri dove eri» (Claude, 4 dicembre 2026). Uso: node prove/v70/prova_riapri.js (dalla radice del registro).
 // App installata simulata (display-mode: standalone): chiusa sul Tabellone, scheda Numeri, a metà pagina; riaperta dalla Home
-// torna lì. Poi: nella stessa apertura la Home resta la Home; nel browser normale e dopo 12 ore niente salto. Lega e Stadio.
+// torna lì. Poi: nella stessa apertura la Home resta la Home; nel browser normale e dopo 2 ore niente salto. Lega e Stadio.
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const RADICE = path.resolve(__dirname, '../..');
@@ -42,7 +42,7 @@ const APP = () => { const mm = window.matchMedia.bind(window); window.matchMedia
         await r.goto(B + d + '/index.html'); await r.waitForTimeout(1500);
         esito(/\/(index\.html)?$/.test(new URL(r.url()).pathname), `${d} · nella stessa apertura la Home resta la Home: ${r.url().replace(B, '')}`);
       } else {
-        esito(/\/index\.html$/.test(new URL(ora).pathname), `${d} · ${modo === 'browser' ? 'browser normale' : 'dopo 12 ore'}: resta la Home (${ora.replace(B, '')})`);
+        esito(/\/index\.html$/.test(new URL(ora).pathname), `${d} · ${modo === 'browser' ? 'browser normale' : 'dopo 2 ore'}: resta la Home (${ora.replace(B, '')})`);
       }
       const lato = await r.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
       if (lato) esito(false, `${d} · ${modo} · scorrimento laterale`);

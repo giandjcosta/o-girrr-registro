@@ -15,7 +15,7 @@ Aggiornato il 3 dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce p
 
 ## 4 dicembre 2026 — «Riapri dove eri» nell'app, nel Lab (Claude)
 - **Richiesta di Gianluca:** uscito dall'app per qualche minuto, al rientro tornava alla Home. Succede quando il telefono chiude l'app in background: riparte dall'indirizzo d'avvio (`girrr/`).
-- **Nel Lab** (`lab/integrata-62/assets/girrr-70.js`): nell'app installata, alla prima pagina di una nuova apertura e solo se si parte dalla Home, si torna alla pagina, alla scheda (scritta nell'indirizzo, per esempio `tabellone.html?sezione=numeri`) e al punto dove eri. Vale 12 ore. Nella stessa apertura la Home resta la Home; nel browser normale non cambia niente.
+- **Nel Lab** (`lab/integrata-62/assets/girrr-70.js`): nell'app installata, alla prima pagina di una nuova apertura e solo se si parte dalla Home, si torna alla pagina, alla scheda (scritta nell'indirizzo, per esempio `tabellone.html?sezione=numeri`) e al punto dove eri. Vale 2 ore (Gianluca, 4 dicembre). Nella stessa apertura la Home resta la Home; nel browser normale non cambia niente.
 - **Provato:** `prove/v70/prova_riapri.js` 8 su 8 (app simulata, Lega e Stadio). **Non provato:** iPhone e Android veri con l'app installata (l'app installata non si può aprire nelle prove). Sul sito arriva con la 7.0, o prima con il «Vai» di Gianluca.
 
 ## 3 dicembre 2026 (pomeriggio) — Unite nel registro le PR #167, #171 e #176 (Claude, con l'«unisci» di Gianluca)

@@ -7,12 +7,12 @@
    passaggio) e direzione: «indietro» verso la Home o col tasto Indietro, «avanti» negli altri casi. */
 /* 7.0 (Claude, 4 dicembre 2026) · Riapri dove eri (Gianluca): nell'app installata, se il telefono la chiude mentre sei fuori,
    al rientro si riparte dalla pagina, dalla scheda (le pagine la scrivono nell'indirizzo) e dal punto dove eri, non dalla Home.
-   Solo alla prima pagina di una nuova apertura e solo se si parte dalla Home; vale 12 ore. Nel browser normale non cambia niente. */
+   Solo alla prima pagina di una nuova apertura e solo se si parte dalla Home; vale 2 ore (Gianluca). Nel browser normale non cambia niente. */
 (function () {
   try {
     var app = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
     if (!app) return;
-    var K = 'girrr-dove', ORE = 12;
+    var K = 'girrr-dove', ORE = 2;
     var primo = !sessionStorage.getItem('girrr-aperta'); sessionStorage.setItem('girrr-aperta', '1');
     var home = /\/girrr\/(?:index\.html)?$/.test(location.pathname) && !location.search && !location.hash;
     if (primo && home) {
