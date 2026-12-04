@@ -31,7 +31,7 @@ Tornare indietro: si toglie la pagina da UNIFICATE; la copia dello Stadio resta 
 import difflib, pathlib, re, sys
 
 # Pagine con una sola sorgente (la Lega). Si aggiungono una alla volta, dopo la prova delle foto e il sì di Gianluca.
-UNIFICATE = ['campo.html', 'notifiche.html', 'versioni.html']
+UNIFICATE = ['campo.html', 'notifiche.html', 'versioni.html', 'derby.html', 'albo.html']
 
 ATTR = re.compile(r'\b(src|href)="([^"]*)"')
 BODY = re.compile(r'<body\b[^>]*>')
@@ -59,8 +59,9 @@ def genera(testo, lega, stadio, obbligo=True, nome=''):
     if not m:
         raise SystemExit('Manca <body> (pagina cambiata?)')
     corpo, n = SKIN.subn(lambda x: f'{x.group(1)}="stadio"', m.group(0))
-    if obbligo and n == 0:
-        raise SystemExit('Il <body> non dice che grafica ha (data-skin="lega" o data-v53-skin="lega")')
+    # Derby e Albo hanno un <body> senza grafica (la sceglie lo script comune): va bene; sbagliato è un'altra grafica scritta lì.
+    if obbligo and n == 0 and re.search(r'data-(v53-)?skin', m.group(0)):
+        raise SystemExit('Il <body> ha una grafica che non è «lega»')
     testo = testo[:m.start()] + corpo + testo[m.end():]
     testo = testo.replace(FONDO[0], FONDO[1], 1)
     testo = SEGNAPOSTO.sub(lambda x: (QUI / f'stadio-{x.group(1)}.css').read_text(encoding='utf-8').rstrip('\n'), testo)
