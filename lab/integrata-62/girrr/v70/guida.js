@@ -106,7 +106,7 @@
       ['.tabs', 'Quattro elenchi di post: Per te, Seguiti, Squadre e Notizie.'],
       ['#v53sondaggio', 'La Squadra della settimana: le scelte della giornata e il voto dei tifosi.'],
       ['#nav', 'Il menu della Curva: da qui ti muovi, scrivi un post e trovi il tuo profilo.'],
-      ['#ib', 'La «i» della Curva: come funziona e le sue regole.']],
+      ['button.ib[data-v="info"]', 'La «i» della Curva: come funziona e le sue regole.']],
     giornale: [
       [conTesto('h2', /\S/), 'L\'ultimo numero: titolo, sommario e copertina da aprire o scaricare.'],
       ['#th', 'I numeri precedenti, uno per ogni giornata.'], I],
@@ -239,7 +239,7 @@
   /* ---------- Visita guidata ---------- */
   function visita(chiave, fine) {
     var passi = (GIRI[chiave] || []).filter(function (p) { return elemento(p[0]); });
-    var veri = passi.filter(function (p) { return p !== I && p[0] !== '#ib'; });
+    var veri = passi.filter(function (p) { return p !== I && p[0] !== 'button.ib[data-v="info"]'; });
     if (!veri.length) return false; /* la pagina non mostra ancora i suoi menu (per esempio prima di entrare): si riprova la prossima volta */
     stile();
     var g = document.createElement('div'); g.className = 'gt';

@@ -15,11 +15,22 @@
   'statistiche':['Statistiche','I numeri della stagione: record, migliori e peggiori, squadra per squadra.'],
   'totogirrr':['Totogirrr','Il gioco dei pronostici sulle partite della giornata.'],
   'notifiche':['Notifiche','Gli avvisi della lega: risultati, uscite nuove e messaggi per la tua squadra.'],
-  'versioni':['Versioni','Le novità di ogni versione dell\'app, dalla più recente.']
+  'versioni':['Versioni','Le novità di ogni versione dell\'app, dalla più recente.'],
+  'app-sport':['Girrr Sport','La TV, il Giornale e la Radio della lega, con la Squadra della settimana.'],
+  'app-carriera':['Carriera','Il tuo percorso da allenatore: obiettivi, fiducia del presidente e stagione.'],
+  'spogliatoio':['Spogliatoio','Entra con il codice della tua squadra: rosa, giornata, scambi e mercato. Svincolati, Infortunati e Calendario sono aperti a tutti.']
  };
+ /* Quale pagina: anche l'app (Girrr Sport e Carriera, dall'indirizzo dopo #) e lo Spogliatoio nella radice (revisione di ChatGPT, 4 dicembre 2026) */
+ function chiave(){
+  var p=location.pathname,h=(location.hash||'').slice(1),m=p.match(/\/girrr\/([a-z]+)\.html$/);
+  if(!m)return /\/girrr\/$/.test(p)?'index':(/\/(index\.html)?$/.test(p)?'spogliatoio':null);
+  if(m[1]==='app')return /^(sport|carriera)$/.test(h)?'app-'+h:'index';
+  return m[1];
+ }
+ var PRIMA=chiave()==='spogliatoio'?'girrr/':''; /* dallo Spogliatoio le Regole stanno in girrr/ */
  /* Menu unico delle Regole: le regole stanno nel Tabellone (cinque parti) e nel Totogirrr; ogni voce apre la sua. */
  var REGOLE=[['tabellone.html#regole-punti','Punti e classifica'],['tabellone.html#regole-gol','I gol'],['tabellone.html#regole-colonne','Le colonne'],
-  ['tabellone.html#regole-champions','Champions Cup'],['tabellone.html#regole-derby','Derby e sfide'],['totogirrr.html#regole','Totogirrr']];
+  ['tabellone.html#regole-champions','Champions Cup'],['tabellone.html#regole-derby','Derby e sfide'],['totogirrr.html#regole','Totogirrr']].map(function(x){return [PRIMA+x[0],x[1]]});
  function apriRegole(){
   var h=location.hash.slice(1);if(!/^regole/.test(h))return;
   var tit={'regole-punti':'Punti e classifica','regole-gol':'I gol','regole-colonne':'Le colonne','regole-champions':'Champions Cup','regole-derby':'Derby e sfide'}[h];
@@ -35,8 +46,7 @@
  }
  if(document.readyState==='complete')apriRegole();else addEventListener('load',apriRegole,{once:true});
  addEventListener('hashchange',apriRegole);
- var m=location.pathname.match(/\/girrr\/([a-z]+)\.html$/)||(/\/girrr\/$/.test(location.pathname)?[0,'index']:null);
- var t=m&&TESTI[m[1]];if(!t)return;
+ var t=TESTI[chiave()];if(!t)return;
  var stadio=/\/stadio\//.test(location.pathname);
  var acc=stadio?'var(--girrr-oro,#ffd166)':'var(--girrr-rosso,#d62839)';
  var css='.gi-b{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:55;width:36px;height:36px;border-radius:50%;border:1px solid var(--girrr-linea,rgba(255,255,255,.18));background:rgba(20,29,61,.88);color:var(--girrr-testo,#fbf6ec);font:italic 700 18px Georgia,serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}'
@@ -71,7 +81,10 @@
   d.addEventListener('click',function(e){if(e.target===d)d.close()});
   d.addEventListener('close',function(){b.focus({preventScroll:true})});
   d.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){d.close()})}); /* stessa pagina: chiude e va alla parte */
-  b.addEventListener('click',function(){d.showModal()});
+  /* Girrr Sport e Carriera sono la stessa pagina: titolo e testo seguono la scheda aperta */
+  function aggiorna(){var x=TESTI[chiave()];if(!x)return;d.querySelector('h2').textContent=x[0];d.querySelector('p').textContent=x[1];b.setAttribute('aria-label','Cos\'è questa pagina: '+x[0])}
+  addEventListener('hashchange',aggiorna);
+  b.addEventListener('click',function(){aggiorna();d.showModal()});
   document.body.appendChild(b);document.body.appendChild(d);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',metti);else metti();
