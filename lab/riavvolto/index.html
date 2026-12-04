@@ -194,6 +194,8 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
   .su .aura i,.su .vola,.su .orbita,.su .stella,.su .entra,.su .zum,.su .parole span,.brano .eq i,.su .scoppio>.s,.su .copertine img{animation:none!important}
   .scheda,.palco{transition:none}
 }
+/* Cambio di pagina con la stessa dissolvenza del sito (girrr/v55/ui.css), niente con «riduci movimento» */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.22,.61,.36,1)}}
 </style>
 </head>
 <body>
@@ -205,6 +207,7 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
     <span class="tasti">
       <button type="button" id="suono" aria-label="Musica accesa" aria-pressed="true">♪</button>
       <button type="button" id="ferma" aria-label="Metti in pausa" aria-pressed="false">❚❚</button>
+      <button type="button" id="chiudi" aria-label="Chiudi e torna alla Home">✕</button>
     </span>
   </div>
   <div id="schede"></div>
@@ -676,6 +679,10 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
   });
   document.addEventListener('visibilitychange', function () { if (document.hidden) pausa(true); });
   bFerma.addEventListener('click', function () { pausa(!fermo); });
+  // ✕: torna dove eri (Home Lega o Stadio); se la storia è stata aperta da un link, alla Home. Nell'app installata non c'è il tasto indietro.
+  document.getElementById('chiudi').addEventListener('click', function () {
+    if (document.referrer.indexOf(location.origin + '/') === 0 && history.length > 1) history.back(); else location.href = '../integrata-62/girrr/index.html';
+  });
   bSuono.addEventListener('click', function () {
     muto = !muto; segnaSuono();
     try { localStorage.setItem('riavvolto-muto', muto ? '1' : '0'); } catch (x) {}

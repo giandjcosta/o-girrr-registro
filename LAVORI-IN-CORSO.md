@@ -1,7 +1,7 @@
 # Lavori in corso · O Girrr
 
 ## 4 dicembre 2026 — Girrr Riavvolto (Claude)
-- **Riavvolto, il Wrapped della lega** · Claude · `Nel Lab, aspetta i brani` · PR #187 unita (`f928c69`), pagina `lab/riavvolto/`. Prossimo passo: Gianluca manda i brani (uno per momento, elenco in `lab/riavvolto/brani/LEGGIMI.md`, file o link di Spotify); poi si decide se e quando portarlo sul sito (serve il «Vai»). Dopo ogni giornata nuova: `python3 lab/riavvolto/genera.py` e ricontrollo dei testi della Curva in `index.html`.
+- **Riavvolto, il Wrapped della lega** · Claude · `Online dalla 6.10` (4 dicembre, `a8445fc` su `gh-pages`). Prossimo passo: dopo ogni giornata nuova, `python3 lab/riavvolto/genera.py` e ricontrollo dei testi della Curva, poi copia in `riavvolto/` sul sito con il «Vai». Il 7 gennaio la sezione esce dalla Home da sola.
 
 ## 3 dicembre 2026 — Idee per la 7.0 da decidere
 
