@@ -7,6 +7,7 @@ Una riga per libreria: nome · versione · licenza · dove si usa · perché · 
 | Libreria | Versione | Licenza | Dove | Perché | Aggiunta |
 |---|---|---|---|---|---|
 | Playwright | 1.62.0 | Apache-2.0 | Prove foto in CI (`.github/workflows/foto-qa.yml`), solo Chromium | Acquisisce e confronta le schermate senza dipendenze runtime nel sito | Codex, 2 dicembre 2026 |
+| Lettore Spotify (iFrame API, servizio esterno) | v1 di Spotify, non si copia | Termini di Spotify | Solo `lab/riavvolto/` (Girrr Riavvolto) | Fa suonare i brani dai link Spotify senza file mp3; caricato solo al primo brano, se non si carica le storie vanno avanti in silenzio | Claude, 4 dicembre 2026 |
 
 ## Già in uso prima della regola (da tenere d'occhio)
 - **Playwright e Chromium**: solo per le prove e per i PDF del Giornale (`scripts/pdf_giornale.py`), non nelle pagine.

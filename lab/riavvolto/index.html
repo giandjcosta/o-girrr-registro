@@ -17,8 +17,8 @@
      musicali di fine anno, con scudi, loghi, Giornale e colori della lega (rosso Lega, oro Stadio, azzurro Champions Cup).
      Numeri: dati.json, scritto da genera.py dai file pubblicati del sito (mai a mano).
      Testi e foto della Curva, delle conferenze e dei Derby: dei ragazzi (Supabase, sola lettura), scelti a mano qui sotto.
-     Brani (Gianluca, 4 dicembre): uno per la parte della lega e uno per ogni squadra nella sua parte, in brani/<nome>.mp3
-     (vedi brani/LEGGIMI.md); si suona solo un brano scritto in BRANI. -->
+     Brani (Gianluca, 4 dicembre): uno per la parte della lega e uno o più per ogni squadra, dal lettore ufficiale di Spotify
+     (codice del link in BRANI, «sp») oppure da brani/<nome>.mp3 (vedi brani/LEGGIMI.md); si suona solo un brano scritto in BRANI. -->
 <style>
 :root{--rosso:#d62839;--oro:#ffd166;--azzurro:#3d8bff;--notte:#121016;--lime:#cdf564;--viola:#7b2ff7;--rosa:#f573a0;--arancio:#ff8a1f;--ciano:#4cd7f6;--crema:#fff6e5;
   --t:'Inter',system-ui,sans-serif;--w:'Unbounded','Arial Black',system-ui,sans-serif;--n:'Anton',Impact,'Arial Narrow',sans-serif;--l:'Lobster',Georgia,cursive}
@@ -37,6 +37,11 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
 .testa .tasti{display:flex;gap:6px;flex:none}
 .brano{display:none;min-width:0;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);font:500 12px var(--t);white-space:nowrap;overflow:hidden}
 .brano.si{display:flex}
+/* Lettore Spotify: suona senza farsi vedere; compare solo se il telefono blocca l'avvio automatico, per toccare ▶ */
+.spotify{position:fixed;z-index:9;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 56px);width:min(calc(100vw - 32px),420px);transform:translate(-50%,24px);border-radius:12px;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.spotify.tocca{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.spotify p{margin:0;padding:7px 12px;background:#121016;color:#fff;font:700 12px var(--t)}
+.spotify iframe{display:block;border:0}
 .brano b{font-weight:800}
 .brano span:last-child{overflow:hidden;text-overflow:ellipsis}
 .brano .eq{display:flex;gap:2px;align-items:flex-end;height:12px;flex:none}
@@ -184,7 +189,7 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
 }
 @media (prefers-reduced-motion:reduce){
   .su .aura i,.su .vola,.su .orbita,.su .stella,.su .entra,.su .zum,.su .parole span,.brano .eq i,.su .scoppio>.s,.su .copertine img{animation:none!important}
-  .scheda,.palco{transition:none}
+  .scheda,.palco,.spotify{transition:none}
 }
 </style>
 </head>
@@ -203,6 +208,7 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
   <div class="piede" id="piede" hidden><button type="button" data-azione="storia">Condividi la storia</button><button type="button" data-azione="breve">In breve</button></div>
   <p class="avviso" id="avviso" role="status"></p>
 </main>
+<div class="spotify" id="spotify"><p>Tocca ▶ per far partire la musica</p><div id="spotify-lettore"></div></div>
 <script>
 (function () {
   'use strict';
@@ -210,9 +216,22 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
   // (per esempio 'derby' o 'coppa', anche da stadio); per ogni squadra uno o più brani, divisi sulle sue 7 storie.
   // File: brani/<nome in minuscolo>.mp3, e per il secondo brano di una squadra brani/<squadra>-2.mp3 (vedi brani/LEGGIMI.md).
   // «nome» = «Titolo · Artista», «da» = secondo da cui partire. Finché un brano non è scritto qui, silenzio e nessun file chiesto.
+  // «sp» = codice del brano su Spotify (dal link open.spotify.com/track/<codice>): suona nel lettore ufficiale di Spotify,
+  // senza file (Gianluca, 4 dicembre). Con un account Spotify aperto nel browser suona intero, altrimenti 30 secondi.
   var BRANI = {
-    // lega: { nome: '30°C · ANNA', da: 0 }, derby: { nome: 'Freed from Desire · Gala', da: 0 },
-    // 'Grodah': [{ nome: 'Gasolina · Daddy Yankee', da: 0 }, { nome: 'La Copa de la Vida · Ricky Martin', da: 0 }],
+    // lega: brano comune ancora da scegliere (non ANNA, Gianluca, 4 dicembre).
+    derby: { nome: 'Freed From Desire · Gala', sp: '3u5N55tHf7hXATSQrjBh2q' },
+    coppa: { nome: 'We Are the Champions · Queen', sp: '0saBeiGcu2dECTvAknHPzL' },
+    'Mariana Coneja': [{ nome: 'MONACO · Bad Bunny', sp: '4MjDJD8cW7iVeWInc2Bdyj' }, { nome: 'The Final Countdown · Europe', sp: '3MrRksHupTVEQ7YbA0FsZK' }],
+    'Grodah': [{ nome: 'Gasolina · Daddy Yankee', sp: '5YoITs1m0q8UOQ4AW7N5ga' }, { nome: 'La Copa de la Vida · Ricky Martin', sp: '5PrGG8gAKXl4bi1odVla7l' }],
+    'AFA SELECCION': [{ nome: 'Bzrp Music Sessions #52 · Bizarrap e Quevedo', sp: '2tTmW7RDtMQtBk7m2rYeSw' }],
+    'Oranje VC': [{ nome: "Don't Stop Me Now · Queen", sp: '1NHWG8zxSEypSRF3UufrnO' }, { nome: 'Seven Nation Army · The White Stripes', sp: '3dPQuX8Gs42Y7b454ybpMR' }],
+    'stif dc': [{ nome: 'Thunderstruck · AC/DC', sp: '57bgtoPSgt236HzfBOd8kj' }, { nome: 'Song 2 · Blur', sp: '3GfOAdcoc3X5GPiiXmpBjK' }],
+    'The Blue brothers': [{ nome: 'Blue (Da Ba Dee) · Eiffel 65', sp: '7lMIJ4EFWRVoAIPDpeGyM3' }],
+    'Real Madrink': [{ nome: 'Pepas · Farruko', sp: '5fwSHlTEWpluwOM0Sxnh5k' }, { nome: 'Hala Madrid y nada más · RedOne', sp: '5pIy4qzGJmEElPppFxSN8W' }],
+    'Apo team': [{ nome: 'Waka Waka · Shakira', sp: '6bNB5gxFX6Q87DbQWb8OWZ' }],
+    'Atletico ma non troppo': [{ nome: 'ZITTI E BUONI · Måneskin', sp: '776AftMmFFAWUIEAb3lHhw' }, { nome: 'Nessun dorma · Luciano Pavarotti', sp: '0ok26OpmuJCO5gjXGQDF7D' }],
+    'WOA': [{ nome: '30ºC · ANNA', sp: '19DHPlTC2gx1j4jrFzNbwL' }, { nome: 'Tití Me Preguntó · Bad Bunny', sp: '1IHWl5LamUGEuP4ozKQSXZ' }],
   };
   // Chiave del brano di una scheda: 'derby', 'lega' oppure 'Grodah#1' (secondo brano della squadra).
   function voce(k) { var p = k.split('#'), v = BRANI[p[0]]; return Array.isArray(v) ? v[+p[1] || 0] : v; }
@@ -509,18 +528,51 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
     if (vecchio) sfuma(vecchio, 0, function () { vecchio.pause(); });
     brano.classList.remove('si');
     var v = voce(m);
-    if (!partito || muto || !v || !v.nome) return;
+    spVuole = null; clearTimeout(spAttesa); spBox.classList.remove('tocca');
+    if (!partito || muto || !v || !v.nome) { if (sp) sp.pause(); return; }
+    if (v.sp) {
+      spVuole = v; spSuona = false;
+      spotify(function (c) {
+        if (spVuole !== v) return;
+        c.loadUri('spotify:track:' + v.sp, false, v.da || 0); c.play();
+        spAttesa = setTimeout(function () { if (spVuole === v && !spSuona) spBox.classList.add('tocca'); }, 2500);
+      });
+      return;
+    }
     var a = new Audio(fileBrano(m)); a.loop = true; a.volume = 0; a.preload = 'auto';
     a.addEventListener('loadedmetadata', function () { try { a.currentTime = v.da || 0; } catch (x) {} });
     a.addEventListener('playing', function () {
       if (audio !== a) return;
-      var p = v.nome.split(' · ');
-      branoNome.innerHTML = '<b>' + e(p[0]) + '</b>' + (p[1] ? ' · ' + e(p[1]) : ''); brano.classList.add('si');
+      nomeBrano(v);
     });
     a.addEventListener('error', function () { /* brano non ancora caricato: si va avanti in silenzio */ });
     audio = a;
     var p = a.play(); if (p && p.catch) p.catch(function () {});
     sfuma(a, 1);
+  }
+  function nomeBrano(v) {
+    var p = v.nome.split(' · ');
+    branoNome.innerHTML = '<b>' + e(p[0]) + '</b>' + (p[1] ? ' · ' + e(p[1]) : ''); brano.classList.add('si');
+  }
+  // Lettore ufficiale di Spotify (iFrame API), caricato solo al primo brano con «sp». Se non si carica, si va avanti in silenzio.
+  var sp = null, spCoda = [], spVuole = null, spSuona = false, spAttesa = 0, spBox = document.getElementById('spotify');
+  function spotify(fn) {
+    if (sp) return fn(sp);
+    spCoda.push(fn); if (spCoda.length > 1) return;
+    window.onSpotifyIframeApiReady = function (API) {
+      API.createController(document.getElementById('spotify-lettore'), { width: '100%', height: 80, uri: 'spotify:track:' + spVuole.sp }, function (c) {
+        sp = c;
+        c.addListener('playback_update', function (ev) {
+          spSuona = !ev.data.isPaused;
+          if (spSuona && spVuole) { spBox.classList.remove('tocca'); nomeBrano(spVuole); }
+          if (spSuona && (!spVuole || fermo)) c.pause();
+        });
+        spCoda.splice(0).forEach(function (f) { f(c); });
+      });
+    };
+    var s = document.createElement('script'); s.src = 'https://open.spotify.com/embed/iframe-api/v1'; s.async = true;
+    s.onerror = function () { spCoda = []; };
+    document.head.appendChild(s);
   }
   function sfuma(a, verso, fatto) {
     var da = a.volume, inizio = performance.now();
@@ -560,6 +612,7 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
     palco.classList.toggle('pausa', si);
     bFerma.textContent = si ? '▶' : '❚❚'; bFerma.setAttribute('aria-pressed', String(si)); bFerma.setAttribute('aria-label', si ? 'Riprendi' : 'Metti in pausa');
     if (audio) { if (si) audio.pause(); else { var p = audio.play(); if (p && p.catch) p.catch(function () {}); } }
+    if (sp && spVuole) { if (si) sp.pause(); else sp.resume(); }
   }
   function indiceScegli() { for (var i = 0; i < schede.length; i++) if (schede[i].dataset.scegli) return i; return 0; }
   function costruisci() { monta(lega().concat(squadra && D.squadre[squadra] ? tue(squadra) : [])); }
@@ -611,7 +664,7 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
   bSuono.addEventListener('click', function () {
     muto = !muto; segnaSuono();
     try { localStorage.setItem('riavvolto-muto', muto ? '1' : '0'); } catch (x) {}
-    var m = momento; momento = ''; if (muto) { if (audio) { audio.pause(); audio = null; } brano.classList.remove('si'); momento = m; } else musica(m);
+    var m = momento; momento = ''; if (muto) { if (audio) { audio.pause(); audio = null; } if (sp) sp.pause(); spVuole = null; spBox.classList.remove('tocca'); brano.classList.remove('si'); momento = m; } else musica(m);
   });
   var avviso = document.getElementById('avviso');
   function dici(t) { avviso.textContent = t; avviso.classList.add('si'); setTimeout(function () { avviso.classList.remove('si'); }, 2400); }

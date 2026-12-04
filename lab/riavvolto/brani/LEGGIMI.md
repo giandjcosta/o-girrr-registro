@@ -1,5 +1,9 @@
 Qui vanno i brani di Girrr Riavvolto (Gianluca, 4-5 dicembre 2026).
 
+**Dal 4 dicembre i brani suonano dal lettore ufficiale di Spotify:** in `BRANI` basta il codice del link
+(`open.spotify.com/track/<codice>`) nel campo `sp`, per esempio `{ nome: 'Gasolina · Daddy Yankee', sp: '5YoITs1m0q8UOQ4AW7N5ga' }`.
+Niente file. Gli mp3 qui sotto restano solo come alternativa.
+
 - **Parte della lega:** `lega.mp3` per tutte le schede di tutti; se si vuole, un brano per un momento (`derby.mp3`,
   `coppa.mp3`, `curva.mp3`, `mercato.mp3`, `conferenze.mp3`, `gol.mp3`, `vetta.mp3`, `serie.mp3`, `finale.mp3`), che
   suona solo nelle schede di quel momento.
