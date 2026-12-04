@@ -214,13 +214,16 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
   // (20-30 secondi, il pezzo lo sceglie Spotify), senza account e senza lettore. Gli indirizzi delle anteprime li scrive
   // brani/anteprime.py in brani/anteprime.json; se un brano non ha l'anteprima, quella parte resta in silenzio.
   var BRANI = {
-    lega: { nome: 'Baianá · Bakermat', sp: '780be5fB7823aHG06mwTat' },                 // scelta da Gianluca, 4 dicembre
+    lega: [{ nome: 'Baianá · Bakermat', sp: '780be5fB7823aHG06mwTat' },                // scelta da Gianluca, 4 dicembre
+      { nome: 'OSSESSIONE · Samurai Jay e Vito Salamanca', sp: '63sQFPGkKfzcK5qEZVefpu' }], // la hit del 2026: il fantacalcio è un'ossessione
     derby: { nome: 'Freed From Desire · Gala', sp: '3u5N55tHf7hXATSQrjBh2q' },           // il coro da stadio
     coppa: { nome: 'We Are the Champions · Queen', sp: '0saBeiGcu2dECTvAknHPzL' },       // la Coppa
     // Un brano per momento della lega (Gianluca, 4 dicembre: GTA VI, funk brasiliano, Bad Bunny, rock, stadio): l'anteprima
     // dura quanto le 2-5 storie del momento, così non si ripete. I momenti senza riga usano il brano della lega.
     gol: { nome: 'Ô Neymar · Mc Jajau e Mc Rose da Treta', sp: '6dLPCX6BM0ek83zTjrnw86' },          // funk brasiliano per 197 gol
-    curva: { nome: 'DtMF · Bad Bunny', sp: '3sK8wGT43QFpWrvNQsrQya' },                               // «Debí tirar más fotos»: le foto della Curva
+    curva: [{ nome: 'DtMF · Bad Bunny', sp: '3sK8wGT43QFpWrvNQsrQya' },                              // «Debí tirar más fotos»: le foto della Curva
+      { nome: 'Sorry Scusa Lo Siento · Pinguini Tattici Nucleari', sp: '6Y1SibRCnVlbaa7dS8slzr' }],  // le scuse dopo gli sfottò
+    conferenze: { nome: 'Che fastidio! · Ditonellapiaga', sp: '1k3pzheXrbtHgvvOsQeMkU' },           // le polemiche in conferenza
     mercato: { nome: 'Power Trip · JENNIE', sp: '66owIEhGwAjAi2yPmwa2dU' },                          // GTA VI
     serie: { nome: 'We Will Rock You · Queen', sp: '2ELSVi4kwWOXgxiIC592tJ' },                       // rock da stadio
     vetta: { nome: 'Bigger · Burna Boy', sp: '0wK8ZH0T9lvGiM3AaQDoah' },                              // GTA VI
@@ -234,7 +237,8 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
       { nome: 'La Copa de la Vida · Ricky Martin', sp: '5PrGG8gAKXl4bi1odVla7l' }],
     'AFA SELECCION': [                                                                            // «Vamos muchachos» e lo 0-6
       { nome: 'Bzrp Music Sessions #52 · Bizarrap e Quevedo', sp: '2tTmW7RDtMQtBk7m2rYeSw' },
-      { nome: 'Muchachos, esta noche me emborracho · La Mosca Tsé-Tsé', sp: '0tKdc5LRn5omaRRJJQ5wlh' }],
+      { nome: 'Muchachos, esta noche me emborracho · La Mosca Tsé-Tsé', sp: '0tKdc5LRn5omaRRJJQ5wlh' },
+      { nome: 'Live Is Life · Opus', sp: '5luOvrlnzfvJQdQjrScVj4' }],                              // il riscaldamento di Maradona
     'Oranje VC': [                                                                                // il Rimontista, quattro partite senza perdere
       { nome: "Don't Stop Me Now · Queen", sp: '1NHWG8zxSEypSRF3UufrnO' },
       { nome: 'Unstoppable · Sia', sp: '1yvMUkIOTeUNtNWlWRgANS' },
@@ -255,20 +259,15 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
     'Atletico ma non troppo': [                                                                   // l'Animale da Coppa
       { nome: 'ZITTI E BUONI · Måneskin', sp: '776AftMmFFAWUIEAb3lHhw' },
       { nome: 'Nessun dorma · Luciano Pavarotti', sp: '1ntATsEazvDV1jw3iiZlID' }],
-    'WOA': [                                                                                      // lo Spettacolo: tanti gol, Derby 9-9
-      { nome: '30ºC · ANNA', sp: '19DHPlTC2gx1j4jrFzNbwL' },
-      { nome: 'DÉSOLÉE · ANNA', sp: '2bT6QX29M7GLSuTDSirwaS' },
-      { nome: 'Tití Me Preguntó · Bad Bunny', sp: '1IHWl5LamUGEuP4ozKQSXZ' }],
+    'WOA': [                                                                                      // lo Spettacolo: ultimo, ma tanti gol
+      { nome: 'DÉSOLÉE · ANNA', sp: '2bT6QX29M7GLSuTDSirwaS' },                                   // per l'ultimo in classifica (Gianluca)
+      { nome: 'The Show Must Go On · Queen', sp: '4GHk8YtewHGbk6HsVJ0mcT' }],
   };
   // Chiave del brano di una scheda: 'derby', 'lega' oppure 'Grodah#1' (secondo brano della squadra).
-  function voce(k) { var p = k.split('#'), v = BRANI[p[0]]; return Array.isArray(v) ? v[+p[1] || 0] : v; }
-  function fileBrano(k) { var p = k.split('#'), n = +p[1] || 0; return 'brani/' + slug(p[0]) + (n ? '-' + (n + 1) : '') + '.mp3'; }
-  function branoDi(s, i) {
-    if (s.dataset.momento !== 'tuo') return voce(s.dataset.momento) ? s.dataset.momento : 'lega';
-    var lista = BRANI[squadra]; if (!Array.isArray(lista) || lista.length < 2) return squadra;
-    var mie = schede.filter(function (x) { return x.dataset.momento === 'tuo'; });
-    return squadra + '#' + Math.min(lista.length - 1, Math.floor(mie.indexOf(s) * lista.length / mie.length));
-  }
+  // I brani di una parte suonano in fila: quando un'anteprima finisce parte la successiva (Gianluca, 4 dicembre: così non si ripete).
+  function lista(k) { var v = BRANI[k]; return !v ? [] : Array.isArray(v) ? v : [v]; }
+  function fileBrano(k, n) { return 'brani/' + slug(k) + (n ? '-' + (n + 1) : '') + '.mp3'; }
+  function branoDi(s) { var m = s.dataset.momento; return m === 'tuo' ? squadra : BRANI[m] ? m : 'lega'; }
   var A = '../integrata-62/assets/loghi/', G = '../integrata-62/riepiloghi/copertine/';
   // Testi scritti dai ragazzi in Curva e in conferenza (Supabase, letti il 4 dicembre 2026). Niente parolacce né scommesse.
   var CURVA = {
@@ -550,16 +549,20 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
       return s;
     });
   }
+  var giro = {};   // a che brano è arrivata ogni parte
   function musica(m) {
     if (m === momento) return;
-    momento = m;
+    momento = m; suona(m, giro[m] || 0);
+  }
+  function suona(m, n) {
     var vecchio = audio; audio = null;
     if (vecchio) sfuma(vecchio, 0, function () { vecchio.pause(); });
     brano.classList.remove('si');
-    var v = voce(m);
-    var src = v && v.sp ? ANTEPRIME[v.sp] : fileBrano(m);
+    var l = lista(m), v = l[n];
+    var src = v && (v.sp ? ANTEPRIME[v.sp] : fileBrano(m, n));
     if (!partito || muto || !v || !v.nome || !src) return;
-    var a = new Audio(src); a.loop = true; a.volume = 0; a.preload = 'auto';
+    var a = new Audio(src); a.loop = l.length < 2; a.volume = 0; a.preload = 'auto';
+    a.addEventListener('ended', function () { if (audio === a) { giro[m] = (n + 1) % l.length; suona(m, giro[m]); } });
     a.addEventListener('loadedmetadata', function () { try { if (!v.sp) a.currentTime = v.da || 0; } catch (x) {} });
     a.addEventListener('playing', function () {
       if (audio !== a) return;
@@ -586,7 +589,7 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
     piede.hidden = !partito || !!s.querySelector('button.bottone, [data-squadra]');
     [].forEach.call(barre.children, function (b, i) { b.firstChild.style.width = i < n ? '100%' : '0'; });
     [].forEach.call(s.querySelectorAll('[data-conta]'), function (c) { if (!calmo) conta(c); });
-    musica(branoDi(s, n));
+    musica(branoDi(s));
     t0 = performance.now(); resto = 0;
   }
   function conta(el) {
