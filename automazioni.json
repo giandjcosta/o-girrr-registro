@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-03T18:43:10Z",
+ "aggiornato": "2026-12-04T06:42:03Z",
  "attivita": [
   {
    "nome": "Controllo infortuni di tutta la Serie A",
@@ -65,9 +65,9 @@
    "nome": "Controllo automatismi del mattino",
    "quando": "Ogni giorno alle 07:33",
    "stato": "attiva",
-   "prossimo": "2026-12-04T06:33:00Z",
+   "prossimo": "2026-12-05T06:33:00Z",
    "ultimo": {
-    "quando": "2026-12-03T06:34:05Z",
+    "quando": "2026-12-04T06:33:43Z",
     "esito": "riuscito"
    },
    "nota": "Avvisa solo se qualcosa è fermo da più di 2 giorni."
@@ -302,6 +302,30 @@
     "quando": "2026-12-03T15:38:49Z",
     "esito": "riuscito"
    }
+  },
+  {
+   "nome": "Promemoria: controllo PR #179 e #180 del Registro",
+   "quando": "Una volta: 3 dicembre alle 21:04",
+   "stato": "conclusa",
+   "ultimo": {
+    "quando": "2026-12-03T20:04:28Z",
+    "esito": "riuscito"
+   }
+  },
+  {
+   "nome": "Promemoria: ricontrollo PR #183, #184 e #185 del Registro",
+   "quando": "Una volta: 4 dicembre alle 02:23",
+   "stato": "conclusa",
+   "ultimo": {
+    "quando": "2026-12-04T01:23:19Z",
+    "esito": "riuscito"
+   }
+  },
+  {
+   "nome": "Morning brief",
+   "quando": "Una volta: 4 dicembre alle 08:30",
+   "stato": "attiva",
+   "prossimo": "2026-12-04T07:30:00Z"
   }
  ]
 }
