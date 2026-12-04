@@ -5,6 +5,33 @@
    in <head> in tutte le pagine: gli ascoltatori devono esserci prima che la pagina nuova si mostri.
    Prima di ogni foto del passaggio: nome al titolo e al pulsante «‹» (uno solo per pagina, altrimenti il browser salta il
    passaggio) e direzione: «indietro» verso la Home o col tasto Indietro, «avanti» negli altri casi. */
+/* 7.0 (Claude, 4 dicembre 2026) · Riapri dove eri (Gianluca): nell'app installata, se il telefono la chiude mentre sei fuori,
+   al rientro si riparte dalla pagina, dalla scheda (le pagine la scrivono nell'indirizzo) e dal punto dove eri, non dalla Home.
+   Solo alla prima pagina di una nuova apertura e solo se si parte dalla Home; vale 2 ore (Gianluca). Nel browser normale non cambia niente. */
+(function () {
+  try {
+    var app = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    if (!app) return;
+    var K = 'girrr-dove', ORE = 2;
+    var primo = !sessionStorage.getItem('girrr-aperta'); sessionStorage.setItem('girrr-aperta', '1');
+    var home = /\/girrr\/(?:index\.html)?$/.test(location.pathname) && !location.search && !location.hash;
+    if (primo && home) {
+      var d = JSON.parse(localStorage.getItem(K) || 'null');
+      if (d && typeof d.url === 'string' && Date.now() - d.t < ORE * 36e5 && d.url !== location.href && new URL(d.url).origin === location.origin) {
+        sessionStorage.setItem('girrr-scorri', String(d.y || 0));
+        document.documentElement.style.visibility = 'hidden'; /* niente lampo della Home */
+        location.replace(d.url); return;
+      }
+    }
+    var salva = function () { try { localStorage.setItem(K, JSON.stringify({ url: location.href, y: Math.round(window.scrollY || 0), t: Date.now() })); } catch (_) {} };
+    addEventListener('pagehide', salva);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') salva(); });
+    var y = +sessionStorage.getItem('girrr-scorri');
+    sessionStorage.removeItem('girrr-scorri');
+    if (y > 0) addEventListener('load', function () { setTimeout(function () { scrollTo(0, y); }, 300); });
+  } catch (_) {}
+})();
+
 (function () {
   'use strict';
   var INDIETRO = 'a.back, a.brand, a[data-home]';
