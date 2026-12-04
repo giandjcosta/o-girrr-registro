@@ -32,7 +32,7 @@
   try {
     var fila = document.createElement('style'); fila.setAttribute('data-evento-regola', 'schede-solo-in-orizzontale movimento-unico');
     fila.textContent = ':is(.chips,.seg,.v55-schede,.giornata-nav,[role=tablist],.nt-schede,.oro-scroll,.v53-pills,#tabs,.vv-seg,.fidg-tab,.frs,nav>.nvi,.matches,' +
-      'body[data-v53=campo] nav,.v55-striscia,.lab62-bar,.rv-fila){overflow-y:hidden!important;overflow-y:clip!important;overscroll-behavior-y:auto}' +
+      'body[data-v53=campo] nav,.v55-striscia,.lab62-bar){overflow-y:hidden!important;overflow-y:clip!important;overscroll-behavior-y:auto}' +
       /* Regola fissa di Gianluca (29 novembre 2026): una sola velocità per tutte le tendine del sito (riepilogo della Home, partite, Albo,
          Derby, Totogirrr, Versioni…). Si cambia QUI e vale ovunque: --girrr-tendina (durata) e --girrr-curva (andamento). */
       /* 6.9 (Gianluca, 30/11): tutti i valori del movimento di STANDARD.md § 1, gli stessi di assets/base.css */
