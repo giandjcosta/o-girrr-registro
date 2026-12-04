@@ -14,20 +14,24 @@ Niente file. Gli mp3 qui sotto restano solo come alternativa.
 - In `index.html`, tabella `BRANI`: `lega: { nome: 'Titolo · Artista', da: 0 }`, `derby: { … }`,
   `'Grodah': [{ nome: '…', da: 0 }, { nome: '…', da: 0 }]`. Senza la riga il brano non suona e il file non si chiede.
 
-Proposte di Claude (5 dicembre), da confermare o cambiare con Gianluca. Per ogni squadra: uno del suo genere e uno da stadio.
+Scelte del 4 dicembre (Gianluca: più moderni, ognuno con un senso, dal punto più bello). Tre brani: il primo nelle
+prime storie, il secondo in mezzo, il terzo alla fine. Il secondo indicato è da dove parte (con Spotify aperto).
 
-| Parte | Brano 1 | Brano 2 (da stadio) | Perché |
-|---|---|---|---|
-| Lega | 30°C · ANNA | | Apertura per tutti |
-| Derby (momento) | Freed from Desire · Gala | | Il coro da stadio per eccellenza |
-| Champions Cup (momento) | We Are the Champions · Queen | | La Coppa |
-| Mariana Coneja | MONACO · Bad Bunny | The Final Countdown · Europe | Capolista che parla poco e comanda |
-| Grodah | Gasolina · Daddy Yankee | La Copa de la Vida · Ricky Martin | Il Bomber, tre Derby su tre |
-| AFA SELECCION | Bzrp Music Sessions #52 · Bizarrap e Quevedo | Muchachos, esta noche me emborracho · La Mosca Tsé-Tsé | «Vamos muchachos» e lo 0-6 |
-| Oranje VC | Don't Stop Me Now · Queen | Seven Nation Army · The White Stripes | Il Rimontista, il più applaudito in Curva |
-| stif dc | Thunderstruck · AC/DC | Song 2 · Blur | L'Ammazzagrandi |
-| The Blue brothers | Blue (Da Ba Dee) · Eiffel 65 | Un'estate italiana · Gianna Nannini ed Edoardo Bennato | Il Muro, e la saga di Malen |
-| Real Madrink | Pepas · Farruko | Hala Madrid y nada más · RedOne | Il Diplomatico, il nome dice tutto |
-| Apo team | 100 MESSAGGI · Lazza | Waka Waka · Shakira | Il Megafono della Curva |
-| Atletico ma non troppo | ZITTI E BUONI · Måneskin | Nessun dorma · Luciano Pavarotti | L'Animale da Coppa |
-| WOA | DÉSOLÉE · ANNA | Tití Me Preguntó · Bad Bunny | Lo Spettacolo |
+| Parte | Brani (secondo di partenza) | Perché |
+|---|---|---|
+| Lega | ITALODISCO · The Kolors (44) | La festa di tutti. Da confermare |
+| Derby | Freed From Desire · Gala (47) | Il coro da stadio |
+| Champions Cup | We Are the Champions · Queen (57) | La Coppa |
+| Mariana Coneja | MONACO · Bad Bunny (50), The Final Countdown · Europe (3) | La capolista che comanda, il conto alla rovescia per il titolo |
+| Grodah | Gasolina (26), Paint The Town Red · Doja Cat (40), La Copa de la Vida (58) | Il Bomber; tre Derby su tre, la città colorata |
+| AFA SELECCION | Bzrp #52 · Bizarrap e Quevedo (50), Muchachos · La Mosca Tsé-Tsé (48) | «Vamos muchachos» e lo 0-6 |
+| Oranje VC | Don't Stop Me Now (50), Unstoppable · Sia (45), Seven Nation Army (0) | Il Rimontista, quattro partite senza perdere |
+| stif dc | Thunderstruck (57), Song 2 (10) | L'Ammazzagrandi |
+| The Blue brothers | Blue (Da Ba Dee) (30), Un'estate italiana, versione Stadio (62) | Il nome, il Muro e i Derby |
+| Real Madrink | Pepas (46), Hala Madrid y nada más (30) | Il Diplomatico, il nome dice tutto |
+| Apo team | 100 MESSAGGI · Lazza (40), Vorrei ma non posto · J-Ax e Fedez (45), Waka Waka (47) | Il Megafono della Curva |
+| Atletico ma non troppo | ZITTI E BUONI · Måneskin (52), Nessun dorma · Pavarotti (135, «Vincerò!») | L'Animale da Coppa |
+| WOA | 30ºC (30), DÉSOLÉE (25) · ANNA, Tití Me Preguntó · Bad Bunny (24) | Lo Spettacolo: tanti gol, Derby 9-9 |
+
+Proposti ma non trovati dalla ricerca (servono i link di Gianluca): TUTA GOLD · Mahmood (Mariana Coneja), Enemy · Imagine
+Dragons (stif dc), Blu celeste · Blanco (The Blue brothers), Calm Down · Rema e Selena Gomez (Real Madrink).

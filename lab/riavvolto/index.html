@@ -218,20 +218,47 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
   // «nome» = «Titolo · Artista», «da» = secondo da cui partire. Finché un brano non è scritto qui, silenzio e nessun file chiesto.
   // «sp» = codice del brano su Spotify (dal link open.spotify.com/track/<codice>): suona nel lettore ufficiale di Spotify,
   // senza file (Gianluca, 4 dicembre). Con un account Spotify aperto nel browser suona intero, altrimenti 30 secondi.
+  // Ogni brano ha un senso per la squadra (Gianluca, 4 dicembre: più moderni, con un perché, dal punto più bello).
+  // Tre brani: il primo nelle prime storie, il secondo in mezzo, il terzo alla fine. «da» = secondo da cui parte
+  // (vale per chi ha Spotify aperto: senza account Spotify fa sentire i suoi 30 secondi).
   var BRANI = {
-    // lega: brano comune ancora da scegliere (non ANNA, Gianluca, 4 dicembre).
-    derby: { nome: 'Freed From Desire · Gala', sp: '3u5N55tHf7hXATSQrjBh2q' },
-    coppa: { nome: 'We Are the Champions · Queen', sp: '0saBeiGcu2dECTvAknHPzL' },
-    'Mariana Coneja': [{ nome: 'MONACO · Bad Bunny', sp: '4MjDJD8cW7iVeWInc2Bdyj' }, { nome: 'The Final Countdown · Europe', sp: '3MrRksHupTVEQ7YbA0FsZK' }],
-    'Grodah': [{ nome: 'Gasolina · Daddy Yankee', sp: '5YoITs1m0q8UOQ4AW7N5ga' }, { nome: 'La Copa de la Vida · Ricky Martin', sp: '5PrGG8gAKXl4bi1odVla7l' }],
-    'AFA SELECCION': [{ nome: 'Bzrp Music Sessions #52 · Bizarrap e Quevedo', sp: '2tTmW7RDtMQtBk7m2rYeSw' }],
-    'Oranje VC': [{ nome: "Don't Stop Me Now · Queen", sp: '1NHWG8zxSEypSRF3UufrnO' }, { nome: 'Seven Nation Army · The White Stripes', sp: '3dPQuX8Gs42Y7b454ybpMR' }],
-    'stif dc': [{ nome: 'Thunderstruck · AC/DC', sp: '57bgtoPSgt236HzfBOd8kj' }, { nome: 'Song 2 · Blur', sp: '3GfOAdcoc3X5GPiiXmpBjK' }],
-    'The Blue brothers': [{ nome: 'Blue (Da Ba Dee) · Eiffel 65', sp: '7lMIJ4EFWRVoAIPDpeGyM3' }],
-    'Real Madrink': [{ nome: 'Pepas · Farruko', sp: '5fwSHlTEWpluwOM0Sxnh5k' }, { nome: 'Hala Madrid y nada más · RedOne', sp: '5pIy4qzGJmEElPppFxSN8W' }],
-    'Apo team': [{ nome: 'Waka Waka · Shakira', sp: '6bNB5gxFX6Q87DbQWb8OWZ' }],
-    'Atletico ma non troppo': [{ nome: 'ZITTI E BUONI · Måneskin', sp: '776AftMmFFAWUIEAb3lHhw' }, { nome: 'Nessun dorma · Luciano Pavarotti', sp: '0ok26OpmuJCO5gjXGQDF7D' }],
-    'WOA': [{ nome: '30ºC · ANNA', sp: '19DHPlTC2gx1j4jrFzNbwL' }, { nome: 'Tití Me Preguntó · Bad Bunny', sp: '1IHWl5LamUGEuP4ozKQSXZ' }],
+    lega: { nome: 'ITALODISCO · The Kolors', sp: '3QAU2pj4LUKf7yaTgANlQV', da: 44 },           // la festa di tutti (da confermare)
+    derby: { nome: 'Freed From Desire · Gala', sp: '3u5N55tHf7hXATSQrjBh2q', da: 47 },           // il coro da stadio
+    coppa: { nome: 'We Are the Champions · Queen', sp: '0saBeiGcu2dECTvAknHPzL', da: 57 },       // la Coppa
+    'Mariana Coneja': [                                                                           // la capolista che comanda
+      { nome: 'MONACO · Bad Bunny', sp: '4MjDJD8cW7iVeWInc2Bdyj', da: 50 },
+      { nome: 'The Final Countdown · Europe', sp: '3MrRksHupTVEQ7YbA0FsZK', da: 3 }],             // conto alla rovescia per il titolo
+    'Grodah': [                                                                                   // il Bomber, tre Derby su tre
+      { nome: 'Gasolina · Daddy Yankee', sp: '5YoITs1m0q8UOQ4AW7N5ga', da: 26 },
+      { nome: 'Paint The Town Red · Doja Cat', sp: '4dHRp03oxqJQfjGU8ECo7v', da: 40 },          // la città colorata dopo i Derby
+      { nome: 'La Copa de la Vida · Ricky Martin', sp: '5PrGG8gAKXl4bi1odVla7l', da: 58 }],
+    'AFA SELECCION': [                                                                            // «Vamos muchachos» e lo 0-6
+      { nome: 'Bzrp Music Sessions #52 · Bizarrap e Quevedo', sp: '2tTmW7RDtMQtBk7m2rYeSw', da: 50 },
+      { nome: 'Muchachos, esta noche me emborracho · La Mosca Tsé-Tsé', sp: '0tKdc5LRn5omaRRJJQ5wlh', da: 48 }],
+    'Oranje VC': [                                                                                // il Rimontista, quattro partite senza perdere
+      { nome: "Don't Stop Me Now · Queen", sp: '1NHWG8zxSEypSRF3UufrnO', da: 50 },
+      { nome: 'Unstoppable · Sia', sp: '1yvMUkIOTeUNtNWlWRgANS', da: 45 },
+      { nome: 'Seven Nation Army · The White Stripes', sp: '3dPQuX8Gs42Y7b454ybpMR', da: 0 }],
+    'stif dc': [                                                                                  // l'Ammazzagrandi
+      { nome: 'Thunderstruck · AC/DC', sp: '57bgtoPSgt236HzfBOd8kj', da: 57 },
+      { nome: 'Song 2 · Blur', sp: '3GfOAdcoc3X5GPiiXmpBjK', da: 10 }],
+    'The Blue brothers': [                                                                        // il Muro, e i Derby
+      { nome: 'Blue (Da Ba Dee) · Eiffel 65', sp: '7lMIJ4EFWRVoAIPDpeGyM3', da: 30 },
+      { nome: "Un'estate italiana · Gianna Nannini ed Edoardo Bennato", sp: '50jCUPNEHtmLfK6PQzcnOH', da: 62 }],
+    'Real Madrink': [                                                                             // il Diplomatico, il nome dice tutto
+      { nome: 'Pepas · Farruko', sp: '5fwSHlTEWpluwOM0Sxnh5k', da: 46 },
+      { nome: 'Hala Madrid y nada más · RedOne', sp: '5pIy4qzGJmEElPppFxSN8W', da: 30 }],
+    'Apo team': [                                                                                 // il Megafono della Curva
+      { nome: '100 MESSAGGI · Lazza', sp: '5bXgMzxuNymWhpwkgvYn4O', da: 40 },
+      { nome: 'Vorrei ma non posto · J-Ax e Fedez', sp: '3SGYnEhg1vUHVlGnGdS6ed', da: 45 },
+      { nome: 'Waka Waka · Shakira', sp: '6bNB5gxFX6Q87DbQWb8OWZ', da: 47 }],
+    'Atletico ma non troppo': [                                                                   // l'Animale da Coppa
+      { nome: 'ZITTI E BUONI · Måneskin', sp: '776AftMmFFAWUIEAb3lHhw', da: 52 },
+      { nome: 'Nessun dorma · Luciano Pavarotti', sp: '1ntATsEazvDV1jw3iiZlID', da: 135 }],      // «Vincerò!»
+    'WOA': [                                                                                      // lo Spettacolo: tanti gol, Derby 9-9
+      { nome: '30ºC · ANNA', sp: '19DHPlTC2gx1j4jrFzNbwL', da: 30 },
+      { nome: 'DÉSOLÉE · ANNA', sp: '2bT6QX29M7GLSuTDSirwaS', da: 25 },
+      { nome: 'Tití Me Preguntó · Bad Bunny', sp: '1IHWl5LamUGEuP4ozKQSXZ', da: 24 }],
   };
   // Chiave del brano di una scheda: 'derby', 'lega' oppure 'Grodah#1' (secondo brano della squadra).
   function voce(k) { var p = k.split('#'), v = BRANI[p[0]]; return Array.isArray(v) ? v[+p[1] || 0] : v; }
