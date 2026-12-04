@@ -134,7 +134,7 @@
 
   /* ---------- Stile (Lega rossa e dritta, Stadio oro e arrotondato) ---------- */
   var ang = stadio ? 'var(--girrr-angolo-stadio,12px)' : 'var(--girrr-angolo-lega,4px 14px 14px 4px)';
-  var tit = stadio ? '400 26px var(--girrr-font-stadio,Lobster,cursive)' : '800 20px var(--girrr-font-testo,Inter,sans-serif)';
+  var tit = stadio ? '400 clamp(22px,7vw,26px) var(--girrr-font-stadio,Lobster,cursive)' : '800 20px var(--girrr-font-testo,Inter,sans-serif)';
   var testoBtn = stadio ? '#1d2a52' : 'var(--girrr-testo,#fbf6ec)';
   var css = ''
     + '.gg{border:0;padding:0;margin:auto;width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:hidden;background:var(--girrr-navy,#1d2a52);color:var(--girrr-testo,#fbf6ec);border-radius:' + (stadio ? '20px' : '4px 18px 18px 4px') + ';box-shadow:0 12px 40px rgba(0,0,0,.5);font-family:var(--girrr-font-testo,Inter,system-ui,sans-serif)}'
@@ -143,7 +143,8 @@
     + '@keyframes ggin{from{opacity:0;transform:translateY(16px)}}@keyframes ggvelo{from{opacity:0}}'
     + '.gg-in{display:flex;flex-direction:column;max-height:calc(100dvh - 24px);position:relative}'
     + '.gg-in::before{content:"";position:absolute;left:0;top:0;bottom:0;width:' + (stadio ? '0' : '8px') + ';background:' + acc + ';z-index:2}'
-    + '.gg-salta{position:absolute;top:8px;right:8px;z-index:3;min-height:36px;padding:0 12px;border:0;border-radius:999px;background:rgba(0,0,0,.35);color:var(--girrr-testo,#fbf6ec);font:700 13px var(--girrr-font-testo,Inter,sans-serif);cursor:pointer}'
+    // «Salta» in basso a sinistra, come nella visita: in alto copriva l'interruttore Lega/Stadio della foto (Gianluca, 5 dicembre)
+    + '.gg-giu .gg-salta{order:-1;flex:none;border:0;background:none;color:var(--girrr-azzurro-chiaro,#bfe3ff);padding:0 4px;text-decoration:underline;font-weight:700}'
     + '.gg-pista{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;flex:1 1 auto;min-height:0}'
     + '.gg-pista::-webkit-scrollbar{display:none}'
     + '.gg-s{flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;padding:0 0 8px;overflow-y:auto}'
@@ -186,8 +187,8 @@
   function schede(fine) {
     stile();
     var d = document.createElement('dialog'); d.className = 'gg'; d.setAttribute('aria-labelledby', 'gg-t0');
-    d.innerHTML = '<div class="gg-in"><button type="button" class="gg-salta">Salta</button><div class="gg-pista" tabindex="-1"></div>'
-      + '<div class="gg-giu"><div class="gg-punti" aria-hidden="true"></div><button type="button" class="gg-indietro">Indietro</button><button type="button" class="gg-avanti">Avanti</button></div></div>';
+    d.innerHTML = '<div class="gg-in"><div class="gg-pista" tabindex="-1"></div>'
+      + '<div class="gg-giu"><button type="button" class="gg-salta">Salta</button><div class="gg-punti" aria-hidden="true"></div><button type="button" class="gg-indietro">Indietro</button><button type="button" class="gg-avanti">Avanti</button></div></div>';
     var pista = d.querySelector('.gg-pista'), punti = d.querySelector('.gg-punti');
     SCHEDE.forEach(function (s, i) {
       var sez = document.createElement('section'); sez.className = 'gg-s'; sez.setAttribute('aria-roledescription', 'scheda');

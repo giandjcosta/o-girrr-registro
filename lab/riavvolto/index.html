@@ -206,12 +206,23 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
 <script>
 (function () {
   'use strict';
-  // Un brano per la lega e uno per ogni squadra (Gianluca, 4 dicembre): file brani/<nome in minuscolo>.mp3,
-  // per esempio brani/lega.mp3 e brani/the-blue-brothers.mp3. «nome» = «Titolo · Artista», «da» = secondo da cui partire.
-  // Finché un brano non è scritto qui, quella parte va avanti in silenzio (nessun file chiesto al server).
+  // Brani (Gianluca, 4-5 dicembre): 'lega' per la parte di tutti, e volendo un brano per un momento della lega
+  // (per esempio 'derby' o 'coppa', anche da stadio); per ogni squadra uno o più brani, divisi sulle sue 7 storie.
+  // File: brani/<nome in minuscolo>.mp3, e per il secondo brano di una squadra brani/<squadra>-2.mp3 (vedi brani/LEGGIMI.md).
+  // «nome» = «Titolo · Artista», «da» = secondo da cui partire. Finché un brano non è scritto qui, silenzio e nessun file chiesto.
   var BRANI = {
-    // 'lega': { nome: '30°C · ANNA', da: 0 },
+    // lega: { nome: '30°C · ANNA', da: 0 }, derby: { nome: 'Freed from Desire · Gala', da: 0 },
+    // 'Grodah': [{ nome: 'Gasolina · Daddy Yankee', da: 0 }, { nome: 'La Copa de la Vida · Ricky Martin', da: 0 }],
   };
+  // Chiave del brano di una scheda: 'derby', 'lega' oppure 'Grodah#1' (secondo brano della squadra).
+  function voce(k) { var p = k.split('#'), v = BRANI[p[0]]; return Array.isArray(v) ? v[+p[1] || 0] : v; }
+  function fileBrano(k) { var p = k.split('#'), n = +p[1] || 0; return 'brani/' + slug(p[0]) + (n ? '-' + (n + 1) : '') + '.mp3'; }
+  function branoDi(s, i) {
+    if (s.dataset.momento !== 'tuo') return voce(s.dataset.momento) ? s.dataset.momento : 'lega';
+    var lista = BRANI[squadra]; if (!Array.isArray(lista) || lista.length < 2) return squadra;
+    var mie = schede.filter(function (x) { return x.dataset.momento === 'tuo'; });
+    return squadra + '#' + Math.min(lista.length - 1, Math.floor(mie.indexOf(s) * lista.length / mie.length));
+  }
   var A = '../integrata-62/assets/loghi/', G = '../integrata-62/riepiloghi/copertine/';
   // Testi scritti dai ragazzi in Curva e in conferenza (Supabase, letti il 4 dicembre 2026). Niente parolacce né scommesse.
   var CURVA = {
@@ -497,12 +508,13 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
     var vecchio = audio; audio = null;
     if (vecchio) sfuma(vecchio, 0, function () { vecchio.pause(); });
     brano.classList.remove('si');
-    if (!partito || muto || !BRANI[m] || !BRANI[m].nome) return;
-    var a = new Audio('brani/' + slug(m) + '.mp3'); a.loop = true; a.volume = 0; a.preload = 'auto';
-    a.addEventListener('loadedmetadata', function () { try { a.currentTime = BRANI[m].da || 0; } catch (x) {} });
+    var v = voce(m);
+    if (!partito || muto || !v || !v.nome) return;
+    var a = new Audio(fileBrano(m)); a.loop = true; a.volume = 0; a.preload = 'auto';
+    a.addEventListener('loadedmetadata', function () { try { a.currentTime = v.da || 0; } catch (x) {} });
     a.addEventListener('playing', function () {
-      if (audio !== a || !BRANI[m].nome) return;
-      var p = BRANI[m].nome.split(' · ');
+      if (audio !== a) return;
+      var p = v.nome.split(' · ');
       branoNome.innerHTML = '<b>' + e(p[0]) + '</b>' + (p[1] ? ' · ' + e(p[1]) : ''); brano.classList.add('si');
     });
     a.addEventListener('error', function () { /* brano non ancora caricato: si va avanti in silenzio */ });
@@ -525,7 +537,7 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
     piede.hidden = !partito || !!s.querySelector('button.bottone, [data-squadra]');
     [].forEach.call(barre.children, function (b, i) { b.firstChild.style.width = i < n ? '100%' : '0'; });
     [].forEach.call(s.querySelectorAll('[data-conta]'), function (c) { if (!calmo) conta(c); });
-    musica(s.dataset.momento === 'tuo' ? squadra : 'lega');
+    musica(branoDi(s, n));
     t0 = performance.now(); resto = 0;
   }
   function conta(el) {
