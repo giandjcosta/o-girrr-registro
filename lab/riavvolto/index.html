@@ -17,8 +17,8 @@
      musicali di fine anno, con scudi, loghi, Giornale e colori della lega (rosso Lega, oro Stadio, azzurro Champions Cup).
      Numeri: dati.json, scritto da genera.py dai file pubblicati del sito (mai a mano).
      Testi e foto della Curva, delle conferenze e dei Derby: dei ragazzi (Supabase, sola lettura), scelti a mano qui sotto.
-     Brani (Gianluca, 4 dicembre): uno per la parte della lega e uno o più per ogni squadra, dal lettore ufficiale di Spotify
-     (codice del link in BRANI, «sp») oppure da brani/<nome>.mp3 (vedi brani/LEGGIMI.md); si suona solo un brano scritto in BRANI. -->
+     Brani (Gianluca, 4 dicembre): uno per la parte della lega e fino a tre per squadra, dall'anteprima di Spotify (codice
+     del link in BRANI, «sp») oppure da brani/<nome>.mp3 (vedi brani/LEGGIMI.md); si suona solo un brano scritto in BRANI. -->
 <style>
 :root{--rosso:#d62839;--oro:#ffd166;--azzurro:#3d8bff;--notte:#121016;--lime:#cdf564;--viola:#7b2ff7;--rosa:#f573a0;--arancio:#ff8a1f;--ciano:#4cd7f6;--crema:#fff6e5;
   --t:'Inter',system-ui,sans-serif;--w:'Unbounded','Arial Black',system-ui,sans-serif;--n:'Anton',Impact,'Arial Narrow',sans-serif;--l:'Lobster',Georgia,cursive}
@@ -37,11 +37,6 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
 .testa .tasti{display:flex;gap:6px;flex:none}
 .brano{display:none;min-width:0;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);font:500 12px var(--t);white-space:nowrap;overflow:hidden}
 .brano.si{display:flex}
-/* Lettore Spotify: suona senza farsi vedere; compare solo se il telefono blocca l'avvio automatico, per toccare ▶ */
-.spotify{position:fixed;z-index:9;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 56px);width:min(calc(100vw - 32px),420px);transform:translate(-50%,24px);border-radius:12px;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
-.spotify.tocca{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
-.spotify p{margin:0;padding:7px 12px;background:#121016;color:#fff;font:700 12px var(--t)}
-.spotify iframe{display:block;border:0}
 .brano b{font-weight:800}
 .brano span:last-child{overflow:hidden;text-overflow:ellipsis}
 .brano .eq{display:flex;gap:2px;align-items:flex-end;height:12px;flex:none}
@@ -189,7 +184,7 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
 }
 @media (prefers-reduced-motion:reduce){
   .su .aura i,.su .vola,.su .orbita,.su .stella,.su .entra,.su .zum,.su .parole span,.brano .eq i,.su .scoppio>.s,.su .copertine img{animation:none!important}
-  .scheda,.palco,.spotify{transition:none}
+  .scheda,.palco{transition:none}
 }
 </style>
 </head>
@@ -208,7 +203,6 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
   <div class="piede" id="piede" hidden><button type="button" data-azione="storia">Condividi la storia</button><button type="button" data-azione="breve">In breve</button></div>
   <p class="avviso" id="avviso" role="status"></p>
 </main>
-<div class="spotify" id="spotify"><p>Tocca ▶ per far partire la musica</p><div id="spotify-lettore"></div></div>
 <script>
 (function () {
   'use strict';
@@ -216,49 +210,47 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
   // (per esempio 'derby' o 'coppa', anche da stadio); per ogni squadra uno o più brani, divisi sulle sue 7 storie.
   // File: brani/<nome in minuscolo>.mp3, e per il secondo brano di una squadra brani/<squadra>-2.mp3 (vedi brani/LEGGIMI.md).
   // «nome» = «Titolo · Artista», «da» = secondo da cui partire. Finché un brano non è scritto qui, silenzio e nessun file chiesto.
-  // «sp» = codice del brano su Spotify (dal link open.spotify.com/track/<codice>): suona nel lettore ufficiale di Spotify,
-  // senza file (Gianluca, 4 dicembre). Con un account Spotify aperto nel browser suona intero, altrimenti 30 secondi.
-  // Ogni brano ha un senso per la squadra (Gianluca, 4 dicembre: più moderni, con un perché, dal punto più bello).
-  // Tre brani: il primo nelle prime storie, il secondo in mezzo, il terzo alla fine. «da» = secondo da cui parte
-  // (vale per chi ha Spotify aperto: senza account Spotify fa sentire i suoi 30 secondi).
+  // «sp» = codice del link Spotify (open.spotify.com/track/<codice>), Gianluca 4 dicembre: suona l'anteprima di Spotify
+  // (20-30 secondi, il pezzo lo sceglie Spotify), senza account e senza lettore. Gli indirizzi delle anteprime li scrive
+  // brani/anteprime.py in brani/anteprime.json; se un brano non ha l'anteprima, quella parte resta in silenzio.
   var BRANI = {
-    lega: { nome: 'ITALODISCO · The Kolors', sp: '3QAU2pj4LUKf7yaTgANlQV', da: 44 },           // la festa di tutti (da confermare)
-    derby: { nome: 'Freed From Desire · Gala', sp: '3u5N55tHf7hXATSQrjBh2q', da: 47 },           // il coro da stadio
-    coppa: { nome: 'We Are the Champions · Queen', sp: '0saBeiGcu2dECTvAknHPzL', da: 57 },       // la Coppa
+    lega: { nome: 'ITALODISCO · The Kolors', sp: '3QAU2pj4LUKf7yaTgANlQV' },           // la festa di tutti (da confermare)
+    derby: { nome: 'Freed From Desire · Gala', sp: '3u5N55tHf7hXATSQrjBh2q' },           // il coro da stadio
+    coppa: { nome: 'We Are the Champions · Queen', sp: '0saBeiGcu2dECTvAknHPzL' },       // la Coppa
     'Mariana Coneja': [                                                                           // la capolista che comanda
-      { nome: 'MONACO · Bad Bunny', sp: '4MjDJD8cW7iVeWInc2Bdyj', da: 50 },
-      { nome: 'The Final Countdown · Europe', sp: '3MrRksHupTVEQ7YbA0FsZK', da: 3 }],             // conto alla rovescia per il titolo
+      { nome: 'MONACO · Bad Bunny', sp: '4MjDJD8cW7iVeWInc2Bdyj' },
+      { nome: 'The Final Countdown · Europe', sp: '3MrRksHupTVEQ7YbA0FsZK' }],             // conto alla rovescia per il titolo
     'Grodah': [                                                                                   // il Bomber, tre Derby su tre
-      { nome: 'Gasolina · Daddy Yankee', sp: '5YoITs1m0q8UOQ4AW7N5ga', da: 26 },
-      { nome: 'Paint The Town Red · Doja Cat', sp: '4dHRp03oxqJQfjGU8ECo7v', da: 40 },          // la città colorata dopo i Derby
-      { nome: 'La Copa de la Vida · Ricky Martin', sp: '5PrGG8gAKXl4bi1odVla7l', da: 58 }],
+      { nome: 'Gasolina · Daddy Yankee', sp: '5YoITs1m0q8UOQ4AW7N5ga' },
+      { nome: 'Paint The Town Red · Doja Cat', sp: '4dHRp03oxqJQfjGU8ECo7v' },          // la città colorata dopo i Derby
+      { nome: 'La Copa de la Vida · Ricky Martin', sp: '5PrGG8gAKXl4bi1odVla7l' }],
     'AFA SELECCION': [                                                                            // «Vamos muchachos» e lo 0-6
-      { nome: 'Bzrp Music Sessions #52 · Bizarrap e Quevedo', sp: '2tTmW7RDtMQtBk7m2rYeSw', da: 50 },
-      { nome: 'Muchachos, esta noche me emborracho · La Mosca Tsé-Tsé', sp: '0tKdc5LRn5omaRRJJQ5wlh', da: 48 }],
+      { nome: 'Bzrp Music Sessions #52 · Bizarrap e Quevedo', sp: '2tTmW7RDtMQtBk7m2rYeSw' },
+      { nome: 'Muchachos, esta noche me emborracho · La Mosca Tsé-Tsé', sp: '0tKdc5LRn5omaRRJJQ5wlh' }],
     'Oranje VC': [                                                                                // il Rimontista, quattro partite senza perdere
-      { nome: "Don't Stop Me Now · Queen", sp: '1NHWG8zxSEypSRF3UufrnO', da: 50 },
-      { nome: 'Unstoppable · Sia', sp: '1yvMUkIOTeUNtNWlWRgANS', da: 45 },
-      { nome: 'Seven Nation Army · The White Stripes', sp: '3dPQuX8Gs42Y7b454ybpMR', da: 0 }],
+      { nome: "Don't Stop Me Now · Queen", sp: '1NHWG8zxSEypSRF3UufrnO' },
+      { nome: 'Unstoppable · Sia', sp: '1yvMUkIOTeUNtNWlWRgANS' },
+      { nome: 'Seven Nation Army · The White Stripes', sp: '3dPQuX8Gs42Y7b454ybpMR' }],
     'stif dc': [                                                                                  // l'Ammazzagrandi
-      { nome: 'Thunderstruck · AC/DC', sp: '57bgtoPSgt236HzfBOd8kj', da: 57 },
-      { nome: 'Song 2 · Blur', sp: '3GfOAdcoc3X5GPiiXmpBjK', da: 10 }],
+      { nome: 'Thunderstruck · AC/DC', sp: '57bgtoPSgt236HzfBOd8kj' },
+      { nome: 'Song 2 · Blur', sp: '3GfOAdcoc3X5GPiiXmpBjK' }],
     'The Blue brothers': [                                                                        // il Muro, e i Derby
-      { nome: 'Blue (Da Ba Dee) · Eiffel 65', sp: '7lMIJ4EFWRVoAIPDpeGyM3', da: 30 },
-      { nome: "Un'estate italiana · Gianna Nannini ed Edoardo Bennato", sp: '50jCUPNEHtmLfK6PQzcnOH', da: 62 }],
+      { nome: 'Blue (Da Ba Dee) · Eiffel 65', sp: '7lMIJ4EFWRVoAIPDpeGyM3' },
+      { nome: "Un'estate italiana · Gianna Nannini ed Edoardo Bennato", sp: '50jCUPNEHtmLfK6PQzcnOH' }],
     'Real Madrink': [                                                                             // il Diplomatico, il nome dice tutto
-      { nome: 'Pepas · Farruko', sp: '5fwSHlTEWpluwOM0Sxnh5k', da: 46 },
-      { nome: 'Hala Madrid y nada más · RedOne', sp: '5pIy4qzGJmEElPppFxSN8W', da: 30 }],
+      { nome: 'Pepas · Farruko', sp: '5fwSHlTEWpluwOM0Sxnh5k' },
+      { nome: 'Hala Madrid y nada más · RedOne', sp: '5pIy4qzGJmEElPppFxSN8W' }],
     'Apo team': [                                                                                 // il Megafono della Curva
-      { nome: '100 MESSAGGI · Lazza', sp: '5bXgMzxuNymWhpwkgvYn4O', da: 40 },
-      { nome: 'Vorrei ma non posto · J-Ax e Fedez', sp: '3SGYnEhg1vUHVlGnGdS6ed', da: 45 },
-      { nome: 'Waka Waka · Shakira', sp: '6bNB5gxFX6Q87DbQWb8OWZ', da: 47 }],
+      { nome: '100 MESSAGGI · Lazza', sp: '5bXgMzxuNymWhpwkgvYn4O' },
+      { nome: 'Vorrei ma non posto · J-Ax e Fedez', sp: '3SGYnEhg1vUHVlGnGdS6ed' },
+      { nome: 'Waka Waka · Shakira', sp: '6bNB5gxFX6Q87DbQWb8OWZ' }],
     'Atletico ma non troppo': [                                                                   // l'Animale da Coppa
-      { nome: 'ZITTI E BUONI · Måneskin', sp: '776AftMmFFAWUIEAb3lHhw', da: 52 },
-      { nome: 'Nessun dorma · Luciano Pavarotti', sp: '1ntATsEazvDV1jw3iiZlID', da: 135 }],      // «Vincerò!»
+      { nome: 'ZITTI E BUONI · Måneskin', sp: '776AftMmFFAWUIEAb3lHhw' },
+      { nome: 'Nessun dorma · Luciano Pavarotti', sp: '1ntATsEazvDV1jw3iiZlID' }],
     'WOA': [                                                                                      // lo Spettacolo: tanti gol, Derby 9-9
-      { nome: '30ºC · ANNA', sp: '19DHPlTC2gx1j4jrFzNbwL', da: 30 },
-      { nome: 'DÉSOLÉE · ANNA', sp: '2bT6QX29M7GLSuTDSirwaS', da: 25 },
-      { nome: 'Tití Me Preguntó · Bad Bunny', sp: '1IHWl5LamUGEuP4ozKQSXZ', da: 24 }],
+      { nome: '30ºC · ANNA', sp: '19DHPlTC2gx1j4jrFzNbwL' },
+      { nome: 'DÉSOLÉE · ANNA', sp: '2bT6QX29M7GLSuTDSirwaS' },
+      { nome: 'Tití Me Preguntó · Bad Bunny', sp: '1IHWl5LamUGEuP4ozKQSXZ' }],
   };
   // Chiave del brano di una scheda: 'derby', 'lega' oppure 'Grodah#1' (secondo brano della squadra).
   function voce(k) { var p = k.split('#'), v = BRANI[p[0]]; return Array.isArray(v) ? v[+p[1] || 0] : v; }
@@ -529,6 +521,8 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
 
   // ---------- Motore delle storie ----------
   var palco = document.getElementById('palco'), box = document.getElementById('schede'), barre = document.getElementById('barre'), piede = document.getElementById('piede');
+  var ANTEPRIME = {};
+  fetch('brani/anteprime.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { ANTEPRIME = j; if (ora >= 0 && !audio) { var m = momento; momento = ''; musica(m); } }).catch(function () {});
   var brano = document.getElementById('brano'), branoNome = document.getElementById('brano-nome');
   var schede = [], ora = -1, t0 = 0, fermo = false, partito = false, muto = false, audio = null, momento = '', resto = 0;
   try { muto = localStorage.getItem('riavvolto-muto') === '1'; squadra = localStorage.getItem('riavvolto-squadra') || (JSON.parse(localStorage.getItem('fg') || '{}') || {}).team || ''; } catch (x) {}
@@ -555,51 +549,19 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
     if (vecchio) sfuma(vecchio, 0, function () { vecchio.pause(); });
     brano.classList.remove('si');
     var v = voce(m);
-    spVuole = null; clearTimeout(spAttesa); spBox.classList.remove('tocca');
-    if (!partito || muto || !v || !v.nome) { if (sp) sp.pause(); return; }
-    if (v.sp) {
-      spVuole = v; spSuona = false;
-      spotify(function (c) {
-        if (spVuole !== v) return;
-        c.loadUri('spotify:track:' + v.sp, false, v.da || 0); c.play();
-        spAttesa = setTimeout(function () { if (spVuole === v && !spSuona) spBox.classList.add('tocca'); }, 2500);
-      });
-      return;
-    }
-    var a = new Audio(fileBrano(m)); a.loop = true; a.volume = 0; a.preload = 'auto';
-    a.addEventListener('loadedmetadata', function () { try { a.currentTime = v.da || 0; } catch (x) {} });
+    var src = v && v.sp ? ANTEPRIME[v.sp] : fileBrano(m);
+    if (!partito || muto || !v || !v.nome || !src) return;
+    var a = new Audio(src); a.loop = true; a.volume = 0; a.preload = 'auto';
+    a.addEventListener('loadedmetadata', function () { try { if (!v.sp) a.currentTime = v.da || 0; } catch (x) {} });
     a.addEventListener('playing', function () {
       if (audio !== a) return;
-      nomeBrano(v);
+      var p = v.nome.split(' · ');
+      branoNome.innerHTML = '<b>' + e(p[0]) + '</b>' + (p[1] ? ' · ' + e(p[1]) : ''); brano.classList.add('si');
     });
     a.addEventListener('error', function () { /* brano non ancora caricato: si va avanti in silenzio */ });
     audio = a;
     var p = a.play(); if (p && p.catch) p.catch(function () {});
     sfuma(a, 1);
-  }
-  function nomeBrano(v) {
-    var p = v.nome.split(' · ');
-    branoNome.innerHTML = '<b>' + e(p[0]) + '</b>' + (p[1] ? ' · ' + e(p[1]) : ''); brano.classList.add('si');
-  }
-  // Lettore ufficiale di Spotify (iFrame API), caricato solo al primo brano con «sp». Se non si carica, si va avanti in silenzio.
-  var sp = null, spCoda = [], spVuole = null, spSuona = false, spAttesa = 0, spBox = document.getElementById('spotify');
-  function spotify(fn) {
-    if (sp) return fn(sp);
-    spCoda.push(fn); if (spCoda.length > 1) return;
-    window.onSpotifyIframeApiReady = function (API) {
-      API.createController(document.getElementById('spotify-lettore'), { width: '100%', height: 80, uri: 'spotify:track:' + spVuole.sp }, function (c) {
-        sp = c;
-        c.addListener('playback_update', function (ev) {
-          spSuona = !ev.data.isPaused;
-          if (spSuona && spVuole) { spBox.classList.remove('tocca'); nomeBrano(spVuole); }
-          if (spSuona && (!spVuole || fermo)) c.pause();
-        });
-        spCoda.splice(0).forEach(function (f) { f(c); });
-      });
-    };
-    var s = document.createElement('script'); s.src = 'https://open.spotify.com/embed/iframe-api/v1'; s.async = true;
-    s.onerror = function () { spCoda = []; };
-    document.head.appendChild(s);
   }
   function sfuma(a, verso, fatto) {
     var da = a.volume, inizio = performance.now();
@@ -639,7 +601,6 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
     palco.classList.toggle('pausa', si);
     bFerma.textContent = si ? '▶' : '❚❚'; bFerma.setAttribute('aria-pressed', String(si)); bFerma.setAttribute('aria-label', si ? 'Riprendi' : 'Metti in pausa');
     if (audio) { if (si) audio.pause(); else { var p = audio.play(); if (p && p.catch) p.catch(function () {}); } }
-    if (sp && spVuole) { if (si) sp.pause(); else sp.resume(); }
   }
   function indiceScegli() { for (var i = 0; i < schede.length; i++) if (schede[i].dataset.scegli) return i; return 0; }
   function costruisci() { monta(lega().concat(squadra && D.squadre[squadra] ? tue(squadra) : [])); }
@@ -691,7 +652,7 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
   bSuono.addEventListener('click', function () {
     muto = !muto; segnaSuono();
     try { localStorage.setItem('riavvolto-muto', muto ? '1' : '0'); } catch (x) {}
-    var m = momento; momento = ''; if (muto) { if (audio) { audio.pause(); audio = null; } if (sp) sp.pause(); spVuole = null; spBox.classList.remove('tocca'); brano.classList.remove('si'); momento = m; } else musica(m);
+    var m = momento; momento = ''; if (muto) { if (audio) { audio.pause(); audio = null; } brano.classList.remove('si'); momento = m; } else musica(m);
   });
   var avviso = document.getElementById('avviso');
   function dici(t) { avviso.textContent = t; avviso.classList.add('si'); setTimeout(function () { avviso.classList.remove('si'); }, 2400); }
