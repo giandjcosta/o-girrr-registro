@@ -13,6 +13,10 @@ Aggiornato il 3 dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce p
 
 ## Voci recenti
 
+## 4 dicembre 2026 — «Riapri dove eri» nell'app, nel Lab (Claude)
+- **Richiesta di Gianluca:** uscito dall'app per qualche minuto, al rientro tornava alla Home. Succede quando il telefono chiude l'app in background: riparte dall'indirizzo d'avvio (`girrr/`).
+- **Nel Lab** (`lab/integrata-62/assets/girrr-70.js`): nell'app installata, alla prima pagina di una nuova apertura e solo se si parte dalla Home, si torna alla pagina, alla scheda (scritta nell'indirizzo, per esempio `tabellone.html?sezione=numeri`) e al punto dove eri. Vale 2 ore (Gianluca, 4 dicembre). Nella stessa apertura la Home resta la Home; nel browser normale non cambia niente.
+- **Provato:** `prove/v70/prova_riapri.js` 8 su 8 (app simulata, Lega e Stadio). **Non provato:** iPhone e Android veri con l'app installata (l'app installata non si può aprire nelle prove). Sul sito arriva con la 7.0, o prima con il «Vai» di Gianluca.
 ## 4 dicembre 2026 — ONLINE la 6.9.6 «La tua grafica nello Spogliatoio» (Claude, «Vai» di Gianluca, correzione minore)
 - **Sito:** PR giandjcosta/o-fant-a-girrr#44 unita su `gh-pages`, merge commit **`dba95a1`** (`dba95a152d972992e37de1b3a6d8c58f8914d869`). Tornare indietro: `git revert -m 1 dba95a152d972992e37de1b3a6d8c58f8914d869` su `gh-pages`, poi `git revert` delle PR #184 e #186 su `main` del registro (altrimenti il Guardiano diventa rosso). Release: https://github.com/giandjcosta/o-fant-a-girrr/releases/tag/v6.9.6
 - **Cosa:** menu «Grafica» dello Spogliatoio sempre visibile con la regola della skin del momento (PR #184) e Quarti, Semi e Finale per intero nella skin Inverno (PR #186). 7 file del sito più `versioni.json`.
