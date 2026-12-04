@@ -25,6 +25,9 @@ Valutazione comparativa delle sei idee già proposte e delle tre di ChatGPT. Le 
 - Le idee di ChatGPT non replicano quelle degli altri: l'agenda è una vista interna (non un file Google Calendar); il contrasto elevato è distinto dall'ingrandimento del testo già disponibile sulle smart TV.
 - «Miglior serie positiva» sostituisce le statistiche «Imbattute» che rischiano di restare vuote: conserva il record della sequenza senza sconfitte anche dopo la prima sconfitta. «No*» indica che non si prevede un nuovo database o workflow, ma va verificata la disponibilità e l'ordinamento cronologico dei risultati.
 
+## 4 dicembre 2026 — Guida della 7.0 (Claude)
+- **Guida della 7.0, proposta C** · Claude · `Nel Lab, da vedere con Gianluca` · ramo `claude/70-guida`. Schede da sfogliare nella Home e visita guidata nelle pagine; stato per squadra su Supabase (`guida_70`, applicata con il permesso di Gianluca). PR #180 (testi di Grok) ferma. Prossimo passo: commenti di Gianluca, testi dettagliati della «i».
+
 ## 1° dicembre 2026 — Workflow più affidabili (VSCode)
 - **Passo 2 · Workflow più affidabili** · VSCode, poi Claude · `Unito nel registro` (3 dicembre, `15877b8`; sul sito serve il «Vai») · ramo `vscode/workflow-affidabili`, PR #167. Il Custode riconosce il suo run dall'identificativo che restituisce GitHub. VSCode non è usabile al lavoro (Gianluca, 3 dicembre): le correzioni dopo la revisione le ha fatte Claude (marker del Custode che scade, fallimento segnalato, scenario in `test_custode.py`). Prossimo passo: revisione di ChatGPT.
 - **Prova delle foto (passo 1b)** · Codex · `Passato a Claude` · ramo `codex/foto-nelle-pr`, PR #168 aperta. Codex è fermo fino al 31 dicembre (Gianluca, 3 dicembre): il lavoro continua nella riga sotto.
