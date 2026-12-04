@@ -13,6 +13,13 @@ Aggiornato il 3 dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce p
 
 ## Voci recenti
 
+## 4 dicembre 2026 — Girrr Riavvolto, la stagione fin qui a schede (Claude, nel Lab)
+- **Richiesta di Gianluca:** un riepilogo della stagione fin qui da condividere, con lo stile e gli effetti dei riepiloghi musicali di fine anno e la grafica della lega.
+- **Nel Lab:** `lab/riavvolto/` (collegato dal Lab), grafica alla Wrapped 2026 (sfondo scuro con aloni, numeri giganti, cornici a stella, liste numerate, carte inclinate) con stemmi e loghi della lega. Circa 23 schede della lega (numeri, capolista, classifica, attacco, goleade, 99,5 e Cucchiaio, Derby, Curva con testi e foto dei ragazzi, mercato, «Here we go», conferenze, 8 numeri del Giornale, Champions Cup, serie, riepilogo) e poi 7 schede per la squadra scelta: posizione, giocatori top, partite, media, Curva, tipo di allenatore, riepilogo con «Salva l'immagine» (PNG 1080x1920).
+- **Dati:** `lab/riavvolto/genera.py` li legge dai file pubblicati del sito e scrive `dati.json` (con controlli di coerenza); dopo una nuova giornata si rilancia. Testi della Curva e tipi di allenatore scritti a mano in `index.html`. Foto della Curva in `lab/riavvolto/foto/` (escluse una schermata di Instagram e una banconota).
+- **Brani:** un file per momento in `lab/riavvolto/brani/<momento>.mp3` (vedi `LEGGIMI.md`); finché mancano, si va avanti in silenzio. Gianluca li manda in chat.
+- **Provato:** `prove/riavvolto/prova_riavvolto.js` 0 sbagliati (lega e 10 squadre a 390x844, 5 squadre a 320x568 e 1280x800, PNG di tutte le squadre). **Non provato:** Safari, Firefox, telefoni veri, condivisione dal telefono. Non va sul sito senza il «Vai».
+
 ## 4 dicembre 2026 — «Riapri dove eri» nell'app, nel Lab (Claude)
 - **Richiesta di Gianluca:** uscito dall'app per qualche minuto, al rientro tornava alla Home. Succede quando il telefono chiude l'app in background: riparte dall'indirizzo d'avvio (`girrr/`).
 - **Nel Lab** (`lab/integrata-62/assets/girrr-70.js`): nell'app installata, alla prima pagina di una nuova apertura e solo se si parte dalla Home, si torna alla pagina, alla scheda (scritta nell'indirizzo, per esempio `tabellone.html?sezione=numeri`) e al punto dove eri. Vale 2 ore (Gianluca, 4 dicembre). Nella stessa apertura la Home resta la Home; nel browser normale non cambia niente.
