@@ -21,7 +21,7 @@ prime storie, il secondo in mezzo, il terzo alla fine.
 
 | Parte | Brani | Perché |
 |---|---|---|
-| Lega | ITALODISCO · The Kolors | La festa di tutti. Da confermare |
+| Lega | Baianá · Bakermat | Scelta da Gianluca |
 | Derby | Freed From Desire · Gala | Il coro da stadio |
 | Champions Cup | We Are the Champions · Queen | La Coppa |
 | Mariana Coneja | MONACO · Bad Bunny, The Final Countdown · Europe | La capolista che comanda, il conto alla rovescia per il titolo |
