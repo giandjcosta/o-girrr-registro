@@ -20,9 +20,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: |
-          pip install playwright==1.62.0
-          python3 -m playwright install --with-deps ${{ matrix.motore }}
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ matrix.motore }}-1.62.0
+      - run: pip install playwright==1.62.0
+      - if: matrix.motore == 'webkit'
+        run: python3 -m playwright install-deps webkit
+      - run: python3 -m playwright install ${{ matrix.motore }}
       - name: Registro su 16 schermi, navigazione e blocco scritture
         env:
           MOTORI: ${{ matrix.motore }}
@@ -52,9 +57,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: |
-          pip install playwright==1.62.0
-          python3 -m playwright install --with-deps ${{ matrix.motore }}
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ matrix.motore }}-1.62.0
+      - run: pip install playwright==1.62.0
+      - if: matrix.motore == 'webkit'
+        run: python3 -m playwright install-deps webkit
+      - run: python3 -m playwright install ${{ matrix.motore }}
       - name: Filtri e panorama su 16 schermi
         env:
           MOTORI: ${{ matrix.motore }}
@@ -77,9 +87,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: |
-          pip install playwright==1.62.0
-          python3 -m playwright install --with-deps ${{ matrix.motore }}
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ matrix.motore }}-1.62.0
+      - run: pip install playwright==1.62.0
+      - if: matrix.motore == 'webkit'
+        run: python3 -m playwright install-deps webkit
+      - run: python3 -m playwright install ${{ matrix.motore }}
       - run: python3 prove/prova_link_anteprima.py
       - name: Versione, grafica e Archivio su 16 schermi
         env:
