@@ -1,331 +1,343 @@
 {
- "aggiornato": "2026-12-04T06:42:03Z",
- "attivita": [
-  {
-   "nome": "Controllo infortuni di tutta la Serie A",
-   "quando": "Ogni 3 giorni alle 11:17 (giorni 1, 4, 7… del mese)",
-   "stato": "attiva",
-   "prossimo": "2026-12-04T10:17:00Z",
-   "nota": "Fonte principale Sky Sport (45%), poi Fantacalcio.it e i giornali.",
-   "ultimo": {
-    "quando": "2026-12-01T10:17:28Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Aggiornamento del venerdì (partite giocate e formazioni)",
-   "quando": "Una volta: 20 novembre alle 17:12",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-11-20T16:12:29Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Aggiornamento del martedì (partite giocate e formazioni)",
-   "quando": "Una volta: 24 novembre alle 11:47",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-11-24T10:47:58Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Risultati di lega e coppa dal PC (Leghe)",
-   "quando": "Una volta: 24 novembre alle 18:07",
-   "stato": "conclusa",
-   "nota": "Serve il PC acceso con Chrome.",
-   "ultimo": {
-    "quando": "2026-11-24T17:07:43Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Regista del calendario",
-   "quando": "Una volta: 25 novembre alle 08:43",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-11-25T07:44:09Z",
-    "esito": "riuscito"
-   },
-   "nota": "Ogni mattina dopo il giornale programma le altre attività sulle date vere della Serie A."
-  },
-  {
-   "nome": "Controllo giornata calcolata su Leghe",
-   "quando": "Una volta: 30 giugno 2027 alle 10:00",
-   "stato": "attiva",
-   "prossimo": "2027-06-30T08:00:00Z",
-   "ultimo": {
-    "quando": "2026-10-26T20:10:24Z",
-    "esito": "riuscito"
-   },
-   "nota": "Sospesa fino a fine stagione."
-  },
-  {
-   "nome": "Controllo automatismi del mattino",
-   "quando": "Ogni giorno alle 07:33",
-   "stato": "attiva",
-   "prossimo": "2026-12-05T06:33:00Z",
-   "ultimo": {
-    "quando": "2026-12-04T06:33:43Z",
-    "esito": "riuscito"
-   },
-   "nota": "Avvisa solo se qualcosa è fermo da più di 2 giorni."
-  },
-  {
-   "nome": "O Giornale del Girrr (PDF settimanale)",
-   "quando": "Una volta: 24 novembre alle 18:51",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-11-24T17:51:58Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Redazione di Girrr Sport",
-   "quando": "Una volta: 20 novembre alle 14:00",
-   "stato": "conclusa",
-   "nota": "Versione 5.8: al massimo due giri per giornata, dopo la partita e alla vigilia. Si riprogramma da sola.",
-   "ultimo": {
-    "quando": "2026-11-20T13:00:58Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Redazione di Girrr Sport (dopo e vigilia)",
-   "quando": "Una volta: 24 novembre alle 09:56",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-11-24T08:56:25Z",
-    "esito": "riuscito"
-   },
-   "nota": "Il giro «dopo» parte quando esce il Giornale; il giro della vigilia lo programma il regista del calendario."
-  },
-  {
-   "nome": "Conferma mensile “tutto regolare”",
-   "quando": "Il primo di ogni mese alle 09:03",
-   "stato": "attiva",
-   "prossimo": "2027-01-01T08:03:00Z",
-   "ultimo": {
-    "quando": "2026-12-01T08:03:26Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Fase finale Champions Cup: regole e date",
-   "quando": "Una volta: 1 dicembre alle 09:00",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-12-01T08:10:03Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Export rose dopo l’asta di riparazione",
-   "quando": "Una volta: 3 febbraio 2027 alle 18:00",
-   "stato": "attiva",
-   "prossimo": "2027-02-03T17:00:00Z"
-  },
-  {
-   "nome": "Serate Hip Hop R&B Throwback",
-   "quando": "Ogni venerdì alle 08:52",
-   "stato": "attiva",
-   "prossimo": "2026-12-04T07:52:00Z",
-   "ultimo": {
-    "quando": "2026-11-27T07:52:35Z"
-   }
-  },
-  {
-   "nome": "Prova senza repository (da cancellare)",
-   "quando": "Solo manuale, nessuna programmazione",
-   "stato": "attiva",
-   "nota": "Attività di prova: da cancellare."
-  },
-  {
-   "nome": "Promemoria: ricontrollo PR #14-#20 Armocromatic",
-   "quando": "Una volta: 14 novembre alle 00:49",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-11-13T23:49:22Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Promemoria: ricontrollo PR #13 Armocromatic",
-   "quando": "Una volta: 13 novembre alle 21:27",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-11-13T20:27:39Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Promemoria: controllo CI PR 110 del Registro",
-   "quando": "Una volta: 16 novembre alle 08:59",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-11-16T07:59:12Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Promemoria: ricontrollo PR 115 del Registro",
-   "quando": "Una volta: 16 novembre alle 14:21",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-11-16T13:21:30Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Promemoria: 6.2.4 Spogliatoio completo nel Lab, Giornata e Calendario",
-   "quando": "Una volta: 17 novembre alle 01:00",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-11-17T00:00:14Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Promemoria: ricontrollo PR #124 del Registro",
-   "quando": "Una volta: 17 novembre alle 02:18",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-11-17T01:18:05Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Promemoria: revisione tema evento con ChatGPT",
-   "quando": "Una volta: 17 novembre alle 04:30",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-11-17T03:30:48Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Promemoria: controllo PR #150 del Registro",
-   "quando": "Una volta: 30 novembre alle 23:41",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-11-30T22:41:36Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Promemoria: controllo CI PR 154 del Registro",
-   "quando": "Una volta: 1 dicembre alle 10:55",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-12-01T09:56:02Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Promemoria: ricontrollo PR #166 del Registro (guardiano delle sorgenti)",
-   "quando": "Una volta: 2 dicembre alle 00:30",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-12-01T23:30:57Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Promemoria: ricontrollo PR #166 del Registro (guardiano delle sorgenti), secondo controllo",
-   "quando": "Una volta: 2 dicembre alle 04:32",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-12-02T03:32:18Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Promemoria: ricontrollo PR #166 del Registro (guardiano delle sorgenti), terzo controllo",
-   "quando": "Una volta: 2 dicembre alle 08:33",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-12-02T07:33:33Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Promemoria: ricontrollo PR #166 del Registro (guardiano delle sorgenti), quarto controllo",
-   "quando": "Una volta: 2 dicembre alle 12:34",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-12-02T11:34:14Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Promemoria: ricontrollo PR #172 e #169 del Registro",
-   "quando": "Una volta: 3 dicembre alle 11:48",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-12-03T10:48:45Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Promemoria: controllo PR della 6.9.5 (sito #42, Registro #169)",
-   "quando": "Una volta: 3 dicembre alle 12:27",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-12-03T11:27:27Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Promemoria: controllo PR #168 del Registro",
-   "quando": "Una volta: 3 dicembre alle 13:37",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-12-03T12:38:16Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Promemoria: controllo PR #168, #176 e #177 del Registro",
-   "quando": "Una volta: 3 dicembre alle 14:36",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-12-03T13:37:06Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Promemoria: controllo PR #168, #176 e #177 del Registro, secondo controllo",
-   "quando": "Una volta: 3 dicembre alle 16:38",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-12-03T15:38:49Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Promemoria: controllo PR #179 e #180 del Registro",
-   "quando": "Una volta: 3 dicembre alle 21:04",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-12-03T20:04:28Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Promemoria: ricontrollo PR #183, #184 e #185 del Registro",
-   "quando": "Una volta: 4 dicembre alle 02:23",
-   "stato": "conclusa",
-   "ultimo": {
-    "quando": "2026-12-04T01:23:19Z",
-    "esito": "riuscito"
-   }
-  },
-  {
-   "nome": "Morning brief",
-   "quando": "Una volta: 4 dicembre alle 08:30",
-   "stato": "attiva",
-   "prossimo": "2026-12-04T07:30:00Z"
-  }
- ]
+  "aggiornato": "2026-12-04T18:42:42Z",
+  "attivita": [
+    {
+      "nome": "Controllo infortuni di tutta la Serie A",
+      "quando": "Ogni 3 giorni alle 11:17 (giorni 1, 4, 7… del mese)",
+      "stato": "attiva",
+      "prossimo": "2026-12-07T10:17:00Z",
+      "nota": "Fonte principale Sky Sport (45%), poi Fantacalcio.it e i giornali.",
+      "ultimo": {
+        "quando": "2026-12-04T10:17:49Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Aggiornamento del venerdì (partite giocate e formazioni)",
+      "quando": "Una volta: 20 novembre alle 17:12",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-11-20T16:12:29Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Aggiornamento del martedì (partite giocate e formazioni)",
+      "quando": "Una volta: 24 novembre alle 11:47",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-11-24T10:47:58Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Risultati di lega e coppa dal PC (Leghe)",
+      "quando": "Una volta: 24 novembre alle 18:07",
+      "stato": "conclusa",
+      "nota": "Serve il PC acceso con Chrome.",
+      "ultimo": {
+        "quando": "2026-11-24T17:07:43Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Regista del calendario",
+      "quando": "Una volta: 25 novembre alle 08:43",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-11-25T07:44:09Z",
+        "esito": "riuscito"
+      },
+      "nota": "Ogni mattina dopo il giornale programma le altre attività sulle date vere della Serie A."
+    },
+    {
+      "nome": "Controllo giornata calcolata su Leghe",
+      "quando": "Una volta: 30 giugno 2027 alle 10:00",
+      "stato": "attiva",
+      "prossimo": "2027-06-30T08:00:00Z",
+      "ultimo": {
+        "quando": "2026-10-26T20:10:24Z",
+        "esito": "riuscito"
+      },
+      "nota": "Sospesa fino a fine stagione."
+    },
+    {
+      "nome": "Controllo automatismi del mattino",
+      "quando": "Ogni giorno alle 07:33",
+      "stato": "attiva",
+      "prossimo": "2026-12-05T06:33:00Z",
+      "ultimo": {
+        "quando": "2026-12-04T06:33:43Z",
+        "esito": "riuscito"
+      },
+      "nota": "Avvisa solo se qualcosa è fermo da più di 2 giorni."
+    },
+    {
+      "nome": "O Giornale del Girrr (PDF settimanale)",
+      "quando": "Una volta: 24 novembre alle 18:51",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-11-24T17:51:58Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Redazione di Girrr Sport",
+      "quando": "Una volta: 20 novembre alle 14:00",
+      "stato": "conclusa",
+      "nota": "Versione 5.8: al massimo due giri per giornata, dopo la partita e alla vigilia. Si riprogramma da sola.",
+      "ultimo": {
+        "quando": "2026-11-20T13:00:58Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Redazione di Girrr Sport (dopo e vigilia)",
+      "quando": "Una volta: 24 novembre alle 09:56",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-11-24T08:56:25Z",
+        "esito": "riuscito"
+      },
+      "nota": "Il giro «dopo» parte quando esce il Giornale; il giro della vigilia lo programma il regista del calendario."
+    },
+    {
+      "nome": "Conferma mensile “tutto regolare”",
+      "quando": "Il primo di ogni mese alle 09:03",
+      "stato": "attiva",
+      "prossimo": "2027-01-01T08:03:00Z",
+      "ultimo": {
+        "quando": "2026-12-01T08:03:26Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Fase finale Champions Cup: regole e date",
+      "quando": "Una volta: 1 dicembre alle 09:00",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-12-01T08:10:03Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Export rose dopo l’asta di riparazione",
+      "quando": "Una volta: 3 febbraio 2027 alle 18:00",
+      "stato": "attiva",
+      "prossimo": "2027-02-03T17:00:00Z"
+    },
+    {
+      "nome": "Serate Hip Hop R&B Throwback",
+      "quando": "Ogni venerdì alle 08:52",
+      "stato": "attiva",
+      "prossimo": "2026-12-11T07:52:00Z",
+      "ultimo": {
+        "quando": "2026-12-04T07:52:25Z"
+      }
+    },
+    {
+      "nome": "Prova senza repository (da cancellare)",
+      "quando": "Solo manuale, nessuna programmazione",
+      "stato": "attiva",
+      "nota": "Attività di prova: da cancellare."
+    },
+    {
+      "nome": "Promemoria: ricontrollo PR #14-#20 Armocromatic",
+      "quando": "Una volta: 14 novembre alle 00:49",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-11-13T23:49:22Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Promemoria: ricontrollo PR #13 Armocromatic",
+      "quando": "Una volta: 13 novembre alle 21:27",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-11-13T20:27:39Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Promemoria: controllo CI PR 110 del Registro",
+      "quando": "Una volta: 16 novembre alle 08:59",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-11-16T07:59:12Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Promemoria: ricontrollo PR 115 del Registro",
+      "quando": "Una volta: 16 novembre alle 14:21",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-11-16T13:21:30Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Promemoria: 6.2.4 Spogliatoio completo nel Lab, Giornata e Calendario",
+      "quando": "Una volta: 17 novembre alle 01:00",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-11-17T00:00:14Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Promemoria: ricontrollo PR #124 del Registro",
+      "quando": "Una volta: 17 novembre alle 02:18",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-11-17T01:18:05Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Promemoria: revisione tema evento con ChatGPT",
+      "quando": "Una volta: 17 novembre alle 04:30",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-11-17T03:30:48Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Promemoria: controllo PR #150 del Registro",
+      "quando": "Una volta: 30 novembre alle 23:41",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-11-30T22:41:36Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Promemoria: controllo CI PR 154 del Registro",
+      "quando": "Una volta: 1 dicembre alle 10:55",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-12-01T09:56:02Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Promemoria: ricontrollo PR #166 del Registro (guardiano delle sorgenti)",
+      "quando": "Una volta: 2 dicembre alle 00:30",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-12-01T23:30:57Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Promemoria: ricontrollo PR #166 del Registro (guardiano delle sorgenti), secondo controllo",
+      "quando": "Una volta: 2 dicembre alle 04:32",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-12-02T03:32:18Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Promemoria: ricontrollo PR #166 del Registro (guardiano delle sorgenti), terzo controllo",
+      "quando": "Una volta: 2 dicembre alle 08:33",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-12-02T07:33:33Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Promemoria: ricontrollo PR #166 del Registro (guardiano delle sorgenti), quarto controllo",
+      "quando": "Una volta: 2 dicembre alle 12:34",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-12-02T11:34:14Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Promemoria: ricontrollo PR #172 e #169 del Registro",
+      "quando": "Una volta: 3 dicembre alle 11:48",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-12-03T10:48:45Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Promemoria: controllo PR della 6.9.5 (sito #42, Registro #169)",
+      "quando": "Una volta: 3 dicembre alle 12:27",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-12-03T11:27:27Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Promemoria: controllo PR #168 del Registro",
+      "quando": "Una volta: 3 dicembre alle 13:37",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-12-03T12:38:16Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Promemoria: controllo PR #168, #176 e #177 del Registro",
+      "quando": "Una volta: 3 dicembre alle 14:36",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-12-03T13:37:06Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Promemoria: controllo PR #168, #176 e #177 del Registro, secondo controllo",
+      "quando": "Una volta: 3 dicembre alle 16:38",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-12-03T15:38:49Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Promemoria: controllo PR #179 e #180 del Registro",
+      "quando": "Una volta: 3 dicembre alle 21:04",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-12-03T20:04:28Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Promemoria: ricontrollo PR #183, #184 e #185 del Registro",
+      "quando": "Una volta: 4 dicembre alle 02:23",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-12-04T01:23:19Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Morning brief",
+      "quando": "Una volta: 4 dicembre alle 08:30",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-12-04T07:30:30Z",
+        "esito": "riuscito"
+      }
+    },
+    {
+      "nome": "Promemoria: ramo da cancellare e Ponytail",
+      "quando": "Una volta: 4 dicembre alle 18:00",
+      "stato": "conclusa",
+      "ultimo": {
+        "quando": "2026-12-04T17:00:46Z",
+        "esito": "riuscito"
+      }
+    }
+  ]
 }
