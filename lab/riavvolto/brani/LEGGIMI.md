@@ -19,7 +19,7 @@ Gli mp3 qui sotto restano solo come alternativa.
 Scelte del 4 dicembre (Gianluca: più moderni, ognuno con un senso, dal punto più bello). Tre brani: il primo nelle
 prime storie, il secondo in mezzo, il terzo alla fine. 
 
-| Parte | Brani (secondo di partenza) | Perché |
+| Parte | Brani | Perché |
 |---|---|---|
 | Lega | ITALODISCO · The Kolors | La festa di tutti. Da confermare |
 | Derby | Freed From Desire · Gala | Il coro da stadio |
