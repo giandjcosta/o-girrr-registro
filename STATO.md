@@ -1,17 +1,38 @@
 # Stato del progetto O Girrr
 
-Aggiornato il 3 dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce più recente in alto. Per cominciare da zero leggi [`INDICE.md`](INDICE.md); per le tappe del progetto [`STATO-storico.md`](STATO-storico.md); per le voci complete fino al 24 novembre [`storico/STATO-fino-al-24-novembre-2026.md`](storico/STATO-fino-al-24-novembre-2026.md).
+Aggiornato il 4 dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce più recente in alto. Per cominciare da zero leggi [`INDICE.md`](INDICE.md); per le tappe del progetto [`STATO-storico.md`](STATO-storico.md); per le voci complete fino al 24 novembre [`storico/STATO-fino-al-24-novembre-2026.md`](storico/STATO-fino-al-24-novembre-2026.md).
 
 ## In breve
 
 | | |
 |---|---|
-| **Versione online** | 6.9.5, si legge sempre in [`registro-stato.json`](registro-stato.json) e nelle [release del sito](https://github.com/giandjcosta/o-fant-a-girrr/releases) |
+| **Versione online** | 6.10, si legge sempre in [`registro-stato.json`](registro-stato.json) e nelle [release del sito](https://github.com/giandjcosta/o-fant-a-girrr/releases) |
 | **Ultima giornata chiusa** | 9ª di campionato e 5º turno di Champions Cup (1° dicembre 2026) |
 | **Prossima versione** | 7.0: effetti tra le pagine, Benvenuto, «i» con il menu unico delle Regole, Classifica viva e loghi più leggeri, in prova nel Lab (link nel README); poi menu e diretta «Parziale». Il tipo di aggiornamento lo conferma Gianluca prima del rilascio |
 | **Aperto** | Il database ammette 48 ore dalla prima apertura di un voto, la regola del 24 novembre vuole la chiusura al primo calcio d'inizio: in conflitto se il voto si apre in ritardo. Funzione `push-invia` di Supabase ancora a 1 ora (serve un «Vai» a parte). Safari e Firefox su telefono vero non provati |
 
 ## Voci recenti
+
+## 4 dicembre 2026 — ONLINE la 6.10 «La stagione riavvolta a storie» (Claude, «Vai» di Gianluca, aggiornamento medio)
+- **Sito:** PR giandjcosta/o-fant-a-girrr#45 unita su `gh-pages`, merge commit **`a8445fc`** (`a8445fc88e64eef379fbb1094cfe077aeac9e99b`). Release: https://github.com/giandjcosta/o-fant-a-girrr/releases/tag/v6.10
+- **Tornare indietro:**
+  - sito: `git revert -m 1 a8445fc88e64eef379fbb1094cfe077aeac9e99b` su `gh-pages`;
+  - registro: `git revert` della PR di questo rilascio su `main`.
+- **Cosa:**
+  - Girrr Riavvolto in `riavvolto/` alla radice del sito.
+  - «Il tuo Riavvolto 2026» nella Home di Lega e Stadio, sotto l'avviso della versione, fino al 6 gennaio compreso.
+  - Nuove nel Lab e sul sito: la ✕ per tornare alla Home (nell'app installata non c'è il tasto indietro) e la dissolvenza tra le pagine.
+  - `evento-loader.js` non toccato: la fila scorre già solo di lato. Dettagli e foto in `rilascio/r610/`.
+- **Curva:** post di Girrr Sport «GIRRR RIAVVOLTO 2026» pubblicato (`curva_adm` id 79), 238 caratteri. Il limite è 280: la bozza di `post-curva.md` era troppo lunga ed è stata accorciata.
+- **Provato:**
+  - Sulla copia del ramo: Home 8 su 8, storie 206 su 206, 11 schermi, ✕, `guardiano.py --sito` verde.
+  - Sul sito vero (iPhone 13 e SE, Lega e Stadio): Riavvolto sotto l'avviso «È uscita la 6.10», storia e ✕ funzionano, console pulita.
+  - **Non provati:** Safari, Firefox e telefoni veri.
+- **Correzione nella stessa 6.10 (stesso giorno, senza nuovo numero, decisione di Gianluca):** PR giandjcosta/o-fant-a-girrr#46, merge commit **`0b313da`** (`0b313dab745f8643bde201263c9f3962d8b1bd54`); indietro con `git revert -m 1 0b313dab745f8643bde201263c9f3962d8b1bd54`.
+  - Su iPhone la musica si spegneva quando le storie andavano avanti da sole: ora c'è un solo lettore che cambia brano.
+  - Ognuno vede la propria squadra solo se è entrato con il codice, controllato come nella Home (`lock` di `data.json`); tolta la scelta della squadra e il vecchio ricordo `riavvolto-squadra` (Gianluca vedeva WOA invece di Oranje VC). Senza codice: invito «E la tua squadra?» con «Vai alla Home».
+  - Provato: regola di iPhone simulata, 3 brani di fila senza tocchi; codice giusto, ospite e codice sbagliato sulla copia; sul sito vero ospite (Lega) e codice sbagliato (Stadio). Safari vero non provato.
+- **Da fare dopo ogni giornata nuova:** `python3 lab/riavvolto/genera.py`, ricontrollo dei testi della Curva in `index.html`, poi copia di `dati.json` (e di `index.html` se cambia) in `riavvolto/` su `gh-pages` (serve il «Vai»). Il 7 gennaio la sezione sparisce dalla Home da sola.
 
 ## 4 dicembre 2026 — Girrr Riavvolto: storia nella Home, condivisione e un brano per squadra (Claude, nel Lab)
 - **Richiesta di Gianluca (4 dicembre):** un brano comune per la parte della lega e uno diverso per ogni squadra; aprirlo come una storia; condividere la singola storia o tutto il Riavvolto in 1-2 immagini.
