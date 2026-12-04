@@ -3,7 +3,7 @@
 
 1. Aggiunge in fondo ad assets/base.css lo stile del passaggio tra le pagine (transizioni.css, accanto a questo script).
 2. Mette <script src="…assets/girrr-70.js?v=70"></script> subito dopo temi/evento-loader.js in ogni pagina
-   della Lega (girrr/*.html) e dello Stadio (stadio/girrr/*.html).
+   della Lega (girrr/*.html), dello Stadio (stadio/girrr/*.html) e nello Spogliatoio (index.html nella radice).
 Rieseguibile: base.css e le pagine che li hanno già non cambiano. assets/girrr-70.js e girrr/v70/ si copiano a parte.
 
 Uso:  python3 rilascio/r70/effetti/applica.py lab/integrata-62      (Lab)
@@ -25,11 +25,13 @@ def stile(radice: Path) -> bool:
 
 def applica(radice: Path) -> int:
     n = 0
-    for pagina in sorted(list(radice.glob('girrr/*.html')) + list(radice.glob('stadio/girrr/*.html'))):
+    for pagina in [radice / 'index.html'] + sorted(list(radice.glob('girrr/*.html')) + list(radice.glob('stadio/girrr/*.html'))):
+        if not pagina.exists():
+            continue
         t = pagina.read_text(encoding='utf-8')
         if 'assets/girrr-70.js' in t:
             continue
-        m = re.search(r'<script src="((?:\.\./)+)temi/evento-loader\.js[^"]*"[^>]*></script>', t)
+        m = re.search(r'<script src="((?:\.\./)*)temi/evento-loader\.js[^"]*"[^>]*></script>', t)
         if not m:
             print('Senza evento-loader, non toccata:', pagina.relative_to(radice))
             continue

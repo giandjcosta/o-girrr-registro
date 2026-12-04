@@ -1,5 +1,5 @@
 /* O Girrr · La «i» di ogni pagina (7.0, Claude, 3 dicembre 2026). Un cerchio fisso in basso a sinistra apre una scheda
-   breve: a cosa serve la pagina e cosa si può fare. La carica temi/evento-loader.js in tutte le pagine; pagine senza testo: niente «i» (la Curva ha già la sua nell'intestazione).
+   breve: a cosa serve la pagina e cosa si può fare. La carica assets/girrr-70.js in tutte le pagine; pagine senza testo: niente «i» (la Curva ha già la sua nell'intestazione).
    Testi provvisori, li rivede Grok (proposte/v70/testi/). Lega rossa e dritta, Stadio oro e arrotondato. */
 (function(){
  if(window.GIRRR_INFO)return;window.GIRRR_INFO=true;
@@ -56,6 +56,7 @@
  +'.gi li a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--girrr-linea,rgba(255,255,255,.18));color:var(--girrr-testo,#fbf6ec);text-decoration:none;font-size:13px;font-weight:700;position:relative}'
  +'.gi li a::after{content:"";position:absolute;inset:-4px 0}' /* area di tocco 44 px */
  +'.gi li a:hover,.gi li a:focus-visible{border-color:'+acc+';background:rgba(255,255,255,.08)}'
+ +'.gi-r{display:flex;flex-wrap:wrap;gap:8px}.gi .gi-guida{background:transparent;border:1px solid '+acc+';color:var(--girrr-testo,#fbf6ec)}'
  +'@media print{.gi-b{display:none}}';
  function metti(){
   if(!window.HTMLDialogElement||document.querySelector('.gi-b'))return;
@@ -63,9 +64,10 @@
   var b=document.createElement('button');b.type='button';b.className='gi-b';b.textContent='i';
   b.setAttribute('aria-label','Cos\'è questa pagina: '+t[0]);b.setAttribute('aria-haspopup','dialog');
   var d=document.createElement('dialog');d.className='gi';d.setAttribute('aria-labelledby','gi-titolo');
-  d.innerHTML='<div class="gi-in"><h2 id="gi-titolo"></h2><p></p><h3>Tutte le regole</h3><ul>'+REGOLE.map(function(r){return '<li><a href="'+r[0]+'">'+r[1]+'</a></li>'}).join('')+'</ul><button type="button" autofocus>Ho capito</button></div>';
+  d.innerHTML='<div class="gi-in"><h2 id="gi-titolo"></h2><p></p><h3>Tutte le regole</h3><ul>'+REGOLE.map(function(r){return '<li><a href="'+r[0]+'">'+r[1]+'</a></li>'}).join('')+'</ul><div class="gi-r"><button type="button" autofocus>Ho capito</button><button type="button" class="gi-guida">Rivedi la guida</button></div></div>';
   d.querySelector('h2').textContent=t[0];d.querySelector('p').textContent=t[1];
   d.querySelector('button').addEventListener('click',function(){d.close()});
+  d.querySelector('.gi-guida').addEventListener('click',function(){d.close();if(window.GIRRR_GUIDA_AVVIA)setTimeout(window.GIRRR_GUIDA_AVVIA,350)});
   d.addEventListener('click',function(e){if(e.target===d)d.close()});
   d.addEventListener('close',function(){b.focus({preventScroll:true})});
   d.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){d.close()})}); /* stessa pagina: chiude e va alla parte */
