@@ -24,6 +24,12 @@ prime storie, il secondo in mezzo, il terzo alla fine.
 | Lega | Baianá · Bakermat | Scelta da Gianluca |
 | Derby | Freed From Desire · Gala | Il coro da stadio |
 | Champions Cup | We Are the Champions · Queen | La Coppa |
+| Gol | Ô Neymar · Mc Jajau e Mc Rose da Treta | Funk brasiliano per 197 gol |
+| Curva | DtMF · Bad Bunny | «Debí tirar más fotos»: le foto della Curva |
+| Mercato | Power Trip · JENNIE | Da GTA VI |
+| Serie | We Will Rock You · Queen | Rock da stadio |
+| Vetta | Bigger · Burna Boy | Da GTA VI |
+| Finale | Starting From Zero · Justice e Michael McDonald | Da GTA VI: si riparte da zero |
 | Mariana Coneja | MONACO · Bad Bunny, The Final Countdown · Europe | La capolista che comanda, il conto alla rovescia per il titolo |
 | Grodah | Gasolina, Paint The Town Red · Doja Cat, La Copa de la Vida | Il Bomber; tre Derby su tre, la città colorata |
 | AFA SELECCION | Bzrp #52 · Bizarrap e Quevedo, Muchachos · La Mosca Tsé-Tsé | «Vamos muchachos» e lo 0-6 |
