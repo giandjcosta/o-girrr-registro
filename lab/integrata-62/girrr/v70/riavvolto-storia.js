@@ -5,6 +5,7 @@
    «Nuovo» sulla prima copertina finché non lo apri. Lega dritta e rossa, Stadio arrotondato e oro. */
 (function () {
   if (window.__girrrRiavvolto) return; window.__girrrRiavvolto = 1;
+  if (Date.now() >= Date.parse('2027-01-07T00:00:00+01:00')) return;   // nella Home fino al 6 gennaio compreso, ora italiana (Gianluca, 4 dicembre 2026); poi va via
   var io = document.currentScript, base = io && io.src ? io.src : location.href;
   var DOVE = new URL('../../../riavvolto/', base).href;   // shortcut: percorso del Lab; al rilascio sul sito va cambiato
   var stadio = /\/stadio\//.test(location.pathname);
@@ -12,7 +13,8 @@
   try { visto = localStorage.getItem('girrr-riavvolto-visto') === '1'; squadra = (JSON.parse(localStorage.getItem('fg') || '{}') || {}).team || ''; } catch (e) {}
   var acc = stadio ? 'var(--girrr-oro,#ffd166)' : 'var(--girrr-rosso,#d62839)';
   var ang = stadio ? '12px' : '4px 14px 14px 4px';
-  var css = '.rv-sezione{margin:0 0 16px;opacity:0;transform:translateY(6px);transition:opacity var(--girrr-cambio,.32s),transform var(--girrr-cambio,.32s)}.rv-sezione.su{opacity:1;transform:none}' +
+  var css = 'body[data-v53="home"] .wrap>.rv-sezione{order:1!important}' + /* le skin mettono in fondo i blocchi che non conoscono (order:20): il Riavvolto resta sotto l’avviso */
+    '.rv-sezione{margin:0 0 16px;opacity:0;transform:translateY(6px);transition:opacity var(--girrr-cambio,.32s),transform var(--girrr-cambio,.32s)}.rv-sezione.su{opacity:1;transform:none}' +
     '.rv-testa{display:flex;align-items:center;gap:12px;margin-bottom:10px;text-decoration:none;color:inherit}' +
     '.rv-icona{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:' + ang + ';background:#121016;overflow:hidden;' +
     'background-image:repeating-radial-gradient(circle at 50% 50%,rgba(205,245,100,.0) 0 7px,rgba(205,245,100,.55) 8px 9px,rgba(61,139,255,0) 10px 15px)}' +
