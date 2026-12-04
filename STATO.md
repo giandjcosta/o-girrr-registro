@@ -13,6 +13,14 @@ Aggiornato il 4 dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce p
 
 ## Voci recenti
 
+## 4 dicembre 2026 — ONLINE dentro la 6.10.1: The Blues Brothers ovunque, brani del Riavvolto a blocchi, ultima storia (Claude, «Vai» di Gianluca)
+- **Sito:** PR giandjcosta/o-fant-a-girrr#52, merge commit **`0f6515b`**. Indietro: `git revert -m 1 0f6515bb69c98bb4ff6f0fbb2c986aa583b12a3b` su `gh-pages`.
+- **The Blues Brothers** (Christian ha aggiunto la S su Leghe): il nome si mostrava già con `nomi.js` dal 9 novembre, ma il Riavvolto e la Moviola video non lo caricavano e `scripts/riepilogo.py` scriveva il nome vecchio. Ora tutti e tre mostrano «The Blues Brothers»; la chiave resta «The Blue brothers» (codici, Supabase, `data.json`). I riepiloghi archiviati delle giornate 6-13 restano come sono (li scrive il workflow).
+- **Riavvolto, brani:** le storie di un momento si dividono in blocchi di fila, uno per brano (prima andava a giro ogni due storie e alla quinta della Curva tornava DtMF).
+- **Riavvolto, ultima storia:** per 1,5 s dopo l'arrivo i bottoni «Da capo» e «Vai alla Home» non rispondono: un tocco a destra di troppo ripartiva da capo o tornava alla Home.
+- **Provato:** Chromium, tutte le storie a 320, 390 e 1280 senza squadra e con Grodah, The Blues Brothers e WOA (niente scorrimento laterale, nome vecchio mai, console pulita); tocco subito e dopo 2 s sull'ultima storia. Safari no.
+- **Da sistemare:** `prove/riavvolto/prova_riavvolto.js` aspetta i bottoni per scegliere la squadra, tolti quando la squadra è diventata quella del codice: va rifatta con `?squadra=` (nel Lab).
+
 ## 4 dicembre 2026 — ONLINE la 6.10.1 «La Curva resta dove la leggi» (Claude, «Vai» di Gianluca, correzione minore)
 - **Sito:** PR giandjcosta/o-fant-a-girrr#51, merge commit **`5dc1bf7`**. Release: https://github.com/giandjcosta/o-fant-a-girrr/releases/tag/v6.10.1. Indietro: `git revert -m 1 5dc1bf7cbf4de1563df18cc4f41b1729bfb91580` su `gh-pages`.
 - **Cosa:** nella Curva la pagina non salta più dopo un like, all'arrivo di cori nuovi o delle immagini (Safari non tiene ferma la pagina da solo): `girrr/v610/curva-ferma.js` in Lega e Stadio, anche nel Lab. Nel changelog anche i ritocchi del Riavvolto di oggi.
