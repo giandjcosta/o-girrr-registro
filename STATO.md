@@ -6,12 +6,17 @@ Aggiornato il 4 dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce p
 
 | | |
 |---|---|
-| **Versione online** | 6.10, si legge sempre in [`registro-stato.json`](registro-stato.json) e nelle [release del sito](https://github.com/giandjcosta/o-fant-a-girrr/releases) |
+| **Versione online** | 6.10.1, si legge sempre in [`registro-stato.json`](registro-stato.json) e nelle [release del sito](https://github.com/giandjcosta/o-fant-a-girrr/releases) |
 | **Ultima giornata chiusa** | 9ª di campionato e 5º turno di Champions Cup (1° dicembre 2026) |
 | **Prossima versione** | 7.0: effetti tra le pagine, Benvenuto, «i» con il menu unico delle Regole, Classifica viva e loghi più leggeri, in prova nel Lab (link nel README); poi menu e diretta «Parziale». Il tipo di aggiornamento lo conferma Gianluca prima del rilascio |
 | **Aperto** | Il database ammette 48 ore dalla prima apertura di un voto, la regola del 24 novembre vuole la chiusura al primo calcio d'inizio: in conflitto se il voto si apre in ritardo. Funzione `push-invia` di Supabase ancora a 1 ora (serve un «Vai» a parte). Safari e Firefox su telefono vero non provati |
 
 ## Voci recenti
+
+## 4 dicembre 2026 — ONLINE la 6.10.1 «La Curva resta dove la leggi» (Claude, «Vai» di Gianluca, correzione minore)
+- **Sito:** PR giandjcosta/o-fant-a-girrr#51, merge commit **`5dc1bf7`**. Release: https://github.com/giandjcosta/o-fant-a-girrr/releases/tag/v6.10.1. Indietro: `git revert -m 1 5dc1bf7cbf4de1563df18cc4f41b1729bfb91580` su `gh-pages`.
+- **Cosa:** nella Curva la pagina non salta più dopo un like, all'arrivo di cori nuovi o delle immagini (Safari non tiene ferma la pagina da solo): `girrr/v610/curva-ferma.js` in Lega e Stadio, anche nel Lab. Nel changelog anche i ritocchi del Riavvolto di oggi.
+- **Provato:** Chromium (copia e sito vero, Lega e Stadio, 320 px). Safari e iPhone veri no. Dettagli in `rilascio/r6101/RILASCIO.md`.
 
 ## 4 dicembre 2026 — ONLINE la 6.10 «La stagione riavvolta a storie» (Claude, «Vai» di Gianluca, aggiornamento medio)
 - **Sito:** PR giandjcosta/o-fant-a-girrr#45 unita su `gh-pages`, merge commit **`a8445fc`** (`a8445fc88e64eef379fbb1094cfe077aeac9e99b`). Release: https://github.com/giandjcosta/o-fant-a-girrr/releases/tag/v6.10
