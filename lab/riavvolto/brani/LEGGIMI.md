@@ -27,9 +27,9 @@ un'anteprima finisce parte la successiva, così non si ripete.
 | Gol | Gol · Sfera Ebbasta e Guè, Ô Neymar · Mc Jajau e Mc Rose da Treta | 197 gol, anche in funk brasiliano |
 | Curva | DtMF · Bad Bunny, Sorry Scusa Lo Siento · Pinguini Tattici Nucleari | Le foto della Curva, le scuse dopo gli sfottò |
 | Conferenze | Che fastidio! · Ditonellapiaga | Le polemiche in conferenza |
-| Mercato | Si Es Trucho Es Trucho · Axel Rulay, Farruko ed El Alfa, Power Trip · JENNIE (GTA VI) | Gli affari veri e quelli finti |
+| Mercato | Si Es Trucho Es Trucho · Axel Rulay, Farruko ed El Alfa | Gli affari veri e quelli finti |
 | Serie | We Will Rock You · Queen | Rock da stadio |
-| Vetta | Started From the Bottom · Drake, Bigger · Burna Boy (GTA VI) | Partiti dal basso, arrivati in cima |
+| Vetta | Started From the Bottom · Drake | Partiti dal basso, arrivati in cima |
 | Finale | Starting From Zero · Justice e Michael McDonald | Da GTA VI: si riparte da zero |
 | Mariana Coneja | MONACO · Bad Bunny, The Final Countdown · Europe | La capolista che comanda, il conto alla rovescia per il titolo |
 | Grodah | Gasolina, Paint The Town Red · Doja Cat, La Copa de la Vida | Il Bomber; tre Derby su tre, la città colorata |
