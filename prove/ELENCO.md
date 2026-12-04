@@ -138,5 +138,6 @@ Chi aggiunge una prova aggiunge la sua riga. Prima stesura generata dai commenti
 | `v70/foto/prova_copertura.py` | Sette casi in un repository git temporaneo: `copertura.py` ferma la prova delle foto quando una PR cambia una skin o una sorgente ufficiale ma non la copia del Lab (falso verde segnalato da ChatGPT). Anche nelle PR (`foto-qa.yml`). | 7.0 | In uso |
 | `v70/foto/candidato.py` | Claude, 3 dicembre 2026: copie «prima» e «dopo» di gh-pages con sorgenti ufficiali e skin del main e della PR, e pagine toccate da fotografare. | 7.0 | In uso |
 | `v70/foto/prova_candidato.py` | Claude, 3 dicembre 2026: prova di candidato.py con foto vere (5 casi). | 7.0 | In uso |
+| `riavvolto/prova_riavvolto.js` | Claude, 4 dicembre 2026: Girrr Riavvolto (`lab/riavvolto/`), tutte le schede a 320x568, 390x844 e 1280x800: niente fuori schermo, niente scorrimento laterale, console pulita. Ultima volta: 0 sbagliati. | Lab | In uso |
 
-Totale: 132 prove (25 in uso, 107 da verificare). Gli altri file di `prove/` sono dati di prova, risultati e registri.
+Totale: 133 prove (26 in uso, 107 da verificare). Gli altri file di `prove/` sono dati di prova, risultati e registri.

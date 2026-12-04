@@ -13,6 +13,13 @@ Aggiornato il 3 dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce p
 
 ## Voci recenti
 
+## 4 dicembre 2026 — Girrr Riavvolto, la stagione fin qui a schede (Claude, nel Lab)
+- **Richiesta di Gianluca:** un riepilogo della stagione fin qui da condividere, con lo stile e gli effetti dei riepiloghi musicali di fine anno e la grafica della lega.
+- **Nel Lab:** `lab/riavvolto/` (collegato dal Lab). 19 schede in 10 momenti: numeri, capolista e classifica, gol e goleade, record e Cucchiaio di legno, Derby (anche la sfida del Derby dell'Emma), Curva (79 messaggi, solo testi scritti dai ragazzi, senza parolacce né scommesse), mercato, conferenze stampa, Champions Cup, serie, riepilogo finale con «Condividi». Tocchi a destra e a sinistra, tieni premuto per la pausa, frecce della tastiera; «riduci movimento» rispettato.
+- **Dati:** `giro-di-boa.json` fino alla 9ª giornata; Curva, conferenze e Derby letti da Supabase in sola lettura e scritti nella pagina (non cambia con i nuovi messaggi).
+- **Brani:** un file per momento in `lab/riavvolto/brani/<momento>.mp3` (vedi `LEGGIMI.md`); finché mancano, si va avanti in silenzio. Titoli proposti a Gianluca in chat.
+- **Provato:** `prove/riavvolto/prova_riavvolto.js` 0 sbagliati (320x568, 390x844, 1280x800). **Non provato:** Safari, Firefox, telefoni veri, condivisione dal telefono, i caratteri Google (bloccati nella prova). Non va sul sito senza il «Vai».
+
 ## 4 dicembre 2026 — ONLINE la 6.9.6 «La tua grafica nello Spogliatoio» (Claude, «Vai» di Gianluca, correzione minore)
 - **Sito:** PR giandjcosta/o-fant-a-girrr#44 unita su `gh-pages`, merge commit **`dba95a1`** (`dba95a152d972992e37de1b3a6d8c58f8914d869`). Tornare indietro: `git revert -m 1 dba95a152d972992e37de1b3a6d8c58f8914d869` su `gh-pages`, poi `git revert` delle PR #184 e #186 su `main` del registro (altrimenti il Guardiano diventa rosso). Release: https://github.com/giandjcosta/o-fant-a-girrr/releases/tag/v6.9.6
 - **Cosa:** menu «Grafica» dello Spogliatoio sempre visibile con la regola della skin del momento (PR #184) e Quarti, Semi e Finale per intero nella skin Inverno (PR #186). 7 file del sito più `versioni.json`.

@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Girrr Riavvolto · Fin qui</title>
+<meta name="description" content="La stagione di O Fant A Girrr riavvolta: partite, Derby, Curva e mercato dopo 9 giornate.">
+<meta property="og:title" content="Girrr Riavvolto · Fin qui">
+<meta property="og:description" content="9 giornate, 45 partite, 197 gol. Riavvolgiamo il Girrr.">
+<meta name="theme-color" content="#0b0f1e">
+<link rel="icon" href="../integrata-62/assets/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Lobster&family=Inter:wght@500;800&display=swap" rel="stylesheet">
+<!-- Girrr Riavvolto (Claude, 4 dicembre 2026): il racconto della stagione fin qui, a schede come le storie.
+     Dati: giro-di-boa.json (fino alla 9ª giornata), Curva, conferenze e Derby di Supabase (solo testi scritti dai ragazzi).
+     Brani: un file per momento in brani/<momento>.mp3; se manca, la scheda va avanti in silenzio. -->
+<style>
+:root{--rosso:#d62839;--oro:#ffd166;--azzurro:#2f8fff;--notte:#0b0f1e;--verde:#1ed760;--viola:#7b2ff7;--rosa:#ff5fa2;--crema:#fff6e5;
+  --t:'Inter',system-ui,sans-serif;--n:'Anton',Impact,'Arial Narrow',sans-serif;--l:'Lobster',Georgia,cursive}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--notte);color:#fff;font-family:var(--t);overflow:hidden;-webkit-tap-highlight-color:transparent}
+.palco{position:relative;width:100%;max-width:480px;height:100dvh;margin:0 auto;overflow:hidden;background:var(--notte);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+@media (min-width:600px){.palco{height:min(100dvh,860px);top:50%;transform:translateY(-50%);border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.6)}}
+.barre{position:absolute;z-index:5;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;display:flex;gap:4px}
+.barre i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.barre i b{display:block;height:100%;width:0;background:#fff}
+.barre i.fatta b{width:100%}
+.testa{position:absolute;z-index:5;top:calc(max(10px,env(safe-area-inset-top)) + 12px);left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;font:800 12px var(--t);letter-spacing:.04em}
+.testa .logo{display:flex;align-items:center;gap:6px}
+.testa .logo img{width:22px;height:22px;border-radius:6px}
+.testa button{background:rgba(0,0,0,.25);color:#fff;border:0;border-radius:999px;width:34px;height:34px;font-size:15px;cursor:pointer}
+.testa .tasti{display:flex;gap:6px}
+.scheda{position:absolute;inset:0;padding:78px 24px 64px;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s;overflow:hidden}
+.scheda.su{opacity:1;visibility:visible;transition:opacity .45s ease}
+.scheda>*{position:relative;z-index:1}
+.brano{position:absolute;z-index:5;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));font:800 12px var(--t);display:none;align-items:center;gap:8px;opacity:.9}
+.brano.si{display:flex}
+.brano .eq{display:flex;gap:2px;align-items:flex-end;height:12px}
+.brano .eq i{width:3px;background:currentColor;animation:eq .8s ease-in-out infinite alternate}
+.brano .eq i:nth-child(2){animation-delay:-.3s}.brano .eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{from{height:3px}to{height:12px}}
+/* Forme che si muovono dietro il testo, come le copertine dei riepiloghi musicali */
+.forma{position:absolute;z-index:0;border-radius:50%;pointer-events:none}
+.su .forma{animation:gira 14s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.su .entra{animation:entra .7s cubic-bezier(.2,.9,.2,1.2) both}
+.su .entra:nth-child(2){animation-delay:.25s}.su .entra:nth-child(3){animation-delay:.5s}.su .entra:nth-child(4){animation-delay:.75s}.su .entra:nth-child(5){animation-delay:1s}.su .entra:nth-child(6){animation-delay:1.25s}
+@keyframes entra{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
+.su .zum{animation:zum 1s cubic-bezier(.2,.9,.2,1.3) .3s both}
+@keyframes zum{from{opacity:0;transform:scale(.3) rotate(-8deg)}to{opacity:1;transform:none}}
+.occhiello{font:800 13px var(--t);letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.titolo{font:400 clamp(38px,12vw,58px)/.95 var(--n);text-transform:uppercase;letter-spacing:.01em}
+.corsivo{font:400 clamp(28px,9vw,42px)/1.1 var(--l)}
+.numero{font:400 clamp(96px,38vw,190px)/.85 var(--n);letter-spacing:-.02em}
+.testo{font:500 clamp(16px,4.6vw,19px)/1.4 var(--t)}
+.testo b{font-weight:800}
+.piccolo{font:500 13px/1.4 var(--t);opacity:.8}
+.tre{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.tre div{background:rgba(0,0,0,.22);border-radius:14px;padding:12px 4px}
+.tre strong{display:block;font:400 clamp(34px,11vw,48px)/1 var(--n)}
+.tre span{font:800 11px var(--t);text-transform:uppercase;letter-spacing:.06em}
+.lista{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.lista li{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.2);border-radius:4px 14px 14px 4px;border-left:6px solid currentColor;padding:8px 12px;font:800 15px var(--t)}
+.lista li em{font:400 22px var(--n);font-style:normal;min-width:26px}
+.lista li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lista li small{font:400 20px var(--n)}
+.classifica li{padding:5px 10px;font-size:14px;position:relative;overflow:hidden}
+.classifica li .barra{position:absolute;inset:0 auto 0 0;background:rgba(255,255,255,.14);width:0;transition:width 1.2s cubic-bezier(.2,.9,.2,1)}
+.classifica li>*{position:relative}
+.post{background:var(--crema);color:#1a1a1a;border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.post .chi{font:800 12px var(--t);text-transform:uppercase;letter-spacing:.06em;color:var(--rosso);display:flex;justify-content:space-between;gap:8px}
+.post .chi time{color:#777;font-weight:500;text-transform:none;letter-spacing:0}
+.post p{font:500 clamp(16px,4.5vw,18px)/1.35 var(--t);margin-top:6px;white-space:pre-line}
+.post.risposta{margin-left:22px;background:#fff;border-radius:18px 18px 18px 4px}
+.post.storto{transform:rotate(-2deg)}.post.storto2{transform:rotate(1.5deg)}
+.su .post.storto{animation:entra .7s both}.su .post.storto2{animation:entra .7s .35s both}
+.risultato{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(0,0,0,.25);border-radius:16px;padding:12px 14px}
+.risultato span{font:800 14px/1.2 var(--t);flex:1;min-width:0}
+.risultato span:last-child{text-align:right}
+.risultato strong{font:400 40px/1 var(--n);white-space:nowrap}
+.bottone{appearance:none;border:0;border-radius:999px;padding:14px 22px;font:800 16px var(--t);cursor:pointer;background:#fff;color:var(--notte)}
+.bottone.vuoto{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.riga{display:flex;gap:10px;flex-wrap:wrap}
+.riepilogo{background:var(--notte);border-radius:22px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;border:3px solid var(--oro)}
+.riepilogo h3{grid-column:1/-1;font:400 26px/1 var(--l);color:var(--oro)}
+.riepilogo div small{display:block;font:800 10px var(--t);text-transform:uppercase;letter-spacing:.08em;opacity:.7}
+.riepilogo div b{font:400 20px/1.1 var(--n);text-transform:uppercase}
+.avviso{position:absolute;z-index:6;left:50%;bottom:70px;transform:translateX(-50%);background:#fff;color:var(--notte);font:800 13px var(--t);padding:10px 16px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none}
+.avviso.si{opacity:1}
+.pausa .su *{animation-play-state:paused!important}
+/* Telefoni bassi (iPhone SE): tutto più compatto, così nessuna scheda esce dallo schermo */
+@media (max-height:700px){
+  .scheda{padding:62px 18px 40px;gap:8px}
+  .post{padding:9px 12px;border-radius:14px}.post p{font-size:14px;margin-top:3px}.post .chi{font-size:10.5px}
+  .post.risposta{margin-left:16px}
+  .numero{font-size:clamp(76px,28vw,130px)}.titolo{font-size:clamp(32px,10vw,46px)}.testo{font-size:15px}
+  .classifica li{padding:3px 10px}.lista li em{font-size:18px}
+  .risultato{padding:8px 12px}.risultato strong{font-size:32px}
+}
+@media (prefers-reduced-motion:reduce){
+  .su .forma,.su .entra,.su .zum,.su .post.storto,.su .post.storto2,.brano .eq i{animation:none!important}
+  .scheda,.classifica li .barra{transition:none}
+}
+</style>
+</head>
+<body>
+<main class="palco" id="palco" aria-roledescription="storie" aria-label="Girrr Riavvolto">
+  <div class="barre" id="barre" aria-hidden="true"></div>
+  <div class="testa">
+    <span class="logo"><img src="../integrata-62/assets/favicon-64.png" alt="">Girrr Riavvolto</span>
+    <span class="tasti">
+      <button type="button" id="suono" aria-label="Musica accesa" aria-pressed="true">♪</button>
+      <button type="button" id="ferma" aria-label="Metti in pausa" aria-pressed="false">❚❚</button>
+    </span>
+  </div>
+
+  <!-- 1 · Apertura -->
+  <section class="scheda" data-momento="apertura" data-sfondo="#d62839" data-dura="0">
+    <i class="forma" style="width:420px;height:420px;right:-180px;top:-120px;background:conic-gradient(var(--oro),var(--rosa),var(--oro))"></i>
+    <i class="forma" style="width:260px;height:260px;left:-120px;bottom:-60px;border:28px solid var(--notte)"></i>
+    <p class="occhiello entra">O Fant A Girrr · Stagione 2026-27</p>
+    <h1 class="titolo entra">Riavvolgiamo<br>il Girrr</h1>
+    <p class="corsivo entra">Tutto quello che è successo fin qui.</p>
+    <p class="entra"><button type="button" class="bottone" id="parti">Tocca per partire ▶</button></p>
+    <p class="piccolo entra">Meglio con l'audio acceso.</p>
+  </section>
+
+  <!-- 2 · I numeri -->
+  <section class="scheda" data-momento="apertura" data-sfondo="#0b0f1e">
+    <i class="forma" style="width:520px;height:520px;left:-200px;top:-200px;background:radial-gradient(circle,var(--rosso) 0 30%,transparent 31% 45%,var(--rosso) 46% 52%,transparent 53%)"></i>
+    <p class="occhiello entra">Dopo 9 giornate</p>
+    <p class="numero entra" style="color:var(--oro)" data-conta="197">197</p>
+    <p class="titolo entra">Gol segnati</p>
+    <div class="tre entra"><div><strong>9</strong><span>Giornate</span></div><div><strong>45</strong><span>Partite</span></div><div><strong>4,4</strong><span>Gol a partita</span></div></div>
+    <p class="testo entra">E <b>11 pareggi</b>. Perché qui nessuno vuole perdere.</p>
+  </section>
+
+  <!-- 3 · La capolista -->
+  <section class="scheda" data-momento="vetta" data-sfondo="#ffd166" style="color:#1a1200">
+    <i class="forma" style="width:600px;height:600px;right:-300px;bottom:-260px;background:repeating-conic-gradient(var(--rosso) 0 10deg,transparent 10deg 20deg);opacity:.45"></i>
+    <p class="occhiello entra">In cima a tutti</p>
+    <h2 class="titolo zum">Mariana<br>Coneja</h2>
+    <p class="numero entra" style="color:var(--rosso)">19</p>
+    <p class="testo entra"><b>Punti in classifica.</b> 6 vittorie, 1 pareggio, 2 sconfitte. Tra le sorprese della stagione, ed è ancora lì davanti.</p>
+  </section>
+
+  <!-- 4 · La classifica -->
+  <section class="scheda" data-momento="vetta" data-sfondo="#d62839">
+    <p class="occhiello entra">La classifica dopo la 9ª</p>
+    <ol class="lista classifica entra" id="classifica"></ol>
+    <p class="piccolo entra">Grodah a un punto. AFA SELECCION e Oranje VC appaiate a 15.</p>
+  </section>
+
+  <!-- 5 · Miglior attacco -->
+  <section class="scheda" data-momento="gol" data-sfondo="#1ed760" style="color:#04210f">
+    <i class="forma" style="width:380px;height:380px;left:-140px;top:60px;border:40px dashed var(--notte);opacity:.25"></i>
+    <p class="occhiello entra">Miglior attacco</p>
+    <p class="numero entra">27</p>
+    <h2 class="titolo entra">Gol di Grodah</h2>
+    <p class="testo entra">Compresi i <b>7 rifilati al Real Madrink</b> in trasferta, alla 8ª giornata. Tre vittorie di fila tra la 4ª e la 6ª.</p>
+    <p class="piccolo entra">Miglior difesa: The Blue brothers, appena 14 gol subiti.</p>
+  </section>
+
+  <!-- 6 · Le goleade -->
+  <section class="scheda" data-momento="gol" data-sfondo="#0b0f1e">
+    <i class="forma" style="width:300px;height:300px;right:-90px;top:-40px;background:var(--verde)"></i>
+    <p class="occhiello entra">Le goleade</p>
+    <h2 class="titolo entra" style="color:var(--verde);font-size:clamp(30px,10vw,50px)">Pallottoliere</h2>
+    <div class="risultato entra"><span>Real Madrink</span><strong>2-7</strong><span>Grodah</span></div>
+    <div class="risultato entra"><span>stif dc</span><strong>1-7</strong><span>The Blue brothers</span></div>
+    <div class="risultato entra"><span>Atletico ma non troppo</span><strong>0-6</strong><span>AFA SELECCION</span></div>
+    <p class="piccolo entra">Le prime due nella stessa giornata, la 8ª.</p>
+  </section>
+
+  <!-- 7 · Record e Cucchiaio di legno -->
+  <section class="scheda" data-momento="gol" data-sfondo="#7b2ff7">
+    <i class="forma" style="width:460px;height:460px;left:-160px;bottom:-200px;background:conic-gradient(var(--rosa),var(--viola),var(--azzurro),var(--rosa))"></i>
+    <p class="occhiello entra">Il punteggio più alto</p>
+    <p class="numero entra" style="font-size:clamp(80px,30vw,150px)">99,5</p>
+    <p class="testo entra"><b>Fantapunti di Grodah</b> nel 2-7 al Real Madrink. Mezzo punto dalla tripla cifra.</p>
+    <p class="occhiello entra" style="margin-top:12px">Il Cucchiaio di legno</p>
+    <p class="testo entra"><b>57,5</b> · The Blue brothers nello 0-4 contro Grodah, alla 4ª. Il punteggio più basso fin qui.</p>
+  </section>
+
+  <!-- 8 · Derby -->
+  <section class="scheda" data-momento="derby" data-sfondo="#0b0f1e">
+    <i class="forma" style="width:560px;height:560px;right:-280px;top:-180px;background:repeating-linear-gradient(45deg,var(--rosso) 0 22px,transparent 22px 44px);border-radius:0"></i>
+    <p class="occhiello entra">Il Derby</p>
+    <p class="numero entra" style="color:var(--rosso)">8</p>
+    <h2 class="titolo entra">Derby giocati</h2>
+    <p class="testo entra"><b>37 gol</b>, un pareggio da 3-3 tra WOA e Apo team e una squadra che non ne sbaglia uno: <b>Grodah, 3 Derby su 3</b>.</p>
+  </section>
+
+  <!-- 9 · Derby dell'Emma e The Continental -->
+  <section class="scheda" data-momento="derby" data-sfondo="#d62839">
+    <p class="occhiello entra">La sfida lanciata</p>
+    <div class="post storto"><p class="chi">The Blue brothers → Oranje VC <time>Derby dell'Emma</time></p><p>«Bentornato, DJ: i posti in alto sono occupati, e il mio è già scelto.»</p></div>
+    <div class="risultato entra"><span>The Blue brothers</span><strong>3-0</strong><span>Oranje VC</span></div>
+    <p class="occhiello entra" style="margin-top:8px">The Continental</p>
+    <div class="risultato entra"><span>Oranje VC</span><strong>1-1</strong><span>Apo team</span></div>
+    <p class="piccolo entra">«Un pareggio amaro ma non troppo.» · Apo team</p>
+  </section>
+
+  <!-- 10 · La Curva in numeri -->
+  <section class="scheda" data-momento="curva" data-sfondo="#ff5fa2" style="color:#2a0014">
+    <i class="forma" style="width:340px;height:340px;right:-120px;bottom:-80px;background:var(--notte);opacity:.9"></i>
+    <p class="occhiello entra">La Curva</p>
+    <p class="numero entra">79</p>
+    <h2 class="titolo entra">Messaggi dei ragazzi</h2>
+    <p class="testo entra"><b>37 post</b>, <b>42 risposte</b> e <b>52 applausi</b>. La squadra più rumorosa? <b>Apo team</b>, 30 messaggi.</p>
+  </section>
+
+  <!-- 11 · La saga di Malen -->
+  <section class="scheda" data-momento="curva" data-sfondo="#2f8fff">
+    <p class="occhiello entra">La saga di Malen · In quattro giorni</p>
+    <div class="post storto"><p class="chi">The Blue brothers <time>11 ottobre</time></p><p>Daje Malen Dajeee</p></div>
+    <div class="post storto2"><p class="chi">The Blue brothers <time>12 ottobre</time></p><p>Non ho dormito la notte pensando a Bobby Malen</p></div>
+    <div class="post entra"><p class="chi">The Blue brothers <time>13 ottobre</time></p><p>Malen sei un flop? Zaniolo dove sei?!</p></div>
+    <div class="post risposta entra"><p class="chi">Apo team</p><p>Invecchiato male questo commento</p></div>
+  </section>
+
+  <!-- 12 · Rigori -->
+  <section class="scheda" data-momento="curva" data-sfondo="#ffd166" style="color:#1a1200">
+    <p class="occhiello entra">Dal dischetto</p>
+    <div class="post storto"><p class="chi">Apo team <time>19 ottobre</time></p><p>Questa giornata abbiamo sbagliato due rigori su tre, tra l'altro avevo detto a Kevin di farlo calciare a Zaccagni.
+P.S. La prossima giornata anche Zaccagni ne sbaglia uno</p></div>
+    <div class="post storto2"><p class="chi">Apo team <time>30 ottobre</time></p><p>Ho iniziato a dire ai ragazzi di non cadere più in area, quando l'arbitro fischia rigore finiamo solo per dare bonus ai portieri qua</p></div>
+    <div class="post risposta entra"><p class="chi">Oranje VC</p><p>La fortuna è cieca, ma la sfortuna ci vede benissimo</p></div>
+  </section>
+
+  <!-- 13 · Il meglio della Curva -->
+  <section class="scheda" data-momento="curva" data-sfondo="#0b0f1e">
+    <p class="occhiello entra">Il meglio della Curva</p>
+    <div class="post storto"><p class="chi">Oranje VC <time>12 ottobre</time></p><p>Il responsabile del kit giura fosse pronta già da settembre (Il responsabile dei kit ero io).</p></div>
+    <div class="post storto2"><p class="chi">The Blue brothers <time>15 ottobre</time></p><p>Cose strane successe oggi: nella stessa giornata segnano KoloMuani, il gigante di Brema Woltemade e Ghostalo Ramos</p></div>
+    <div class="post entra"><p class="chi">Apo team <time>3 novembre</time></p><p>Complimenti all'Orange VC per la partita.</p></div>
+    <div class="post risposta entra"><p class="chi">Oranje VC</p><p>@apo_team la mia squadra si chiama Oranje</p></div>
+  </section>
+
+  <!-- 14 · Mercato -->
+  <section class="scheda" data-momento="mercato" data-sfondo="#1ed760" style="color:#04210f">
+    <p class="occhiello entra">Calciomercato · La telenovela</p>
+    <div class="post storto"><p class="chi">Apo team <time>14 ottobre</time></p><p>Ufficiale: Davide Frattesi è ufficialmente sul mercato.</p></div>
+    <div class="post risposta entra"><p class="chi">Oranje VC</p><p>Oranje VC ufficialmente interessata.</p></div>
+    <div class="post entra"><p class="chi">Apo team <time>15 ottobre</time></p><p>Ceduti Frattesi e Mota, al loro posto entrano in squadra Mora e Raspadori. Hanno già superato le visite mediche.</p></div>
+    <div class="post risposta entra"><p class="chi">The Blue brothers</p><p>Visite mediche riproposte per Raspadori. A contratto firmato si viene a scoprire la rottura del crociato.</p></div>
+  </section>
+
+  <!-- 15 · Here we go -->
+  <section class="scheda" data-momento="mercato" data-sfondo="#0b0f1e">
+    <i class="forma" style="width:420px;height:420px;left:-160px;top:-120px;background:radial-gradient(circle,var(--verde) 0 40%,transparent 41%)"></i>
+    <h2 class="titolo zum" style="color:var(--verde)">Here<br>we go</h2>
+    <div class="post storto2"><p class="chi">The Blue brothers <time>24 novembre</time></p><p>Trattativa flash con il Real Madrink: ceduti Colpani e Che Adams, arrivano Moise Kean e Tommaso Baldanzi.</p></div>
+    <div class="post entra"><p class="chi">Apo team <time>9 novembre</time></p><p>Poco tempo fa stavamo per fare una trattativa: Esposito per Woltemade. Oggi è proprio il gigante di Brema a fare gol e condannarci… Ironia della sorte</p></div>
+  </section>
+
+  <!-- 16 · Conferenze stampa -->
+  <section class="scheda" data-momento="conferenze" data-sfondo="#7b2ff7">
+    <p class="occhiello entra">In conferenza stampa</p>
+    <h2 class="corsivo entra">Parole, parole, parole</h2>
+    <div class="post storto"><p class="chi">Oranje VC <time>4ª giornata</time></p><p>«Chi parla di obiettivi guardi la classifica.»</p></div>
+    <div class="post storto2"><p class="chi">Apo team <time>6ª giornata</time></p><p>«Se non dovessimo vincere questa giornata probabilmente salterà qualche testa.»</p></div>
+    <div class="post entra"><p class="chi">Oranje VC <time>8ª giornata</time></p><p>«Chi non crede in noi può restare a casa.»</p></div>
+  </section>
+
+  <!-- 17 · Champions Cup -->
+  <section class="scheda" data-momento="coppa" data-sfondo="#2f8fff">
+    <i class="forma" style="width:520px;height:520px;right:-240px;top:-160px;background:radial-gradient(circle,transparent 0 40%,#fff 41% 43%,transparent 44% 60%,#fff 61% 63%,transparent 64%)"></i>
+    <p class="occhiello entra">Champions Cup</p>
+    <h2 class="titolo entra">Imbattuta</h2>
+    <p class="corsivo entra">Mariana Coneja</p>
+    <div class="tre entra"><div><strong>3</strong><span>Vittorie</span></div><div><strong>1</strong><span>Pareggio</span></div><div><strong>12</strong><span>Gol fatti</span></div></div>
+    <p class="testo entra">Capolista in Campionato e in Coppa. Il Real Madrink, invece, in Coppa ha già pareggiato 3 volte su 4.</p>
+  </section>
+
+  <!-- 18 · Le serie -->
+  <section class="scheda" data-momento="serie" data-sfondo="#ffd166" style="color:#1a1200">
+    <p class="occhiello entra">Le serie</p>
+    <ul class="lista entra" style="color:#1a1200">
+      <li><em>4</em><span>Mariana Coneja · Imbattuta dalla 1ª alla 4ª</span></li>
+      <li><em>4</em><span>Oranje VC · Imbattuta dalla 6ª alla 9ª</span></li>
+      <li><em>3</em><span>Grodah · Vittorie di fila</span></li>
+      <li><em>2</em><span>The Blue brothers · Vittorie alla 8ª e alla 9ª</span></li>
+    </ul>
+    <div class="post storto2"><p class="chi">Apo team <time>7ª giornata</time></p><p>«Noi ci crediamo e non molliamo.»</p></div>
+  </section>
+
+  <!-- 19 · Finale -->
+  <section class="scheda" data-momento="finale" data-sfondo="#d62839" data-dura="0">
+    <i class="forma" style="width:480px;height:480px;left:-220px;bottom:-240px;background:conic-gradient(var(--oro),var(--rosa),var(--oro))"></i>
+    <div class="riepilogo zum">
+      <h3>Il Girrr fin qui</h3>
+      <div><small>Capolista</small><b>Mariana Coneja</b></div>
+      <div><small>Miglior attacco</small><b>Grodah · 27</b></div>
+      <div><small>Miglior difesa</small><b>Blue brothers · 14</b></div>
+      <div><small>Re del Derby</small><b>Grodah · 3 su 3</b></div>
+      <div><small>Goleada</small><b>2-7 · 8ª giornata</b></div>
+      <div><small>Curva</small><b>79 messaggi</b></div>
+    </div>
+    <p class="corsivo entra">Ci vediamo alla 10ª.</p>
+    <div class="riga entra"><button type="button" class="bottone" id="condividi">Condividi</button><button type="button" class="bottone vuoto" id="ancora">Da capo</button></div>
+  </section>
+
+  <p class="brano" id="brano" aria-live="polite"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="brano-nome"></span></p>
+  <p class="avviso" id="avviso" role="status"></p>
+</main>
+<script>
+(function () {
+  'use strict';
+  // Classifica dopo la 9ª giornata (giro-di-boa.json, periodo «Fino ad ora»).
+  var CLASSIFICA = [['Mariana Coneja', 19], ['Grodah', 18], ['AFA SELECCION', 15], ['Oranje VC', 15], ['stif dc', 14], ['The Blue brothers', 14], ['Real Madrink', 10], ['Apo team', 7], ['Atletico ma non troppo', 7], ['WOA', 5]];
+  // Un brano per momento: file in brani/<momento>.mp3, «da» = secondo da cui parte la parte scelta. Il nome si vede solo se il file c'è.
+  var BRANI = {
+    apertura: { nome: '', da: 0 }, vetta: { nome: '', da: 0 }, gol: { nome: '', da: 0 }, derby: { nome: '', da: 0 },
+    curva: { nome: '', da: 0 }, mercato: { nome: '', da: 0 }, conferenze: { nome: '', da: 0 }, coppa: { nome: '', da: 0 },
+    serie: { nome: '', da: 0 }, finale: { nome: '', da: 0 }
+  };
+  var DURATA = 7000;
+  var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var palco = document.getElementById('palco'), schede = [].slice.call(palco.querySelectorAll('.scheda'));
+  var barre = document.getElementById('barre'), brano = document.getElementById('brano'), branoNome = document.getElementById('brano-nome');
+  var ol = document.getElementById('classifica');
+  CLASSIFICA.forEach(function (r, i) {
+    var li = document.createElement('li');
+    li.innerHTML = '<i class="barra" data-w="' + Math.round(r[1] / 19 * 100) + '"></i><em></em><span></span><small></small>';
+    li.querySelector('em').textContent = i + 1; li.querySelector('span').textContent = r[0]; li.querySelector('small').textContent = r[1];
+    ol.appendChild(li);
+  });
+  schede.forEach(function () { var i = document.createElement('i'); i.appendChild(document.createElement('b')); barre.appendChild(i); });
+  var ora = -1, t0 = 0, fermo = false, partito = false, muto = false, audio = null, momento = '', raf = 0, resto = 0;
+  try { muto = localStorage.getItem('riavvolto-muto') === '1'; } catch (e) {}
+  var bSuono = document.getElementById('suono'), bFerma = document.getElementById('ferma');
+  function segnaSuono() { bSuono.textContent = muto ? '✕' : '♪'; bSuono.setAttribute('aria-pressed', String(!muto)); bSuono.setAttribute('aria-label', muto ? 'Musica spenta' : 'Musica accesa'); }
+  segnaSuono();
+
+  function musica(m) {
+    if (m === momento) return;
+    momento = m;
+    var vecchio = audio; audio = null;
+    if (vecchio) sfuma(vecchio, 0, function () { vecchio.pause(); });
+    brano.classList.remove('si');
+    if (!partito || muto || !BRANI[m]) return;
+    var a = new Audio('brani/' + m + '.mp3'); a.loop = true; a.volume = 0; a.preload = 'auto';
+    a.addEventListener('loadedmetadata', function () { try { a.currentTime = BRANI[m].da || 0; } catch (e) {} });
+    a.addEventListener('playing', function () { if (audio === a && BRANI[m].nome) { branoNome.textContent = BRANI[m].nome; brano.classList.add('si'); } });
+    a.addEventListener('error', function () { /* brano non ancora caricato: si va avanti in silenzio */ });
+    audio = a;
+    var p = a.play(); if (p && p.catch) p.catch(function () {});
+    sfuma(a, 1);
+  }
+  function sfuma(a, verso, fatto) {
+    var da = a.volume, inizio = performance.now(), d = 600;
+    (function passo(n) { var k = Math.min(1, (n - inizio) / d); try { a.volume = da + (verso - da) * k; } catch (e) {} if (k < 1) requestAnimationFrame(passo); else if (fatto) fatto(); })(inizio);
+  }
+
+  function vai(n) {
+    if (n < 0) n = 0;
+    if (n >= schede.length) n = schede.length - 1;
+    if (ora >= 0) schede[ora].classList.remove('su');
+    ora = n;
+    var s = schede[n];
+    // Riparte l'animazione anche quando si torna indietro
+    s.style.display = 'none'; void s.offsetWidth; s.style.display = '';
+    s.classList.add('su');
+    palco.style.background = s.dataset.sfondo;
+    [].forEach.call(barre.children, function (b, i) { b.classList.toggle('fatta', i < n); b.firstChild.style.width = i < n ? '100%' : '0'; });
+    if (s.querySelector('#classifica')) setTimeout(function () { [].forEach.call(ol.querySelectorAll('.barra'), function (b) { b.style.width = b.dataset.w + '%'; }); }, calmo ? 0 : 300);
+    else [].forEach.call(ol.querySelectorAll('.barra'), function (b) { b.style.width = '0'; });
+    var c = s.querySelector('[data-conta]'); if (c && !calmo) conta(c);
+    musica(s.dataset.momento);
+    t0 = performance.now(); resto = 0;
+  }
+  function conta(el) {
+    var fine = +el.dataset.conta, inizio = performance.now();
+    (function passo(n) { var k = Math.min(1, (n - inizio) / 1400); el.textContent = Math.round(fine * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(passo); })(inizio);
+  }
+  function ciclo(n) {
+    raf = requestAnimationFrame(ciclo);
+    if (ora < 0 || fermo || !partito) return;
+    var s = schede[ora], dura = s.dataset.dura === '0' ? 0 : DURATA;
+    var b = barre.children[ora].firstChild;
+    if (!dura) { b.style.width = '100%'; return; }
+    var k = Math.min(1, (n - t0) / dura);
+    b.style.width = (k * 100) + '%';
+    if (k >= 1 && ora < schede.length - 1) vai(ora + 1);
+  }
+  function pausa(si) {
+    if (si === fermo) return;
+    fermo = si;
+    if (si) resto = performance.now() - t0; else t0 = performance.now() - resto;
+    palco.classList.toggle('pausa', si);
+    bFerma.textContent = si ? '▶' : '❚❚'; bFerma.setAttribute('aria-pressed', String(si)); bFerma.setAttribute('aria-label', si ? 'Riprendi' : 'Metti in pausa');
+    if (audio) { if (si) audio.pause(); else { var p = audio.play(); if (p && p.catch) p.catch(function () {}); } }
+  }
+  function parti() { partito = true; momento = ''; vai(1); }
+
+  // Tocchi: destra avanti, sinistra indietro, tenere premuto mette in pausa.
+  var giu = 0, tenuto = false, timer = 0;
+  palco.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('button')) return;
+    giu = performance.now(); tenuto = false;
+    timer = setTimeout(function () { tenuto = true; pausa(true); }, 250);
+  });
+  palco.addEventListener('pointerup', function (e) {
+    if (e.target.closest('button')) return;
+    clearTimeout(timer);
+    if (tenuto) { pausa(false); return; }
+    if (!partito) { parti(); return; }
+    var r = palco.getBoundingClientRect();
+    vai(e.clientX - r.left < r.width / 3 ? ora - 1 : ora + 1);
+  });
+  palco.addEventListener('pointercancel', function () { clearTimeout(timer); if (tenuto) pausa(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { if (!partito) parti(); else vai(ora + 1); }
+    else if (e.key === 'ArrowLeft') vai(ora - 1);
+    else if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); pausa(!fermo); }
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) pausa(true); });
+  document.getElementById('parti').addEventListener('click', parti);
+  bFerma.addEventListener('click', function () { pausa(!fermo); });
+  bSuono.addEventListener('click', function () {
+    muto = !muto; segnaSuono();
+    try { localStorage.setItem('riavvolto-muto', muto ? '1' : '0'); } catch (e) {}
+    var m = momento; momento = ''; if (muto) { if (audio) { audio.pause(); audio = null; } brano.classList.remove('si'); } else musica(m);
+  });
+  document.getElementById('ancora').addEventListener('click', function () { momento = ''; vai(1); });
+  var avviso = document.getElementById('avviso');
+  function dici(t) { avviso.textContent = t; avviso.classList.add('si'); setTimeout(function () { avviso.classList.remove('si'); }, 2200); }
+  document.getElementById('condividi').addEventListener('click', function () {
+    var dati = { title: 'Girrr Riavvolto · Fin qui', text: 'Il Girrr fin qui: 9 giornate, 197 gol, Mariana Coneja in vetta. Riavvolgiamolo!', url: location.href.split('#')[0] };
+    if (navigator.share) { navigator.share(dati).catch(function () {}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(dati.url).then(function () { dici('Link copiato'); }, function () { dici(dati.url); });
+    else dici(dati.url);
+  });
+  vai(0);
+  requestAnimationFrame(ciclo);
+})();
+</script>
+</body>
+</html>
