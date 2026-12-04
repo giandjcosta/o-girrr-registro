@@ -91,6 +91,7 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
 .anno{background:linear-gradient(90deg,var(--lime),#6ef0a2);-webkit-background-clip:text;background-clip:text;color:transparent}
 .titolo{font:900 clamp(26px,8.4vw,40px)/1.02 var(--w);letter-spacing:-.025em;overflow-wrap:anywhere}
 .corsivo{font:400 clamp(28px,9vw,42px)/1.1 var(--l)}
+.voce{font:400 clamp(24px,7vw,32px)/1.25 var(--l);letter-spacing:.01em}   /* la frase di commento della storia: corsivo grande e largo, per leggerlo bene (Gianluca, 4 dicembre) */
 .numero{font:900 clamp(78px,26vw,138px)/.95 var(--w);letter-spacing:-.05em}
 .numero.medio{font-size:clamp(64px,21vw,112px)}
 .luce{color:var(--lime);text-shadow:0 0 28px rgba(205,245,100,.55),0 0 2px rgba(205,245,100,.9)}
@@ -376,9 +377,9 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
         vola(A + 'scudo-coppa.png', 'width:120px;left:-14px;top:84px', -14) + vola('../integrata-62/girrr/albo-alloro.png', 'width:150px;right:-20px;top:96px', 10) +
         vola(A + 'stagione-campionato.png', 'width:120px;left:6px;bottom:40px', -8) + vola(A + 'logo-tv-girrr-sport-live.png', 'width:160px;right:-10px;bottom:76px', 6) +
         '<h2 class="largo entra" style="color:#b9a6ff">Tra te e il Fantacalcio c\'è intesa</h2>' +
-        '<p class="testo entra" style="color:#b9a6ff">Quindi, com\'è andata fin qui?</p>' },
+        '<p class="voce entra" style="color:#b9a6ff">Quindi, com\'è andata fin qui?</p>' },
       { m: 'apertura', bg: '#0f0f12', centro: 1, h: aura('#1ed760', '#3d8bff', '#d62839') +
-        '<p class="largo entra luce" style="font-size:clamp(20px,6vw,28px)">Che stagione!</p>' +
+        '<p class="voce entra luce">Che stagione!</p>' +
         '<p class="numero luce entra" data-conta="' + g.gol + '">' + g.gol + '</p><p class="largo entra luce">gol segnati</p>' +
         '<div class="tre entra" style="width:100%"><div><strong>' + g.giornate + '</strong><span>Giornate</span></div><div><strong>' + g.partite + '</strong><span>Partite</span></div><div><strong>' + media + '</strong><span>Gol a partita</span></div></div>' +
         '<p class="testo entra">E <b>' + g.pareggi + ' pareggi</b>. Perché qui nessuno vuole perdere.</p>' },
@@ -402,7 +403,7 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
         ga.map(function (p) { return risultato(p); }).join('') +
         '<p class="piccolo entra">In tutta la lega: ' + g.gol + ' gol, ' + media + ' a partita.</p>' },
       { m: 'gol', bg: '#140a1f', centro: 1, h: aura('#7b2ff7', '#f573a0', '#3d8bff') +
-        '<p class="largo entra" style="color:#e6c8ff;font-size:clamp(18px,5.4vw,24px)">Meraviglioso!</p>' +
+        '<p class="voce entra" style="color:#e6c8ff">Meraviglioso!</p>' +
         '<p class="numero medio luce entra">' + num(alto.fantapunti) + '</p><p class="largo entra luce" style="font-size:clamp(18px,5.4vw,24px)">Fantapunti in una partita</p>' +
         '<p class="testo entra"><b>' + e(alto.squadra) + '</b> nel ' + e(alto.risultato) + ' tra ' + e(alto.casa) + ' e ' + e(alto.trasferta) + ', alla ' + alto.giornata + 'ª.' + (alto.fantapunti >= 95 && alto.fantapunti < 100 ? ' A un passo dalla tripla cifra.' : '') + '</p>' +
         '<p class="piccolo entra">Il Cucchiaio di legno: ' + num(basso.fantapunti) + ', ' + e(basso.squadra) + ' alla ' + basso.giornata + 'ª.</p>' },
@@ -481,7 +482,7 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
         '<div><h4>Top partite</h4><ol>' + ga.concat([alto]).slice(0, 4).map(function (p, i) { return '<li><b>' + (i + 1) + '</b>' + e(p.risultato) + ' · ' + p.giornata + 'ª</li>'; }).join('') + '<li><b>5</b>Derby 3-3 · 2ª</li></ol></div>' +
         '<div><h4>Gol segnati</h4><p class="grande luce">' + g.gol + '</p></div><div><h4>Capolista</h4><p class="grande" style="color:var(--oro)">' + e(g.capolista) + '</p></div>' +
         '<p class="firma"><img src="' + A + 'scudo-lega.png" alt="">O Fant A Girrr<span>Riavvolto 2026</span></p></div>' +
-        '<p class="largo entra senza-foto" style="color:#15110a;text-align:center">E adesso tocca a te.</p>' },
+        '<p class="voce entra senza-foto" style="color:#15110a;text-align:center">E adesso tocca a te.</p>' },
       { m: 'tuo', bg: '#0f0f12', fermo: 1, scegli: 1, h: aura('#7b2ff7', '#1ed760') +
         '<p class="occhiello entra" style="color:var(--lime)">Il tuo Girrr</p><h2 class="titolo entra">Scegli la tua squadra</h2>' +
         '<div class="squadre entra">' + cl.map(function (r) { return '<button type="button" data-squadra="' + e(r[0]) + '" aria-pressed="' + (r[0] === squadra) + '">' + stemma(r[0]) + '<span>' + e(r[0]) + '</span></button>'; }).join('') + '</div>' }
@@ -513,7 +514,7 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
         '<p class="occhiello entra" style="color:var(--lime)">La più bella</p>' + (vl ? risultato(vl, t) + '<p class="piccolo entra">' + vl.giornata + 'ª giornata · ' + num(vl.fantapunti) + ' Fantapunti</p>' : '<p class="testo entra">La prima vittoria è ancora da festeggiare.</p>') +
         '<p class="occhiello entra" style="color:#ff9aa6;margin-top:10px">La più dura</p>' + (sp ? risultato(sp, t) + '<p class="piccolo entra">' + sp.giornata + 'ª giornata. Archiviata.</p>' : '<p class="testo entra">Ancora nessuna sconfitta. Complimenti.</p>') },
       { m: 'tuo', bg: '#0f0f12', h: aura('#1ed760', '#3d8bff') +
-        '<p class="largo entra luce" style="font-size:clamp(18px,5.4vw,24px)">In media</p>' +
+        '<p class="voce entra luce">In media</p>' +
         '<p class="numero medio luce entra">' + num(s.media) + '</p><p class="testo entra"><b>Fantapunti a giornata</b>, ' + s.media_posto + 'ª della lega.</p>' +
         top([['Top di giornata', s.migliore.length ? volte(s.migliore.length) : 'Mai'],
           ['Cucchiaio', s.cucchiaio.length ? volte(s.cucchiaio.length) : 'Mai'],
