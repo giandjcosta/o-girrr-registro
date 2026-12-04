@@ -13,11 +13,16 @@ Aggiornato il 3 dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce p
 
 ## Voci recenti
 
-## 4 dicembre 2026 — Girrr Riavvolto, la stagione fin qui a schede (Claude, nel Lab)
+## 4 dicembre 2026 — Girrr Riavvolto: storia nella Home, condivisione e un brano per squadra (Claude, nel Lab)
+- **Richiesta di Gianluca (4 dicembre):** un brano comune per la parte della lega e uno diverso per ogni squadra; aprirlo come una storia; condividere la singola storia o tutto il Riavvolto in 1-2 immagini.
+- **Home del Lab (Lega e Stadio), come su Spotify (Gianluca, 4 dicembre: in Home, in cima):** `lab/integrata-62/girrr/v70/riavvolto-storia.js`, «Il tuo Riavvolto 2026» sotto l'avviso della versione (che resta sempre il primo blocco) con tre copertine in una fila che scorre solo di lato (`.rv-fila` aggiunta alla regola di `evento-loader.js`, nelle due copie): Le tue storie, la tua squadra (`?parte=tua`), In breve (`?parte=breve`). Si apre già sulla squadra di chi è entrato con il codice (solo il nome). «Nuovo» finché non lo apri. Il percorso punta al Lab: al rilascio va cambiato.
+- **Post in Curva quando esce:** bozza in `lab/riavvolto/post-curva.md`, da pubblicare con il «Vai» di Gianluca il giorno del rilascio.
+- **Condividere:** «Condividi la storia» fa l'immagine 1080x1920 della scheda che vedi (disegnata nel telefono, come «Condividi come immagine», nessuna libreria); «In breve» manda due immagini, il riepilogo della lega e la cartolina della tua squadra.
+- **Brani:** `brani/lega.mp3` e un file per squadra (`brani/LEGGIMI.md`, con le proposte). Senza riga in `BRANI` si va avanti in silenzio e non si chiede il file.
+
 - **Richiesta di Gianluca:** un riepilogo della stagione fin qui da condividere, con lo stile e gli effetti dei riepiloghi musicali di fine anno e la grafica della lega.
 - **Nel Lab:** `lab/riavvolto/` (collegato dal Lab), grafica alla Wrapped 2026 (sfondo scuro con aloni, numeri giganti, cornici a stella, liste numerate, carte inclinate) con stemmi e loghi della lega. Circa 23 schede della lega (numeri, capolista, classifica, attacco, goleade, 99,5 e Cucchiaio, Derby, Curva con testi e foto dei ragazzi, mercato, «Here we go», conferenze, 8 numeri del Giornale, Champions Cup, serie, riepilogo) e poi 7 schede per la squadra scelta: posizione, giocatori top, partite, media, Curva, tipo di allenatore, riepilogo con «Salva l'immagine» (PNG 1080x1920).
 - **Dati:** `lab/riavvolto/genera.py` li legge dai file pubblicati del sito e scrive `dati.json` (con controlli di coerenza); dopo una nuova giornata si rilancia. Testi della Curva e tipi di allenatore scritti a mano in `index.html`. Foto della Curva in `lab/riavvolto/foto/` (escluse una schermata di Instagram e una banconota).
-- **Brani:** un file per momento in `lab/riavvolto/brani/<momento>.mp3` (vedi `LEGGIMI.md`); finché mancano, si va avanti in silenzio. Gianluca li manda in chat.
 - **Provato:** `prove/riavvolto/prova_riavvolto.js` 0 sbagliati (lega e 10 squadre a 390x844, 5 squadre a 320x568 e 1280x800, PNG di tutte le squadre). **Non provato:** Safari, Firefox, telefoni veri, condivisione dal telefono. Non va sul sito senza il «Vai».
 
 ## 4 dicembre 2026 — «Riapri dove eri» nell'app, nel Lab (Claude)

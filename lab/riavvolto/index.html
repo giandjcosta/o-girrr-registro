@@ -17,7 +17,8 @@
      musicali di fine anno, con scudi, loghi, Giornale e colori della lega (rosso Lega, oro Stadio, azzurro Champions Cup).
      Numeri: dati.json, scritto da genera.py dai file pubblicati del sito (mai a mano).
      Testi e foto della Curva, delle conferenze e dei Derby: dei ragazzi (Supabase, sola lettura), scelti a mano qui sotto.
-     Brani: un file per momento in brani/<momento>.mp3; se manca, la scheda va avanti in silenzio. -->
+     Brani (Gianluca, 4 dicembre): uno per la parte della lega e uno per ogni squadra nella sua parte, in brani/<nome>.mp3
+     (vedi brani/LEGGIMI.md); si suona solo un brano scritto in BRANI. -->
 <style>
 :root{--rosso:#d62839;--oro:#ffd166;--azzurro:#3d8bff;--notte:#121016;--lime:#cdf564;--viola:#7b2ff7;--rosa:#f573a0;--arancio:#ff8a1f;--ciano:#4cd7f6;--crema:#fff6e5;
   --t:'Inter',system-ui,sans-serif;--w:'Unbounded','Arial Black',system-ui,sans-serif;--n:'Anton',Impact,'Arial Narrow',sans-serif;--l:'Lobster',Georgia,cursive}
@@ -47,7 +48,8 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
 .scheda>*{position:relative;z-index:2}
 .scheda.chiara{color:#15110a}
 .centro{text-align:center;align-items:center}
-.piede{position:absolute;z-index:6;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
+.piede{position:absolute;z-index:6;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px;pointer-events:none}
+.piede button+button{background:rgba(0,0,0,.45);color:#fff;box-shadow:inset 0 0 0 2px #fff;backdrop-filter:blur(8px)}
 .piede button{pointer-events:auto;border:0;border-radius:999px;background:#fff;color:#121016;font:800 14px var(--t);padding:11px 20px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 /* Aure al neon che respirano dietro le schede */
 .aura{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
@@ -145,7 +147,7 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
 .mazzo::after{background:var(--oro);transform:rotate(4deg)}
 .tipo{background:var(--rosa);color:#15110a;border-radius:24px;padding:20px 18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 .tipo .titolo{font-size:clamp(24px,7.6vw,34px);margin-top:4px}
-.tipo p{font:500 15px/1.4 var(--t);margin-top:8px}
+.tipo p:not(.titolo){font:500 15px/1.4 var(--t);margin-top:8px}
 .pillole{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
 .pillole span{border:2px solid #15110a;border-radius:999px;padding:3px 10px;font:800 12px var(--t)}
 .squadre{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -177,7 +179,7 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
   .risultato{padding:7px 12px}.risultato strong{font-size:24px}
   .tre div{padding:7px 4px}.tre strong{font-size:24px}.squadre button{padding:5px 6px}.stemma{width:28px;height:28px;font-size:13px}
   .scoppio{width:min(46vw,180px)}.collage{height:min(48vh,300px)}.copertine{height:min(40vh,240px)}
-  .finale{padding:12px;gap:6px 12px}.finale .scoppio{width:96px}.finale ol{font-size:12px;line-height:1.35}.tipo{padding:14px}.tipo p{font-size:14px}
+  .finale{padding:12px;gap:6px 12px}.finale .scoppio{width:96px}.finale ol{font-size:12px;line-height:1.35}.tipo{padding:14px}.tipo p:not(.titolo){font-size:14px}
   .piede button{padding:8px 16px;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -198,18 +200,17 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
     </span>
   </div>
   <div id="schede"></div>
-  <div class="piede" id="piede" hidden><button type="button" data-azione="condividi">Condividi questa storia</button></div>
+  <div class="piede" id="piede" hidden><button type="button" data-azione="storia">Condividi la storia</button><button type="button" data-azione="breve">In breve</button></div>
   <p class="avviso" id="avviso" role="status"></p>
 </main>
 <script>
 (function () {
   'use strict';
-  // Un brano per momento: file in brani/<momento>.mp3; «nome» = «Titolo · Artista», «da» = secondo da cui parte la parte scelta.
-  // Il nome si vede solo quando il brano suona davvero.
+  // Un brano per la lega e uno per ogni squadra (Gianluca, 4 dicembre): file brani/<nome in minuscolo>.mp3,
+  // per esempio brani/lega.mp3 e brani/the-blue-brothers.mp3. «nome» = «Titolo · Artista», «da» = secondo da cui partire.
+  // Finché un brano non è scritto qui, quella parte va avanti in silenzio (nessun file chiesto al server).
   var BRANI = {
-    apertura: { nome: '', da: 0 }, vetta: { nome: '', da: 0 }, gol: { nome: '', da: 0 }, derby: { nome: '', da: 0 },
-    curva: { nome: '', da: 0 }, mercato: { nome: '', da: 0 }, conferenze: { nome: '', da: 0 }, coppa: { nome: '', da: 0 },
-    serie: { nome: '', da: 0 }, finale: { nome: '', da: 0 }, tuo: { nome: '', da: 0 }
+    // 'lega': { nome: '30°C · ANNA', da: 0 },
   };
   var A = '../integrata-62/assets/loghi/', G = '../integrata-62/riepiloghi/copertine/';
   // Testi scritti dai ragazzi in Curva e in conferenza (Supabase, letti il 4 dicembre 2026). Niente parolacce né scommesse.
@@ -251,6 +252,7 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
 
   function e(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function num(x) { return Number(x).toLocaleString('it-IT', { maximumFractionDigits: 1 }); }
+  function slug(t) { return String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function volte(n) { return n === 1 ? '1 volta' : n + ' volte'; }
   function colore(t) { return COLORI[Object.keys(D.squadre).sort().indexOf(t) % COLORI.length]; }
   function iniziali(t) { var p = t.replace(/[^A-Za-zÀ-ÿ ]/g, '').split(/\s+/).filter(Boolean); return (p.length > 1 ? p[0][0] + p[1][0] : p[0].slice(0, 2)).toUpperCase(); }
@@ -411,7 +413,7 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
         '<div><h4>Top partite</h4><ol>' + ga.concat([alto]).slice(0, 4).map(function (p, i) { return '<li><b>' + (i + 1) + '</b>' + e(p.risultato) + ' · ' + p.giornata + 'ª</li>'; }).join('') + '<li><b>5</b>Derby 3-3 · 2ª</li></ol></div>' +
         '<div><h4>Gol segnati</h4><p class="grande luce">' + g.gol + '</p></div><div><h4>Capolista</h4><p class="grande" style="color:var(--oro)">' + e(g.capolista) + '</p></div>' +
         '<p class="firma"><img src="' + A + 'scudo-lega.png" alt="">O Fant A Girrr<span>Riavvolto 2026</span></p></div>' +
-        '<p class="largo entra" style="color:#15110a;text-align:center">E adesso tocca a te.</p>' },
+        '<p class="largo entra senza-foto" style="color:#15110a;text-align:center">E adesso tocca a te.</p>' },
       { m: 'tuo', bg: '#0f0f12', fermo: 1, scegli: 1, h: aura('#7b2ff7', '#1ed760') +
         '<p class="occhiello entra" style="color:var(--lime)">Il tuo Girrr</p><h2 class="titolo entra">Scegli la tua squadra</h2>' +
         '<div class="squadre entra">' + cl.map(function (r) { return '<button type="button" data-squadra="' + e(r[0]) + '" aria-pressed="' + (r[0] === squadra) + '">' + stemma(r[0]) + '<span>' + e(r[0]) + '</span></button>'; }).join('') + '</div>' }
@@ -461,10 +463,10 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
       { m: 'finale', bg: col, chiara: !!CHIARI[col], fermo: 1, h: aura('#ffffff', '#7b2ff7') +
         '<div class="finale zum">' + scoppio(dentro, '#7b2ff7', '#ff8a1f', '#e6f53c') +
         '<div><h4>Giocatori top</h4><ol>' + gioc.map(function (x, i) { return '<li><b>' + (i + 1) + '</b>' + e(x.nome) + '</li>'; }).join('') + '</ol></div>' +
-        '<div><h4>Partite top</h4><ol>' + (vl ? '<li><b>1</b>' + e(vl.risultato) + ' · ' + vl.giornata + 'ª</li>' : '') + (s.migliore.length ? '<li><b>✦</b>Migliore ' + volte(s.migliore.length) + '</li>' : '') + '<li><b>✦</b>Coppa ' + c.punti + ' punti</li></ol></div>' +
+        '<div><h4>Partite top</h4><ol>' + (vl ? '<li><b>1</b>' + e(vl.risultato) + ' · ' + vl.giornata + 'ª</li>' : '') + (s.migliore.length ? '<li><b>✦</b>Migliore ' + volte(s.migliore.length) + '</li>' : '') + '<li><b>✦</b>Coppa ' + c.punti + (c.punti === 1 ? ' punto' : ' punti') + '</li></ol></div>' +
         '<div><h4>Posizione</h4><p class="grande luce">' + s.posizione + 'ª · ' + s.punti + ' pt</p></div><div><h4>Tipo</h4><p class="grande" style="color:var(--oro)">' + e(tipo[0]) + '</p></div>' +
         '<p class="firma"><img src="' + A + 'scudo-lega.png" alt="">' + e(t) + '<span>Riavvolto 2026</span></p></div>' +
-        '<div class="riga entra" style="justify-content:center"><button type="button" class="bottone" data-azione="immagine">Salva l\'immagine</button><button type="button" class="bottone vuoto" data-azione="cambia">Un\'altra squadra</button><button type="button" class="bottone vuoto" data-azione="capo">Da capo</button></div>' }
+        '<div class="riga entra" style="justify-content:center"><button type="button" class="bottone" data-azione="breve">Il Riavvolto in breve</button><button type="button" class="bottone vuoto" data-azione="cambia">Un\'altra squadra</button><button type="button" class="bottone vuoto" data-azione="capo">Da capo</button></div>' }
     ];
   }
 
@@ -472,7 +474,7 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
   var palco = document.getElementById('palco'), box = document.getElementById('schede'), barre = document.getElementById('barre'), piede = document.getElementById('piede');
   var brano = document.getElementById('brano'), branoNome = document.getElementById('brano-nome');
   var schede = [], ora = -1, t0 = 0, fermo = false, partito = false, muto = false, audio = null, momento = '', resto = 0;
-  try { muto = localStorage.getItem('riavvolto-muto') === '1'; squadra = localStorage.getItem('riavvolto-squadra') || ''; } catch (x) {}
+  try { muto = localStorage.getItem('riavvolto-muto') === '1'; squadra = localStorage.getItem('riavvolto-squadra') || (JSON.parse(localStorage.getItem('fg') || '{}') || {}).team || ''; } catch (x) {}
   var qs = new URLSearchParams(location.search).get('squadra'); if (qs) squadra = qs;
   var bSuono = document.getElementById('suono'), bFerma = document.getElementById('ferma');
   function segnaSuono() { bSuono.textContent = muto ? '✕' : '♪'; bSuono.setAttribute('aria-pressed', String(!muto)); bSuono.setAttribute('aria-label', muto ? 'Musica spenta' : 'Musica accesa'); }
@@ -495,8 +497,8 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
     var vecchio = audio; audio = null;
     if (vecchio) sfuma(vecchio, 0, function () { vecchio.pause(); });
     brano.classList.remove('si');
-    if (!partito || muto || !BRANI[m]) return;
-    var a = new Audio('brani/' + m + '.mp3'); a.loop = true; a.volume = 0; a.preload = 'auto';
+    if (!partito || muto || !BRANI[m] || !BRANI[m].nome) return;
+    var a = new Audio('brani/' + slug(m) + '.mp3'); a.loop = true; a.volume = 0; a.preload = 'auto';
     a.addEventListener('loadedmetadata', function () { try { a.currentTime = BRANI[m].da || 0; } catch (x) {} });
     a.addEventListener('playing', function () {
       if (audio !== a || !BRANI[m].nome) return;
@@ -523,7 +525,7 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
     piede.hidden = !partito || !!s.querySelector('button.bottone, [data-squadra]');
     [].forEach.call(barre.children, function (b, i) { b.firstChild.style.width = i < n ? '100%' : '0'; });
     [].forEach.call(s.querySelectorAll('[data-conta]'), function (c) { if (!calmo) conta(c); });
-    musica(s.dataset.momento);
+    musica(s.dataset.momento === 'tuo' ? squadra : 'lega');
     t0 = performance.now(); resto = 0;
   }
   function conta(el) {
@@ -583,8 +585,8 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
     else if (a === 'mia') { partito = true; vai(indiceScegli() + 1); }
     else if (a === 'cambia') vai(indiceScegli());
     else if (a === 'capo') { momento = ''; vai(1); }
-    else if (a === 'condividi') condividi();
-    else if (a === 'immagine') immagine();
+    else if (a === 'storia') condividiStoria();
+    else if (a === 'breve') breve();
   });
   document.addEventListener('keydown', function (ev) {
     if (!D) return;
@@ -602,7 +604,7 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
   var avviso = document.getElementById('avviso');
   function dici(t) { avviso.textContent = t; avviso.classList.add('si'); setTimeout(function () { avviso.classList.remove('si'); }, 2400); }
   function link() { var u = new URL(location.href); u.hash = ''; if (squadra) u.searchParams.set('squadra', squadra); return u.href; }
-  function condividi() {
+  function condividiLink() {
     var dati = { title: 'Girrr Riavvolto 2026', text: squadra ? 'Il Girrr di ' + squadra + ' fin qui. E il tuo?' : 'Il Girrr fin qui. Riavvolgiamolo!', url: link() };
     if (navigator.share) { navigator.share(dati).catch(function () {}); return; }
     if (navigator.clipboard) navigator.clipboard.writeText(dati.url).then(function () { dici('Link copiato'); }, function () { dici(dati.url); });
@@ -616,14 +618,14 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
     for (var i = 0; i < n * 2; i++) { var r = i % 2 ? r2 : r1, a = i / (n * 2) * Math.PI * 2 + ruota; x.lineTo(cx + r * Math.cos(a), cy + r * Math.sin(a)); }
     x.closePath(); x.fillStyle = colore; x.fill();
   }
-  function immagine() {
-    var t = squadra, s = D.squadre[t]; if (!s) return;
+  function cartolina(t) {
+    var s = D.squadre[t];
     var col = colore(t), tipo = TIPI[t], giallo = '#e6f53c';
     var c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
     var x = c.getContext('2d');
     function adatta(testo, px, peso, fam, max) { x.font = peso + ' ' + px + 'px ' + fam; while (x.measureText(testo).width > max && px > 24) { px -= 2; x.font = peso + ' ' + px + 'px ' + fam; } }
     var font = document.fonts && document.fonts.load ? Promise.all(['900 80px Unbounded', '400 100px Anton', '800 40px Inter', '500 40px Inter'].map(function (f) { return document.fonts.load(f).catch(function () {}); })) : Promise.resolve();
-    Promise.all([font, carica('../integrata-62/assets/loghi/scudo-lega.png')]).then(function (r) {
+    return Promise.all([font, carica('../integrata-62/assets/loghi/scudo-lega.png')]).then(function (r) {
       var scudo = r[1];
       x.fillStyle = '#121016'; x.fillRect(0, 0, 1080, 1920);
       var gr = x.createRadialGradient(900, 200, 50, 900, 200, 900); gr.addColorStop(0, col + 'aa'); gr.addColorStop(1, 'rgba(18,16,22,0)'); x.fillStyle = gr; x.fillRect(0, 0, 1080, 1920);
@@ -647,16 +649,134 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
       if (scudo) x.drawImage(scudo, 80, 1740, 96, 110);
       x.fillStyle = giallo; x.font = '800 40px Inter'; x.fillText('O Fant A Girrr', 196, 1812);
       x.textAlign = 'right'; x.font = '800 34px Inter'; x.fillText('RIAVVOLTO 2026', 1000, 1812);
-      c.toBlob(function (blob) {
-        if (!blob) return dici('Immagine non riuscita');
-        var nome = 'girrr-riavvolto-' + t.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png';
-        var file = window.File ? new File([blob], nome, { type: 'image/png' }) : null;
-        if (file && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: 'Girrr Riavvolto', text: 'Il Girrr di ' + t + ' fin qui' }).catch(function () {}); return; }
-        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; document.body.appendChild(a); a.click();
-        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-        dici('Immagine salvata');
-      }, 'image/png');
+      return file(c, 'girrr-riavvolto-' + slug(t));
     });
+  }
+  function file(c, nome) {
+    return new Promise(function (ok) { c.toBlob(function (b) { ok(b && window.File ? new File([b], nome + '.png', { type: 'image/png' }) : null); }, 'image/png'); });
+  }
+  // Manda le immagini con il menu del telefono; dove non c'è (PC) le scarica.
+  function manda(files, testo) {
+    files = files.filter(Boolean);
+    if (!files.length) return dici('Immagine non riuscita');
+    if (navigator.canShare && navigator.canShare({ files: files })) { navigator.share({ files: files, title: 'Girrr Riavvolto', text: testo }).catch(function () {}); return; }
+    files.forEach(function (f, i) {
+      setTimeout(function () {
+        var a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      }, i * 400);
+    });
+    dici(files.length > 1 ? files.length + ' immagini salvate' : 'Immagine salvata');
+  }
+
+  // ---------- La singola storia come immagine (1080×1920) ----------
+  // Ricopia la scheda così come si vede: sfondo, aure, riquadri, stelle, immagini e parole nella loro posizione.
+  // Si disegna nel telefono, come «Condividi come immagine» del sito: nessuna libreria esterna.
+  function disegnaStoria(sc) {
+    var c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
+    var x = c.getContext('2d'), P = palco.getBoundingClientRect();
+    var k = Math.min(1080 / P.width, 1920 / P.height), ox = (1080 - P.width * k) / 2, oy = (1920 - P.height * k) / 2;
+    function X(v) { return ox + (v - P.left) * k; }
+    function Y(v) { return oy + (v - P.top) * k; }
+    function trasparente(col) { return !col || col === 'transparent' || /rgba\([^)]*,\s*0\)$/.test(col); }
+    function angolo(st, w) { var v = st.borderTopLeftRadius; return /%$/.test(v) ? parseFloat(v) / 100 * w : parseFloat(v) * k || 0; }
+    function scatola(el, st, disegna) {
+      // Dimensioni vere dell'elemento e rotazione dalla sua trasformazione (schede inclinate, copertine a ventaglio).
+      var r = el.getBoundingClientRect(), w = el.offsetWidth * k, h = el.offsetHeight * k, rot = 0;
+      var m = st.transform && st.transform !== 'none' && st.transform.match(/matrix\(([^)]+)\)/);
+      if (m) { var v = m[1].split(',').map(parseFloat); rot = Math.atan2(v[1], v[0]); }
+      if (!w || !h) { w = r.width * k; h = r.height * k; }
+      x.save(); x.translate(X(r.left + r.width / 2), Y(r.top + r.height / 2)); x.rotate(rot); disegna(-w / 2, -h / 2, w, h); x.restore();
+    }
+    function tondo(x0, y0, w, h, rr) { x.beginPath(); if (x.roundRect) x.roundRect(x0, y0, w, h, Math.min(rr, w / 2, h / 2)); else x.rect(x0, y0, w, h); }
+    x.fillStyle = sc.dataset.sfondo || '#121016'; x.fillRect(0, 0, 1080, 1920);
+    var tutti = [sc].concat([].slice.call(sc.querySelectorAll('*')));
+    tutti.forEach(function (el) {
+      if (el !== sc && el.closest('.senza-foto')) return;
+      var st = getComputedStyle(el), r = el.getBoundingClientRect();
+      if (!r.width || !r.height || st.display === 'none') return;
+      x.globalAlpha = Math.max(0, Math.min(1, parseFloat(st.opacity)));
+      if (el.parentNode && el.parentNode.classList && el.parentNode.classList.contains('aura')) {
+        var cx = X(r.left + r.width / 2), cy = Y(r.top + r.height / 2), rg = x.createRadialGradient(cx, cy, 0, cx, cy, r.width * k * .62);
+        rg.addColorStop(0, st.backgroundColor); rg.addColorStop(1, 'rgba(0,0,0,0)'); x.globalAlpha = .85; x.fillStyle = rg; x.fillRect(0, 0, 1080, 1920); x.globalAlpha = 1; return;
+      }
+      if (el.classList.contains('mazzo')) scatola(el, st, function (x0, y0, w, h) {
+        [['#7b2ff7', -6], ['#ffd166', 4]].forEach(function (q) { x.save(); x.translate(x0 + w / 2, y0 + h / 2); x.rotate(q[1] * Math.PI / 180); x.fillStyle = q[0]; tondo(-w / 2 + 6 * k, -h / 2 + 6 * k, w - 12 * k, h - 12 * k, 24 * k); x.fill(); x.restore(); });
+      });
+      var poligono = st.clipPath && st.clipPath.match(/polygon\(([^)]+)\)/);
+      if (!trasparente(st.backgroundColor)) scatola(el, st, function (x0, y0, w, h) {
+        x.fillStyle = st.backgroundColor;
+        if (poligono) {
+          x.beginPath(); poligono[1].split(',').forEach(function (p) { var q = p.trim().split(/\s+/).map(parseFloat); x.lineTo(x0 + q[0] / 100 * w, y0 + q[1] / 100 * h); }); x.closePath();
+        } else tondo(x0, y0, w, h, angolo(st, w));
+        x.fill();
+      });
+      var bl = parseFloat(st.borderLeftWidth);
+      if (bl > 1 && st.borderLeftStyle === 'solid' && !trasparente(st.borderLeftColor)) scatola(el, st, function (x0, y0, w, h) {
+        // Bordo tutto intorno (le pillole)
+        x.strokeStyle = st.borderLeftColor; x.lineWidth = bl * k; tondo(x0 + bl * k / 2, y0 + bl * k / 2, w - bl * k, h - bl * k, angolo(st, w)); x.stroke();
+      });
+      else ['Top', 'Bottom'].forEach(function (lato) {
+        var bw = parseFloat(st['border' + lato + 'Width']);
+        if (bw > 1 && st['border' + lato + 'Style'] === 'solid' && !trasparente(st['border' + lato + 'Color'])) {
+          x.fillStyle = st['border' + lato + 'Color']; x.fillRect(X(r.left), Y(lato === 'Top' ? r.top : r.bottom - bw), r.width * k, bw * k);
+        }
+      });
+      if (el.classList.contains('occhiello') && !el.closest('.centro')) { x.fillStyle = st.color; x.fillRect(X(r.left), Y(r.top + r.height / 2) - 1.5 * k, 22 * k, 3 * k); }
+      if (el.tagName === 'IMG' && el.complete && el.naturalWidth) scatola(el, st, function (x0, y0, w, h) {
+        var q = Math.min(w / el.naturalWidth, h / el.naturalHeight), copri = st.objectFit === 'cover';
+        if (copri) { q = Math.max(w / el.naturalWidth, h / el.naturalHeight); x.save(); tondo(x0, y0, w, h, angolo(st, w)); x.clip(); }
+        var iw = el.naturalWidth * q, ih = el.naturalHeight * q; x.drawImage(el, x0 + (w - iw) / 2, y0 + (h - ih) / 2, iw, ih);
+        if (copri) x.restore();
+      });
+      // Le parole dei testi, una per una dove il browser le ha messe.
+      var limite = st.overflow === 'hidden' ? r : null;
+      [].forEach.call(el.childNodes, function (n) {
+        if (n.nodeType !== 3 || !n.data.trim()) return;
+        var colore = st.color, re = /\S+/g, mm, rng = document.createRange();
+        if (trasparente(colore)) colore = '#cdf564';
+        x.font = st.fontStyle + ' ' + st.fontWeight + ' ' + parseFloat(st.fontSize) * k + 'px ' + st.fontFamily;
+        if ('letterSpacing' in x) x.letterSpacing = (parseFloat(st.letterSpacing) || 0) * k + 'px';
+        x.fillStyle = colore; x.textBaseline = 'middle'; x.textAlign = 'left';
+        x.shadowColor = st.textShadow && st.textShadow !== 'none' ? colore : 'transparent'; x.shadowBlur = st.textShadow && st.textShadow !== 'none' ? 24 : 0;
+        while ((mm = re.exec(n.data))) {
+          rng.setStart(n, mm.index); rng.setEnd(n, mm.index + mm[0].length);
+          var b = rng.getBoundingClientRect(); if (!b.width) continue;
+          if (limite && (b.right > limite.right + 1 || b.bottom > limite.bottom + 1)) continue;
+          var parola = st.textTransform === 'uppercase' ? mm[0].toUpperCase() : mm[0];
+          x.fillText(parola, X(b.left), Y(b.top + b.height / 2), b.width * k * 1.08);
+        }
+        x.shadowBlur = 0; x.shadowColor = 'transparent';
+      });
+      x.globalAlpha = 1;
+    });
+    if ('letterSpacing' in x) x.letterSpacing = '0px';
+    return carica('../integrata-62/assets/loghi/scudo-lega.png').then(function (scudo) {
+      var y = 1920 - 70, chiara = sc.classList.contains('chiara');
+      x.fillStyle = chiara ? '#15110a' : '#fff'; x.font = '800 30px Inter, sans-serif'; x.textBaseline = 'middle';
+      if (scudo) x.drawImage(scudo, 70, y - 30, 52, 60);
+      x.textAlign = 'left'; x.fillText('O Fant A Girrr', 136, y);
+      x.textAlign = 'right'; x.fillText('RIAVVOLTO 2026', 1010, y);
+      return c;
+    });
+  }
+  function condividiStoria() {
+    var sc = schede[ora]; if (!sc) return;
+    // Se la scheda sta ancora entrando, si aspetta che sia ferma al suo posto (le animazioni in pausa resterebbero a metà).
+    var attesa = calmo || fermo ? 0 : Math.max(0, 1800 - (performance.now() - t0));
+    setTimeout(function () {
+      var era = fermo; pausa(true);
+      disegnaStoria(sc).then(function (c) { return file(c, 'girrr-riavvolto-storia-' + (ora + 1)); })
+        .then(function (f) { manda([f], squadra ? 'Il Girrr di ' + squadra + ' fin qui' : 'Il Girrr fin qui'); if (!era) pausa(false); })
+        .catch(function () { condividiLink(); if (!era) pausa(false); });
+    }, attesa);
+  }
+  // Il Riavvolto in breve: due immagini, il riepilogo della lega e la cartolina della squadra scelta.
+  function breve() {
+    var finale = schede.filter(function (s) { return s.querySelector('.finale'); })[0];
+    var lista = [finale ? disegnaStoria(finale).then(function (c) { return file(c, 'girrr-riavvolto-lega'); }) : Promise.resolve(null)];
+    if (squadra && D.squadre[squadra]) lista.push(cartolina(squadra));
+    Promise.all(lista).then(function (f) { manda(f, squadra ? 'Il Girrr di ' + squadra + ' in breve. E il tuo?' : 'Il Girrr in breve'); }, function () { condividiLink(); });
   }
 
   // ---------- Avvio ----------
@@ -665,6 +785,14 @@ html,body{height:100%;background:#09080b;color:#fff;font-family:var(--t);overflo
     D = d;
     if (squadra && !D.squadre[squadra]) squadra = '';
     costruisci(); vai(0);
+    // Dalla Home (copertine del Riavvolto): ?parte=tua apre la parte della squadra, ?parte=breve il suo riepilogo.
+    var parte = new URLSearchParams(location.search).get('parte');
+    if (parte === 'tua' || parte === 'breve') {
+      partito = true;
+      if (!squadra) vai(indiceScegli());
+      else if (parte === 'tua') vai(indiceScegli() + 1);
+      else vai(schede.length - 1);
+    }
     requestAnimationFrame(ciclo);
   }).catch(function () {
     var c = document.getElementById('carico'); if (c) c.textContent = 'Non riesco a caricare i dati della stagione. Riprova tra poco.';
