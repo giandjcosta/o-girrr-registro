@@ -22,14 +22,14 @@ un'anteprima finisce parte la successiva, così non si ripete.
 | Parte | Brani | Perché |
 |---|---|---|
 | Lega | Baianá · Bakermat, OSSESSIONE · Samurai Jay e Vito Salamanca | Scelta da Gianluca; la hit del 2026 |
-| Derby | Freed From Desire · Gala | Il coro da stadio |
+| Derby | Freed From Desire · Gala, Send Them Off! · Bastille | Il coro da stadio, mandali a casa |
 | Champions Cup | We Are the Champions · Queen | La Coppa |
-| Gol | Ô Neymar · Mc Jajau e Mc Rose da Treta | Funk brasiliano per 197 gol |
+| Gol | Gol · Sfera Ebbasta e Guè, Ô Neymar · Mc Jajau e Mc Rose da Treta | 197 gol, anche in funk brasiliano |
 | Curva | DtMF · Bad Bunny, Sorry Scusa Lo Siento · Pinguini Tattici Nucleari | Le foto della Curva, le scuse dopo gli sfottò |
 | Conferenze | Che fastidio! · Ditonellapiaga | Le polemiche in conferenza |
-| Mercato | Power Trip · JENNIE | Da GTA VI |
+| Mercato | Si Es Trucho Es Trucho · Axel Rulay, Farruko ed El Alfa, Power Trip · JENNIE (GTA VI) | Gli affari veri e quelli finti |
 | Serie | We Will Rock You · Queen | Rock da stadio |
-| Vetta | Bigger · Burna Boy | Da GTA VI |
+| Vetta | Started From the Bottom · Drake, Bigger · Burna Boy (GTA VI) | Partiti dal basso, arrivati in cima |
 | Finale | Starting From Zero · Justice e Michael McDonald | Da GTA VI: si riparte da zero |
 | Mariana Coneja | MONACO · Bad Bunny, The Final Countdown · Europe | La capolista che comanda, il conto alla rovescia per il titolo |
 | Grodah | Gasolina, Paint The Town Red · Doja Cat, La Copa de la Vida | Il Bomber; tre Derby su tre, la città colorata |
