@@ -37,6 +37,7 @@ Aggiornato il 4 dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce p
   - Condividi e In breve: storia e musica ferme finché è aperta la finestra di condivisione, poi ripartono; un tocco per cambiare storia toglie la pausa.
   - Chiusura scorrendo in su o in giù (cerchio che si stringe dal dito, ritorno alla Home di Lega o Stadio); la ✕ solo con il mouse, più Esc. Barre in alto nitide; soli delle squadre senza puntine.
   - Provato in Chromium (Lab, copia del sito e sito vero su iPhone SE e Pixel 7). Safari e telefoni veri non provati.
+- **Canzone fissa per ogni storia (sera, «Vai» di Gianluca):** PR giandjcosta/o-fant-a-girrr#48, merge commit **`3a75c65`** (`3a75c65f12cfdb77a63a9a7a7d4e105fdf81ee07`); indietro con `git revert -m 1 3a75c65f12cfdb77a63a9a7a7d4e105fdf81ee07`. Scorrendo a mano avanti e indietro la canzone cambiava: ora ogni storia ha il suo brano (due storie per brano dentro un momento). Provato in Chromium nel Lab, sulla copia e sul sito vero.
 - **Da fare dopo ogni giornata nuova:** `python3 lab/riavvolto/genera.py`, ricontrollo dei testi della Curva in `index.html`, poi copia di `dati.json` (e di `index.html` se cambia) in `riavvolto/` su `gh-pages` (serve il «Vai»). Il 7 gennaio la sezione sparisce dalla Home da sola.
 
 ## 4 dicembre 2026 — Girrr Riavvolto: storia nella Home, condivisione e un brano per squadra (Claude, nel Lab)
