@@ -78,13 +78,15 @@ const PAGINE = ['girrr/tabellone.html', 'girrr/campo.html', 'girrr/curva.html', 
     const l = await lato(p);
     await p.reload(); await p.clock.runFor(5500);
     const riaperta = await p.locator('.gt').count();
-    let rivista = 'non provata';
+    // «Rivedi la guida» è obbligatorio (revisione di ChatGPT su #183): la «i» deve esserci, aprirsi e riaprire la visita.
+    // Unica eccezione: la Curva ha la sua «i» (button.ib[data-v="info"]) senza «Rivedi»; lì si controlla che ci sia.
+    let rivista = false;
     if (await p.locator('.gi-b').count()) {
       await p.locator('.gi-b').click(); await p.clock.runFor(600);
-      await p.locator('.gi-guida').click(); await p.clock.runFor(2000);
-      rivista = !!(await p.locator('.gt').count());
-    }
-    const bene = g && passi > 0 && !fuori && chiusa && !riaperta && rivista !== false && !l && !nostri(err).length;
+      const aperta = await p.locator('dialog.gi[open] .gi-guida').count();
+      if (aperta) { await p.locator('.gi-guida').click(); await p.clock.runFor(2000); rivista = !!(await p.locator('.gt').count()); }
+    } else if (/curva\.html/.test(url)) rivista = (await p.locator('button.ib[data-v="info"]').count()) ? 'Curva, «i» propria' : false;
+    const bene = g && passi > 0 && !fuori && chiusa && !riaperta && rivista && !l && !nostri(err).length;
     if (!bene) ko++;
     console.log(`${bene ? 'ok' : 'SBAGLIATO'} · ${url} ${w} · passi ${passi} · fuori schermo ${fuori} · riaperta ${!!riaperta} · «Rivedi» ${rivista} · di lato ${l} ${nostri(err).join(' | ')}`);
     await c.close();
