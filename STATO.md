@@ -13,6 +13,12 @@ Aggiornato il 3 dicembre 2026. Qui ci sono solo gli ultimi giorni, con la voce p
 
 ## Voci recenti
 
+## 4 dicembre 2026 — Spogliatoio: torna il menu «Grafica» durante le skin (Claude)
+- **Il guasto (segnalato da Gianluca):** online la skin Inverno nascondeva il menu «Grafica» dello Spogliatoio (regola ereditata dalla Notte Tropicale), quindi non si poteva scegliere lo stile.
+- **Regola fissa di Gianluca (4 dicembre 2026), per tutte le skin presenti e future:** nello Spogliatoio il menu «Grafica» è sempre visibile. Con la grafica base (Lega, Stadio o nessuna scelta) si vede la skin del momento, e l'etichetta lo dice («Stile O Girrr · Lega · Skin Inverno»). Chi sceglie un'altra grafica (FantaLab, Leghe, Serie A, Figurine, Notte Tropicale e le prossime, anche fuori dal loro periodo) la tiene sempre, anche durante le skin. Tornando a Lega o Stadio la skin del momento si riaccende.
+- **File:** `temi/evento-loader.js` (la skin non si accende nello Spogliatoio se la grafica scelta non è quella base), sorgenti di Inverno e Notte Tropicale ricompattate (tolte le regole che nascondevano menu e voci), `ufficiale/src/sito/index.html` e Lab (etichetta, ricarica quando si passa tra base e grafica scelta).
+- **Provato:** `prove/v70/prova_spogliatoio_grafica.js` 10 su 10 (320 e 1280, console pulita, niente scorrimento laterale), foto del menu aperto a 320. **Non provato:** Safari e telefoni veri. Sul sito serve il «Vai» (proposta: 6.9.6, correzione minore).
+
 ## 3 dicembre 2026 (pomeriggio) — Unite nel registro le PR #167, #171 e #176 (Claude, con l'«unisci» di Gianluca)
 - **#176 · Cose visibili della 7.0** (`6042a04`): nel Lab `lab/integrata-62/` (passaggio morbido tra le pagine, Benvenuto alla prima visita della Home, «i» in ogni pagina con il menu unico delle Regole, Classifica viva nel Tabellone, loghi rimpiccioliti da 1,9 MB a 552 KB). Sul sito si porta con `rilascio/r70/effetti/applica.py`. La prova «Foto prima e dopo» era rossa per le differenze volute (spiegato sulla PR).
 - **#167 · Workflow più affidabili** (`15877b8`): il Custode lancia con l'API REST e controlla solo il run con l'identificativo restituito da GitHub; 20 prove in `test_custode.py`. Non ancora sul `main` del sito: serve il «Vai».
